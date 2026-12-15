@@ -5,7 +5,9 @@ import io
 import json
 import math
 import os
+import shutil
 import statistics
+import subprocess
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -81,10 +83,34 @@ def urls(now):
 
 
 def fetch(url):
+    # A second transport for runner networks where HTTP/1.1 CSV reads time out.
+    fred = url.startswith("https://fred.stlouisfed.org/")
+    if fred and os.environ.get("GITHUB_ACTIONS") and shutil.which("curl"):
+        result = subprocess.run(
+            [
+                "curl",
+                "--fail",
+                "--silent",
+                "--show-error",
+                "--compressed",
+                "--http2",
+                "--max-time",
+                "15",
+                "--header",
+                "Accept: text/csv,*/*",
+                url,
+            ],
+            check=False,
+            capture_output=True,
+            timeout=20,
+        )
+        if result.returncode == 0 and result.stdout.startswith(b"observation_date,"):
+            return result.stdout.decode("utf-8-sig")
+        print("FRED CSV retry via urllib:", result.returncode)
     for attempt in range(2):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "BTC-Regime-HUD/1.2"})
-            timeout = 30 if "fred.stlouisfed.org" in url else 12
+            timeout = 12
             with urllib.request.urlopen(req, timeout=timeout) as response:
                 return response.read().decode("utf-8-sig")
         except OSError:
