@@ -19,8 +19,8 @@
   "rv": 84.41875287913733,
   "context": "200D below / 50W below / 200W below",
   "effort": "Mixed",
-  "oi": 31652.250600000127,
-  "oi_time": "2026-12-15T12:27:17Z",
+  "oi": 31647.427300000127,
+  "oi_time": "2026-12-15T12:28:11Z",
   "oi_close": 31638.341700000114,
   "oi_source": "OKX native BTC history",
   "taker": -2719.3812,
@@ -41,7 +41,7 @@
   "spread_date": "2026-12-11",
   "policy": "Pricing tightening",
   "pressure": "Downside Pressure",
-  "generated": "2026-12-15T12:27:16Z",
+  "generated": "2026-12-15T12:28:11Z",
   "asof": "2026-12-15T12:00:00Z",
   "bars": [
     [
