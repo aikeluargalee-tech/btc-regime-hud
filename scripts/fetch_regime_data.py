@@ -58,6 +58,7 @@ def mean(last, n):
 
 
 def urls(now):
+    start = iso(now - 60 * D)[:10]
     bn = "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval="
     ok = "https://www.okx.com/api/v5/"
     inst = "instId=" + INSTRUMENT
@@ -75,7 +76,7 @@ def urls(now):
         "settlements": ok + "public/funding-rate-history?" + inst + f"&limit={BASE + 1}",
         "dvol": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC"
         f"&start_timestamp={now - (C['dvol']['days'] + 1) * D}&end_timestamp={now}&resolution=3600",
-        **{s: "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + s for s in FRED},
+        **{s: f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd={start}" for s in FRED},
     }
 
 
@@ -83,7 +84,8 @@ def fetch(url):
     for attempt in range(2):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "BTC-Regime-HUD/1.2"})
-            with urllib.request.urlopen(req, timeout=12) as response:
+            timeout = 30 if "fred.stlouisfed.org" in url else 12
+            with urllib.request.urlopen(req, timeout=timeout) as response:
                 return response.read().decode("utf-8-sig")
         except OSError:
             if attempt:

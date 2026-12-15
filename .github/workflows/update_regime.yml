@@ -42,7 +42,7 @@ jobs:
             git commit -m "Update BTC snapshot and history"
             git push
           fi
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 
@@ -58,5 +58,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Publish the current snapshot
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         id: publish
