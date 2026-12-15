@@ -145,6 +145,8 @@
         background: #202a36;
         color: var(--muted);
       }
+      .brand { flex-wrap: wrap; }
+      #pack { font-size: 13px; color: var(--gold); background: #332818; }
       .badge:before {
         content: "";
         width: 6px;
@@ -626,6 +628,7 @@
         <span class="coin" aria-hidden="true">₿</span>
         <h1>BTC Regime HUD</h1>
         <span class="version">v1.2.2</span>
+        <span class="version" id="pack" aria-live="polite">PACK #…</span>
       </div>
       <div class="tools">
         <button id="raw">Copy Raw JSON</button
@@ -656,7 +659,7 @@
           ></div>
           <div class="legend">
             <span class="mint">Support</span><span class="down">Resistance</span
-            ><small id="cursor">Closed candles · MYT</small>
+            ><small id="cursor">Closed candles · SGT</small>
           </div>
         </div>
         <div class="side">
@@ -676,7 +679,7 @@
       <section class="card history">
         <div class="row">
           <h2>Regime progression</h2>
-          <small>Recalculated with current zones · MYT</small>
+          <small>Recalculated with current zones · SGT</small>
         </div>
         <div id="trail" class="trail"></div>
       </section>
@@ -712,8 +715,14 @@
       const pct = (n, d = 2) => fmt(n, d, "%", true);
       const stamp = (t) => {
         const ms = typeof t === "number" ? t : Date.parse(t);
-        return num(ms) ? new Date(ms + 8 * H).toISOString().slice(0, 16).replace("T", " ") + " MYT" : NA;
+        return num(ms) ? new Date(ms + 8 * H).toISOString().slice(0, 16).replace("T", " ") + " SGT" : NA;
       };
+      function buildTime(t) {
+        const ms = Date.parse(t);
+        const format = (offset) => num(ms) ? new Date(ms + offset).toISOString().slice(0, 19).replace("T", " ") : NA;
+        return `${format(0)} UTC / ${format(8 * H)} SGT`;
+      }
+      const packNumber = (r) => Number.isSafeInteger(r.pack_number) && r.pack_number >= 0 ? r.pack_number : 0;
       const span = (a) => (Array.isArray(a) ? a.map((x) => fmt(x)).join(" – ") : NA);
       const valid = (z) =>
         Array.isArray(z) && z.length === 4 && z.every((x, i) => num(x) && x > 0 && (!i || x > z[i - 1]));
@@ -964,7 +973,8 @@
             (x) => `${x.hours ? x.hours + "H ago" : "Now"} (${stamp(x.slot)}) — ${x.s.regime} | ${x.p.name}`,
           )
           .join("\n");
-        return `You are my objective, zero-hype BTC Regime Auditor. I trade unleveraged BTC/USDT spot swings over weeks to months. My default is no trade. Capital preservation comes first.
+        return `# PACK ${packNumber(r)} · built ${buildTime(r.generated)} · regime-hud v1.2.2
+You are my objective, zero-hype BTC Regime Auditor. I trade unleveraged BTC/USDT spot swings over weeks to months. My default is no trade. Capital preservation comes first.
 Assess further decline, durable rebound, confirmed range or unresolved conditions. Audit contradictions independently. No trade signals, entries, sizing or automatic execution.
 
 RULES
@@ -975,7 +985,7 @@ RULES
 
 OUTPUT
 Give exactly six concise log lines
-Date (MYT)
+Date (UTC / SGT)
 Regime & pressure tilt
 Key zones & cycle MAs
 Spot demand & five-session ETF breadth
@@ -989,7 +999,7 @@ After the bullets, check the dashboard zones. Treat HUD suggestions as candidate
   If structural closes justify tightening or widening a zone, replace that line with one line naming the zone, adjustment and supporting closes.
 
 === VERIFIED TELEMETRY PACKET · BTC/USDT v1.2.2 ===
-Generated ${stamp(r.generated)} | Closed market slot ${stamp(r.asof)}
+Generated ${buildTime(r.generated)} | Closed market slot ${stamp(r.asof)}
 Data Integrity Gate: ${v.gate}
 Issues: ${
           Object.entries(issues)
@@ -1154,13 +1164,14 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
           const bar = a[Math.floor((e.clientX - el.getBoundingClientRect().left) / dx)];
           if (bar) $("#cursor").textContent = stamp(bar[0]) + " · " + fmt(bar[4]);
         };
-        el.onpointerleave = () => ($("#cursor").textContent = "Closed candles · MYT");
+        el.onpointerleave = () => ($("#cursor").textContent = "Closed candles · SGT");
       }
       function render() {
         v = evaluate(r, h, c, z, confirmed, Date.now(), preview);
         const { s, p, gate, issues } = v,
           a = r.moves["24"];
-        const clock = stamp(r.generated);
+        $("#pack").textContent = "PACK #" + packNumber(r);
+        const clock = r.generated === NA ? NA : buildTime(r.generated);
         $("#status").innerHTML =
           `<span class="badge ${gate === "HEALTHY" ? "mint" : gate === "STALE" ? "down" : "gold"}">${gate === "HEALTHY" ? "ALL FEEDS OK" : gate}${gate === "DEGRADED" ? " · " + Object.keys(issues).length + " issues" : ""}</span><small>${clock === NA ? "No snapshot yet" : "Updated " + clock}</small>`;
         $("#issues").innerHTML =
@@ -1350,7 +1361,7 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
 
           try {
             const next = await load("regime_data");
-            if (next.generated !== r.generated && !$("#manual").open) location.reload();
+            if ((next.generated !== r.generated || next.pack_number !== r.pack_number) && !$("#manual").open) location.reload();
           } catch {
             /* Retain the visible snapshot and its age warning while offline. */
           }

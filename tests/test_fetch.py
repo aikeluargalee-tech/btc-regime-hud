@@ -291,7 +291,7 @@ def test_packet_integrity(starter):
     assert(text.includes("HUD suggested zones: Support DATA UNAVAILABLE | Resistance DATA UNAVAILABLE"))
     assert(!/undefined|null|NaN|Infinity|\$\{/.test(text))
     assert.equal(text.split("AI_LIVE_CHECK_REQUIRED").length-1,2)
-    for(const part of ["Data Integrity Gate","24H ago","72H ago","200D SMA","50W SMA","200W SMA","IBIT","FBTC","Binary macro","MYT","END PACKET","+0.010%"])assert(text.includes(part),part)
+    for(const part of ["Data Integrity Gate","24H ago","72H ago","200D SMA","50W SMA","200W SMA","IBIT","FBTC","Binary macro","SGT","END PACKET","+0.010%"])assert(text.includes(part),part)
     if(live){
       assert(text.includes("90.00 – 92.00")&&text.includes("108.00 – 110.00"))
       assert.equal(v.points[0].p.name,"Potential Absorption")
@@ -463,3 +463,43 @@ def test_server_review_and_failed_break():
     f.zones.sync(r, [], doc, f.C["zones"])
     s = r["progression"][0]["s"]
     assert s["status"] == "Review required" and s["regime"] == "UNRESOLVED"
+
+
+def test_pack_sequence(tmp_path, monkeypatch):
+    original = f.collect
+    monkeypatch.setattr(f, "DOCS", tmp_path)
+    monkeypatch.setattr(f, "collect", lambda now, h: original(NOW, h, mock_get()))
+    f.write(tmp_path / "history.json", [])
+    path = tmp_path / "regime_data.json"
+    assert f.blank()["pack_number"] == 0
+    f.write(path, {"generated": f.NA})
+    for n in (1, 2, 3):
+        if n == 3:
+            f.write(tmp_path / "zones.json", f.zones.confirmed([90, 92, 108, 110], f.iso(T)))
+        f.main()
+        data = json.loads(path.read_text())
+        assert type(data["pack_number"]) is int and data["pack_number"] == n
+        assert len(json.loads((tmp_path / "history.json").read_text())) == 1
+    assert data["zones"]["confirmed_at_sgt"] == "2026-12-14 08:00:00 SGT"
+    monkeypatch.setattr(f, "collect", lambda now, h: pytest.fail("Unexpected collection"))
+    f.write(path, {"pack_number": "3"})
+    with pytest.raises(ValueError, match="pack_number"):
+        f.main()
+
+
+def test_pack_header_day_rollover_and_starter():
+    when = "2026-12-31T17:05:09Z"
+    assert f.zones.confirmed([1, 2, 3, 4], when)["confirmed_at_sgt"] == "2027-01-01 01:05:09 SGT"
+    js(r"""
+    const copy=()=>packet(r,evaluate(r,[],c,undefined,undefined,now))
+    assert(copy().startsWith("# PACK 0 · built DATA UNAVAILABLE UTC / DATA UNAVAILABLE SGT · regime-hud v1.2.2\n"))
+    r.pack_number=73
+    r.generated="2026-12-31T17:05:09Z"
+    r.asof="2026-12-31T16:00:00Z"
+    const text=copy()
+    assert(text.startsWith("# PACK 73 · built 2026-12-31 17:05:09 UTC / 2027-01-01 01:05:09 SGT · regime-hud v1.2.2\nYou are my objective, zero-hype BTC Regime Auditor."))
+    assert(text.includes("Date (UTC / SGT)"))
+    assert(text.includes("Closed market slot 2027-01-01 00:00 SGT"))
+    assert(!/undefined|null|NaN/.test(text))
+    assert.equal(copy(),text)
+    """)

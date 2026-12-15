@@ -158,6 +158,7 @@ def blank():
         ),
         NA,
     ) | {
+        "pack_number": 0,
         "generated": NA,
         "asof": NA,
         "bars": [],
@@ -609,6 +610,11 @@ def write(path, value):
 
 
 def main():
+    snapshot = DOCS / "regime_data.json"
+    previous = json.loads(snapshot.read_text(encoding="utf8")) if snapshot.exists() else {}
+    counter = previous.get("pack_number", 0)
+    if type(counter) is not int or counter < 0:
+        raise ValueError("Invalid pack_number. Restore the previous snapshot before collecting.")
     history = json.loads((DOCS / "history.json").read_text(encoding="utf8"))
     r = collect(int(time.time() * 1000), history)
     for k, v in {**r["warnings"], **r["errors"]}.items():
@@ -619,7 +625,9 @@ def main():
     r["bars"] = r["bars"][-(BARS + 18) :]
     r["days"] = r["days"][-(C["zones"]["days"] + 5) :]
     write(DOCS / "history.json", history)
-    write(DOCS / "regime_data.json", r)
+    r["pack_number"] = counter + 1
+    write(snapshot, r)
+    print("Built PACK", r["pack_number"])
 
 
 if __name__ == "__main__":

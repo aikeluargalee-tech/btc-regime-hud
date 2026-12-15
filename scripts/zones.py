@@ -3,7 +3,7 @@
 import json
 import math
 import os
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
 H = 3600000
@@ -25,11 +25,12 @@ def confirmed(levels, when):
     validate(levels)
     if not when.endswith("Z"):
         raise ValueError("UTC confirmation time required")
-    datetime.fromisoformat(when)
+    local = datetime.fromisoformat(when).astimezone(timezone(timedelta(hours=8)))
     return {
         "support": dict(zip(("low", "high"), levels[:2])),
         "resistance": dict(zip(("low", "high"), levels[2:])),
         "confirmed_at_utc": when,
+        "confirmed_at_sgt": local.strftime("%Y-%m-%d %H:%M:%S SGT"),
         "status": "Confirmed",
     }
 
