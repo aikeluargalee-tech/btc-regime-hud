@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "asof": "2026-12-15T12:00:00Z",
+    "oi_close": 31638.341700000114,
+    "signals": {
+      "pressure": "Downside Pressure",
+      "reason": "Falling price with fragile leverage.",
+      "stable": false,
+      "recovery": false
+    },
+    "leverage": "Mixed horizons",
+    "structure_ok": true
+  }
+]
