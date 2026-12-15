@@ -19,13 +19,13 @@
   "rv": 84.41875287913733,
   "context": "200D below / 50W below / 200W below",
   "effort": "Mixed",
-  "oi": 30885.4442000001,
-  "oi_time": "2026-12-15T12:38:27Z",
+  "oi": 30875.7140000001,
+  "oi_time": "2026-12-15T12:43:40Z",
   "oi_close": 31638.341700000114,
   "oi_source": "OKX native BTC history",
   "taker": -2719.3812,
-  "indicative": -0.0028816681053,
-  "indicative_time": "2026-12-15T12:38:05Z",
+  "indicative": -0.0028477871397,
+  "indicative_time": "2026-12-15T12:43:24Z",
   "settled": 0.0063095226839099995,
   "settled_time": "2026-12-15T08:00:00Z",
   "annual": 6.908927338881449,
@@ -41,8 +41,8 @@
   "spread_date": "2026-12-11",
   "policy": "Pricing tightening",
   "pressure": "Downside Pressure",
-  "pack_number": 0,
-  "generated": "2026-12-15T12:38:27Z",
+  "pack_number": 1,
+  "generated": "2026-12-15T12:43:40Z",
   "asof": "2026-12-15T12:00:00Z",
   "bars": [
     [
@@ -987,7 +987,8 @@
       "low": 48766.96,
       "high": 51100.24
     },
-    "confirmed_at_utc": "2026-12-15T12:30:00Z",
+    "confirmed_at_utc": "2026-12-15T12:39:00Z",
+    "confirmed_at_sgt": "2026-12-15 20:39:00 SGT",
     "status": "Confirmed"
   },
   "progression": [
