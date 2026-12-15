@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1016" />
-    <title>BTC Regime HUD · v1.2</title>
+    <title>BTC Regime HUD · v1.2.1</title>
     <style>
       :root {
         color-scheme: dark;
@@ -631,7 +631,7 @@
       <div class="brand">
         <span class="coin" aria-hidden="true">₿</span>
         <h1>BTC Regime HUD</h1>
-        <span class="version">v1.2</span>
+        <span class="version">v1.2.1</span>
       </div>
       <div class="tools">
         <button id="raw">Copy Raw JSON</button
@@ -952,7 +952,7 @@
         const points = [72, 24, 0].map(point);
         return { gate, issues, points, ...points[2], z, confirmed, stale, rules: c.zones };
       }
-      function packet(r, v) {
+      function packet(r, v, candidates = suggest(r.bars, v.rules)) {
         const { s, p, z, issues } = v,
           a = r.moves["24"],
           b = r.moves["72"],
@@ -983,7 +983,12 @@ Leverage & macro risk
 No-trade posture & exact closed-candle and flow evidence that would change the read
 Then at most four short bullets on downside vs rebound, tier conflicts, dated live findings and what remains unresolved.
 
-=== VERIFIED TELEMETRY PACKET · BTC/USDT v1.2 ===
+After the bullets, check the dashboard zones. Treat HUD suggestions as candidates only. Leave confirmed fields unchanged.
+- If confirmed zones are DATA UNAVAILABLE or Validity shows Zones required, Review due, Review required or another staleness warning, recommend zones for manual confirmation. Based on the closed 7D, 14D, and 30D ranges and recent closed 4H/1D closes in this packet, what clean Support (S_low–S_high) and Resistance (R_low–R_high) zones should I confirm on the dashboard right now? Anchor strictly to supplied closed levels, never invent unseen pivots, avoid placing Support inside routine intraday noise, and give a one-line rationale for each zone. If evidence is insufficient or stale, say which zone cannot be supported and why.
+- If Validity is Confirmed and the evidence is current, output exactly one line: Zones check: Confirmed zones remain valid — no update needed
+  If structural closes justify tightening or widening a zone, replace that line with one line naming the zone, adjustment and supporting closes.
+
+=== VERIFIED TELEMETRY PACKET · BTC/USDT v1.2.1 ===
 Generated ${stamp(r.generated)} | Closed market slot ${stamp(r.asof)}
 Data Integrity Gate: ${v.gate}
 Issues: ${
@@ -998,6 +1003,7 @@ Mechanical read: ${s.regime} | Pressure: ${p.name} — ${p.reason}
 ${progression}
 
 [TIER 1 · CLOSED STRUCTURE]
+HUD suggested zones: Support ${band(candidates?.z, 0)} | Resistance ${band(candidates?.z, 2)}
 Daily OHLCV: ${
           Array.isArray(r.day)
             ? r.day
@@ -1357,7 +1363,7 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
         $("#raw").onclick = () => copy(JSON.stringify(r, null, 2));
         for (const btn of all(".copy")) {
           btn.disabled = false;
-          btn.onclick = () => copy(packet(r, evaluate(r, h, c, z, confirmed, Date.now())));
+          btn.onclick = () => copy(packet(r, evaluate(r, h, c, z, confirmed, Date.now()), rec));
         }
         new ResizeObserver(chart).observe($("#plot"));
         async function refreshIfDue() {

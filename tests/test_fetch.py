@@ -282,6 +282,13 @@ def test_packet_integrity(starter):
     const h=[24,72].map(i=>({asof:new Date(T-i*H).toISOString(),signals:{pressure:"Potential Absorption"}}))
     const v=evaluate(r,h,c,z,live?T:undefined,now)
     const text=packet(r,v)
+    const rule=text.indexOf("After the bullets")
+    assert(rule>text.indexOf("Then at most four short bullets")&&rule<text.indexOf("=== VERIFIED"))
+    for(const part of ["Zones required","Review due","Review required","7D, 14D, and 30D","4H/1D",
+      "S_low–S_high","R_low–R_high","never invent unseen pivots","routine intraday noise",
+      "one-line rationale","Zones check: Confirmed zones remain valid — no update needed",
+      "tightening or widening"])assert(text.includes(part),part)
+    assert(text.includes("HUD suggested zones: Support DATA UNAVAILABLE | Resistance DATA UNAVAILABLE"))
     assert(!/undefined|null|NaN|Infinity|\$\{/.test(text))
     assert.equal(text.split("AI_LIVE_CHECK_REQUIRED").length-1,2)
     for(const part of ["Data Integrity Gate","24H ago","72H ago","200D SMA","50W SMA","200W SMA","IBIT","FBTC","Binary macro","MYT","END PACKET","+0.010%"])assert(text.includes(part),part)
@@ -346,3 +353,26 @@ def test_suggestions_are_candidates_only():
     assert(rec.z[0]<92&&rec.z[1]>92&&rec.z[2]<109&&rec.z[3]>109)
     assert.equal(evaluate(r,[],c,undefined,undefined,now).s.status,'Zones required')
     """)
+
+
+def test_packet_keeps_candidates_separate_from_confirmed_zones():
+    js("""
+    for(const i of [24,36])r.bars[i][3]=92
+    for(const i of [30,42])r.bars[i][2]=109
+    const rec=suggest(r.bars,c.zones)
+    assert(valid(rec.z))
+    for(const [z,when,status] of [
+        [undefined,undefined,"Zones required"],
+        [[90,93,107,110],T,"Confirmed"],
+        [[90,93,107,110],T-31*D,"Review due"],
+        [[70,75,80,85],T,"Review required"]
+    ]){
+        const v=evaluate(r,[],c,z,when,now), text=packet(r,v,rec)
+        assert(text.includes("Validity: "+status))
+        assert(text.includes("Confirmed zones: Support "+band(z,0)+" | Resistance "+band(z,2)))
+        const tier=text.slice(text.indexOf("[TIER 1"),text.indexOf("[TIER 2"))
+        assert(tier.includes("HUD suggested zones: Support "+band(rec.z,0)+" | Resistance "+band(rec.z,2)))
+        assert.equal(text,packet(r,v))
+        assert(!/undefined|null|NaN/.test(text))
+    }
+    """, f.collect(NOW,get=mock_get()))
