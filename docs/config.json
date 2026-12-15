@@ -1,5 +1,5 @@
 {
-  "version": "1.2",
+  "version": "1.2.2",
   "_units": "Percent values are percentage points (0.01 means 0.010%). Horizons run to the same completed UTC four-hour boundary.",
   "moves": {
     "24": {"priceFlat": 0.5, "oiFlat": 1, "oiGentle": 3, "flush": 4},

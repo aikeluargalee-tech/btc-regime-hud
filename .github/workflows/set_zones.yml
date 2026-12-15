@@ -1,0 +1,36 @@
+name: Set S/R Zones
+on:
+  workflow_dispatch:
+    inputs:
+      s_low:
+        description: Support low
+        required: true
+        type: number
+      s_high:
+        description: Support high
+        required: true
+        type: number
+      r_low:
+        description: Resistance low
+        required: true
+        type: number
+      r_high:
+        description: Resistance high
+        required: true
+        type: number
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    uses: ./.github/workflows/update_regime.yml
+    with:
+      set_zones: true
+      s_low: ${{ github.event.inputs.s_low }}
+      s_high: ${{ github.event.inputs.s_high }}
+      r_low: ${{ github.event.inputs.r_low }}
+      r_high: ${{ github.event.inputs.r_high }}

@@ -14,6 +14,11 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
+if __package__:
+    from . import zones
+else:
+    import zones
+
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 C = json.loads((DOCS / "config.json").read_text())
 NA = "DATA UNAVAILABLE"
@@ -65,7 +70,7 @@ def urls(now):
     ok = "https://www.okx.com/api/v5/"
     inst = "instId=" + INSTRUMENT
     return {
-        "4h": bn + f"4h&limit={BARS + 26}",
+        "4h": bn + f"4h&limit={BARS + C['historySlots'] + 1}",
         "1d": bn + "1d&limit=210",
         "1w": bn + "1w&limit=210",
         "oi": ok + "public/open-interest?instType=SWAP&" + inst,
@@ -211,7 +216,7 @@ def candles(rows, key, now):
 def structure(r, books):
     daily, weekly, bars = (books.get(k, []) for k in ("1d", "1w", "4h"))
     if bars:
-        r["bars"] = [a[:5] for a in bars[-(BARS + 18) :]]
+        r["bars"] = [a[:5] for a in bars[-(BARS + C["historySlots"]) :]]
         r["close"] = bars[-1][4]
         if len(bars) < BARS:
             r["errors"]["range"] = "Insufficient 4H history"
@@ -248,7 +253,7 @@ def structure(r, books):
         r["effort"] = NA if NA in flags else next(iter(flags)) if len(flags) == 1 else "Mixed"
     if daily:
         r["day"] = daily[-1][:6]
-        r["days"] = [a[:5] for a in daily[-(C["zones"]["days"] + 5) :]]
+        r["days"] = [a[:5] for a in daily[-(C["zones"]["days"] + C["historySlots"] // 6 + 2) :]]
         for n in C["landmarkDays"]:
             if len(daily) >= n:
                 r["ranges"][str(n)] = [min(a[3] for a in daily[-n:]), max(a[2] for a in daily[-n:])]
@@ -609,7 +614,11 @@ def main():
     for k, v in {**r["warnings"], **r["errors"]}.items():
         print(f"Feed {k}: {v}")
     print("Closed UTC slot", r["asof"], "issues", len(r["errors"]))
-    write(DOCS / "history.json", update_history(history, r))
+    history = update_history(history, r)
+    zones.sync(r, history, zones.read(DOCS / "zones.json"), C["zones"])
+    r["bars"] = r["bars"][-(BARS + 18) :]
+    r["days"] = r["days"][-(C["zones"]["days"] + 5) :]
+    write(DOCS / "history.json", history)
     write(DOCS / "regime_data.json", r)
 
 

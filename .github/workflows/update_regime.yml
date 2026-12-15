@@ -1,5 +1,18 @@
 name: Update BTC Regime
 on:
+  workflow_call:
+    inputs:
+      set_zones:
+        type: boolean
+        default: false
+      s_low:
+        type: string
+      s_high:
+        type: string
+      r_low:
+        type: string
+      r_high:
+        type: string
   workflow_dispatch:
   schedule:
     - cron: '5 */4 * * *'
@@ -24,6 +37,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Validate and set shared prices
+        if: inputs.set_zones
+        env:
+          S_LOW: ${{ inputs.s_low }}
+          S_HIGH: ${{ inputs.s_high }}
+          R_LOW: ${{ inputs.r_low }}
+          R_HIGH: ${{ inputs.r_high }}
+        run: python scripts/zones.py
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -37,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/regime_data.json docs/history.json
+          git add docs/regime_data.json docs/history.json docs/zones.json
           if ! git diff --cached --quiet; then
             git commit -m "Update BTC snapshot and history"
             git push

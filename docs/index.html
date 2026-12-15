@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1016" />
-    <title>BTC Regime HUD · v1.2.1</title>
+    <title>BTC Regime HUD · v1.2.2</title>
     <style>
       :root {
         color-scheme: dark;
@@ -427,12 +427,6 @@
       dialog p {
         margin: 12px 0;
       }
-      .fields {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-        margin: 18px 0;
-      }
       input,
       textarea {
         width: 100%;
@@ -631,7 +625,7 @@
       <div class="brand">
         <span class="coin" aria-hidden="true">₿</span>
         <h1>BTC Regime HUD</h1>
-        <span class="version">v1.2.1</span>
+        <span class="version">v1.2.2</span>
       </div>
       <div class="tools">
         <button id="raw">Copy Raw JSON</button
@@ -670,9 +664,12 @@
           <section class="card zone">
             <div class="row">
               <h2>Structural zones</h2>
-              <button id="edit">Review zones</button>
+              <small id="origin">GitHub</small>
             </div>
             <div id="zones"></div>
+            <a id="edit" target="_blank" rel="noopener" style="margin-top: 12px; width: 100%"
+              >Update Zones on GitHub ↗</a
+            >
           </section>
         </div>
       </section>
@@ -695,22 +692,6 @@
     </footer>
     <div class="mobile"><button class="primary copy"></button></div>
     <div id="toast" role="status" aria-live="polite"></div>
-    <dialog id="editor">
-      <form id="form">
-        <div class="row">
-          <h2>Review structural zones</h2>
-          <button type="button" id="cancel">Close</button>
-        </div>
-        <p id="recommend" class="minor"></p>
-        <button type="button" id="use">Use suggestions</button>
-        <div class="fields"></div>
-        <p class="minor">
-          Saved only in this browser. The dashboard recalculates prior readings against these levels.
-        </p>
-        <p id="validation" class="down" role="alert"></p>
-        <button class="primary" type="submit">Confirm &amp; save zones</button>
-      </form>
-    </dialog>
     <dialog id="manual">
       <h2>Copy manually</h2>
       <p>Your browser blocked clipboard access. Select and copy the text below.</p>
@@ -800,7 +781,7 @@
           detail: "Waiting for the latest closed candles.",
           valid: false,
         };
-        if (!valid(z)) return { ...base, detail: "Confirm support and resistance on this device." };
+        if (!valid(z)) return { ...base, detail: "Set support and resistance on GitHub." };
         if (!last || last[0] !== at || day?.[0] !== Math.floor(at / D) * D || a.length < c.break4h)
           return base;
         const [sl, sh, rl, rh] = z,
@@ -909,7 +890,20 @@
           };
         return { name: p, reason: signals.reason };
       }
-      function evaluate(r, h, c, z, confirmed, now) {
+      function shared(doc) {
+        const levels = [doc?.support?.low, doc?.support?.high, doc?.resistance?.low, doc?.resistance?.high];
+        const time = Date.parse(doc?.confirmed_at_utc);
+        return doc?.status === "Confirmed" && valid(levels) && num(time)
+          ? { z: levels, confirmed: time }
+          : {};
+      }
+      function scenario(search) {
+        const q = new URLSearchParams(search);
+        const pair = /^([0-9]+(?:[.][0-9]+)?)-([0-9]+(?:[.][0-9]+)?)$/;
+        const values = ["s", "r"].flatMap((k) => pair.exec(q.get(k))?.slice(1).map(Number) || []);
+        return valid(values) ? values : undefined;
+      }
+      function evaluate(r, h, c, z, confirmed, now, preview = false) {
         const t = Date.parse(r.asof),
           age = (now - Date.parse(r.generated)) / 60000;
         const f = c.freshness;
@@ -926,16 +920,22 @@
           : Object.keys(issues).length
             ? "DEGRADED"
             : "HEALTHY";
+        const saved = shared(r.zones);
+        const synced =
+          !preview && valid(z) && saved.confirmed === confirmed && saved.z?.every((n, i) => n === z[i]);
         function point(hours) {
           const slot = t - hours * H,
             record = hours ? h.find((x) => Date.parse(x.asof) === slot) : r;
-          let s = structure(r.bars, r.days, z, confirmed, c.zones, slot);
-          let p = tilt(record?.signals, s);
-          if (hours && record?.structure_ok === false) {
+          const server = synced
+            ? r.progression?.find((x) => x.hours === hours && x.slot === slot)
+            : undefined;
+          let s = server?.s ?? structure(r.bars, r.days, z, confirmed, c.zones, slot);
+          let p = server?.p ?? tilt(record?.signals, s);
+          if (!server && hours && record?.structure_ok === false) {
             s = { ...s, regime: NA, valid: false, detail: "Missing structure in that snapshot" };
             p = tilt(record.signals, s);
           }
-          if (!record || (!hours && (stale || missed))) {
+          if ((!server && !record) || (!hours && (stale || missed))) {
             s = {
               ...s,
               valid: false,
@@ -950,7 +950,7 @@
           return { hours, s, p, slot };
         }
         const points = [72, 24, 0].map(point);
-        return { gate, issues, points, ...points[2], z, confirmed, stale, rules: c.zones };
+        return { gate, issues, points, ...points[2], z, confirmed, stale, preview, rules: c.zones };
       }
       function packet(r, v, candidates = suggest(r.bars, v.rules)) {
         const { s, p, z, issues } = v,
@@ -988,7 +988,7 @@ After the bullets, check the dashboard zones. Treat HUD suggestions as candidate
 - If Validity is Confirmed and the evidence is current, output exactly one line: Zones check: Confirmed zones remain valid — no update needed
   If structural closes justify tightening or widening a zone, replace that line with one line naming the zone, adjustment and supporting closes.
 
-=== VERIFIED TELEMETRY PACKET · BTC/USDT v1.2.1 ===
+=== VERIFIED TELEMETRY PACKET · BTC/USDT v1.2.2 ===
 Generated ${stamp(r.generated)} | Closed market slot ${stamp(r.asof)}
 Data Integrity Gate: ${v.gate}
 Issues: ${
@@ -996,7 +996,7 @@ Issues: ${
             .map(([k, x]) => k + " — " + x)
             .join(" | ") || "None"
         }
-Confirmed zones: Support ${band(z, 0)} | Resistance ${band(z, 2)} | Validity: ${s.status}
+${v.preview ? "WHAT-IF ONLY · temporary zones, unconfirmed" : "Confirmed zones"}: Support ${band(z, 0)} | Resistance ${band(z, 2)} | Validity: ${v.preview ? "Simulation only" : s.status}
 Zone confirmation: ${stamp(v.confirmed)}
 Mechanical read: ${s.regime} | Pressure: ${p.name} — ${p.reason}
 24H/72H progression recalculated with current zones
@@ -1093,7 +1093,8 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
         windowBars = 84,
         rec,
         timeout;
-      const key = "btc-hud-v1.2:" + location.pathname;
+      const previewLevels = scenario(location.search),
+        preview = !!previewLevels;
       function toast(x) {
         $("#toast").textContent = x;
         clearTimeout(timeout);
@@ -1156,7 +1157,7 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
         el.onpointerleave = () => ($("#cursor").textContent = "Closed candles · MYT");
       }
       function render() {
-        v = evaluate(r, h, c, z, confirmed, Date.now());
+        v = evaluate(r, h, c, z, confirmed, Date.now(), preview);
         const { s, p, gate, issues } = v,
           a = r.moves["24"];
         const clock = stamp(r.generated);
@@ -1174,7 +1175,14 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
         $("#zones").innerHTML =
           item("Support", band(z, 0), "mint") +
           item("Resistance", band(z, 2), "down") +
-          `<p><span class="badge ${s.status === "Confirmed" ? "mint" : "gold"}">${s.status}</span> ${!valid(z) && rec ? "Suggestions ready" : s.status.startsWith("Review") ? "Recheck saved levels" : valid(z) ? "Saved on this device" : "Set levels to evaluate structure"}</p>`;
+          `<p><span class="badge ${!preview && s.status === "Confirmed" ? "mint" : "gold"}">${preview ? "What-if only" : s.status}</span> ${preview ? "Temporary · shared levels unchanged" : valid(z) ? stamp(confirmed) : "Set levels on GitHub"}</p>` +
+          '<div class="inset"><div class="sub">HUD candidates</div>' +
+          item("Support", band(rec?.z, 0)) +
+          item("Resistance", band(rec?.z, 2)) +
+          "<small>" +
+          safe(rec?.note || "No eligible pair of swing zones found.") +
+          "</small></div>";
+        $("#origin").textContent = preview ? "Simulation" : "Shared via GitHub";
         $("#trail").innerHTML = v.points
           .map(
             (x) =>
@@ -1281,17 +1289,14 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
           );
         chart();
       }
-      function fill(levels) {
-        all("input").forEach((el, i) => (el.value = levels?.[i] ?? ""));
-      }
       async function boot() {
         for (const btn of all(".copy")) {
           btn.innerHTML = icon + "Copy Master Prompt + Data Packet";
           btn.disabled = true;
         }
-        $("#edit").disabled = $("#raw").disabled = true;
+        $("#raw").disabled = true;
         const load = async (file) => {
-          const x = await fetch(file + ".json", { cache: "no-store" });
+          const x = await fetch(file + ".json?t=" + Date.now(), { cache: "no-store" });
           if (!x.ok) throw Error(file);
           return x.json();
         };
@@ -1304,10 +1309,18 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
           h = [];
           r.errors.history = "History unavailable";
         }
-        try {
-          const saved = JSON.parse(localStorage.getItem(key));
-          if (valid(saved?.z) && num(saved.confirmed)) ({ z, confirmed } = saved);
-        } catch {}
+        const zoneDoc = await load("zones").catch(() => null);
+        ({ z, confirmed } = shared(zoneDoc));
+        if (!valid(z)) r.errors.zones = "Zones required";
+        if (preview) {
+          z = previewLevels;
+          confirmed = undefined;
+        } else if (valid(z) && JSON.stringify(shared(zoneDoc)) !== JSON.stringify(shared(r.zones)))
+          r.warnings.zones = "New zone version · recalculated locally pending snapshot";
+        const repo = /^[\w.-]+\/[\w.-]+$/.test(r.repository)
+          ? r.repository
+          : "aikeluargalee-tech/btc-regime-hud";
+        $("#edit").href = "https://github.com/" + repo + "/actions/workflows/set_zones.yml";
         if (/^[\w.-]+\/[\w.-]+$/.test(r.repository))
           $("#refresh").href = "https://github.com/" + r.repository + "/actions/workflows/update_regime.yml";
         else
@@ -1316,42 +1329,7 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
             toast("Open your repository → Actions → Update BTC Regime.");
           };
         rec = suggest(r.bars, c.zones);
-        $(".fields").innerHTML = ["Support low", "Support high", "Resistance low", "Resistance high"]
-          .map(
-            (x) =>
-              `<label>${x}<input type="number" required min="0.01" step="any" inputmode="decimal"></label>`,
-          )
-          .join("");
-        $("#edit").onclick = () => {
-          $("#recommend").textContent = rec
-            ? rec.note + " Suggested support " + band(rec.z, 0) + " and resistance " + band(rec.z, 2) + "."
-            : "No eligible pair of swing zones found. Enter levels manually.";
-          $("#validation").textContent = "";
-          $("#use").disabled = !rec;
-          fill(z || rec?.z);
-          $("#editor").showModal();
-        };
-        $("#use").onclick = () => fill(rec.z);
-        $("#cancel").onclick = () => $("#editor").close();
         $("#finish").onclick = () => $("#manual").close();
-        $("#form").onsubmit = (e) => {
-          e.preventDefault();
-          const levels = all("input").map((el) => el.valueAsNumber);
-          if (!valid(levels)) {
-            $("#validation").textContent = "Enter four positive, increasing prices with no overlap.";
-            return;
-          }
-          z = levels;
-          confirmed = Date.now();
-          try {
-            localStorage.setItem(key, JSON.stringify({ z, confirmed }));
-            toast("Zones saved on this device");
-          } catch {
-            toast("Storage blocked. Zones apply to this tab only.");
-          }
-          $("#editor").close();
-          render();
-        };
         for (const [i, btn] of all(".tabs button").entries())
           btn.onclick = () => {
             windowBars = [6, 42, 84][i];
@@ -1359,20 +1337,20 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
             chart();
           };
         render();
-        $("#edit").disabled = $("#raw").disabled = false;
+        $("#raw").disabled = false;
         $("#raw").onclick = () => copy(JSON.stringify(r, null, 2));
         for (const btn of all(".copy")) {
           btn.disabled = false;
-          btn.onclick = () => copy(packet(r, evaluate(r, h, c, z, confirmed, Date.now()), rec));
+          btn.onclick = () => copy(packet(r, evaluate(r, h, c, z, confirmed, Date.now(), preview), rec));
         }
         new ResizeObserver(chart).observe($("#plot"));
         async function refreshIfDue() {
-          if (document.hidden || $("#editor").open || $("#manual").open) return;
+          if (document.hidden || $("#manual").open) return;
           render();
-          if (Date.now() < Date.parse(r.asof) + STEP) return;
+
           try {
             const next = await load("regime_data");
-            if (next.generated !== r.generated && !$("#editor").open && !$("#manual").open) location.reload();
+            if (next.generated !== r.generated && !$("#manual").open) location.reload();
           } catch {
             /* Retain the visible snapshot and its age warning while offline. */
           }

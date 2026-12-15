@@ -356,9 +356,10 @@ def test_suggestions_are_candidates_only():
 
 
 def test_packet_keeps_candidates_separate_from_confirmed_zones():
-    js("""
-    for(const i of [24,36])r.bars[i][3]=92
-    for(const i of [30,42])r.bars[i][2]=109
+    js(
+        """
+    for(const i of [24,36])r.bars.at(-i)[3]=92
+    for(const i of [30,42])r.bars.at(-i)[2]=109
     const rec=suggest(r.bars,c.zones)
     assert(valid(rec.z))
     for(const [z,when,status] of [
@@ -375,4 +376,90 @@ def test_packet_keeps_candidates_separate_from_confirmed_zones():
         assert.equal(text,packet(r,v))
         assert(!/undefined|null|NaN/.test(text))
     }
-    """, f.collect(NOW,get=mock_get()))
+    """,
+        f.collect(NOW, get=mock_get()),
+    )
+
+
+def test_zone_form_and_read(tmp_path, monkeypatch):
+    path = tmp_path / "zones.json"
+    for k, v in zip(
+        ("S_LOW", "S_HIGH", "R_LOW", "R_HIGH"), ("40832.87", "42084.00", "48766.96", "51100.24")
+    ):
+        monkeypatch.setenv(k, v)
+    f.zones.set_from_env(path)
+    doc = f.zones.read(path)
+    assert doc["status"] == "Confirmed" and doc["confirmed_at_utc"].endswith("Z")
+    assert f.zones.prices(doc) == [40832.87, 42084, 48766.96, 51100.24]
+    monkeypatch.setenv("S_LOW", "42084")
+    with pytest.raises(SystemExit, match="s_low < s_high"):
+        f.zones.set_from_env(path)
+    assert f.zones.read(path) == doc
+
+
+@pytest.mark.parametrize(
+    "values",
+    [(2, 2, 3, 4), (1, 3, 3, 4), (1, 4, 3, 5), (1, 2, 4, 3), (0, 1, 2, 3), (1, 2, 3, float("inf"))],
+)
+def test_invalid_zone_order(values):
+    with pytest.raises(ValueError, match="s_high < r_low"):
+        f.zones.validate(values)
+
+
+def test_missing_zones_and_malformed(tmp_path):
+    path = tmp_path / "zones.json"
+    r = f.collect(NOW, get=mock_get())
+    for content in (None, "broken", "{}"):
+        if content is not None:
+            path.write_text(content)
+        f.zones.sync(r, [], f.zones.read(path), f.C["zones"])
+        s = r["progression"][-1]["s"]
+        assert s["status"] == "Zones required" and s["regime"] == "UNRESOLVED"
+        assert r["close"] == 100
+
+
+def test_server_progression_and_private_preview():
+    r = f.collect(NOW, get=mock_get())
+    h = [{"asof": f.iso(T - k * H), "signals": r["signals"], "structure_ok": True} for k in (72, 24, 0)]
+    for i in (5, 9):
+        r["bars"][-i][3] = 91
+    for i in (14, 18):
+        r["bars"][-i][2] = 109
+    doc = f.zones.confirmed([90, 92, 108, 110], f.iso(T))
+    f.zones.sync(r, h, doc, f.C["zones"])
+    assert [x["hours"] for x in r["progression"]] == [72, 24, 0]
+    assert h[-1]["evaluation"]["s"]["regime"] == "CONFIRMED RANGE"
+    assert h[0]["evaluation"]["s"]["regime"] == "UNRESOLVED"
+    js(
+        """
+    const {z,confirmed}=shared(r.zones)
+    const v=evaluate(r,[],c,z,confirmed,now)
+    for(const x of v.points){
+      assert.deepEqual(x.s,structure(r.bars,r.days,z,confirmed,c.zones,x.slot))
+      assert.deepEqual(x.p,tilt(r.signals,x.s))
+    }
+    assert.equal(v.s.regime,"CONFIRMED RANGE")
+    assert.equal(scenario("?s=92-90&r=102-103"),undefined)
+    const alt=scenario("?s=80-85&r=97-99")
+    const test=evaluate(r,[],c,alt,undefined,now,true)
+    assert.equal(test.s.regime,"REBOUND DEVELOPING")
+    assert(packet(r,test).includes("WHAT-IF ONLY"))
+    assert.deepEqual(shared(r.zones).z,[90,92,108,110])
+    """,
+        r,
+    )
+    f.zones.sync(r, h, f.zones.confirmed([80, 85, 97, 99], f.iso(T)), f.C["zones"])
+    assert all(x["evaluation"]["s"]["regime"] == "REBOUND DEVELOPING" for x in h)
+
+
+def test_server_review_and_failed_break():
+    r = f.collect(NOW, get=mock_get())
+    r["bars"][-3][4] = r["bars"][-2][4] = 111
+    doc = f.zones.confirmed([90, 92, 108, 110], f.iso(T - 31 * f.D))
+    f.zones.sync(r, [], doc, f.C["zones"])
+    s = r["progression"][0]["s"]
+    assert s["failed"] == 1 and s["status"] == "Review due"
+    r["bars"][-1][4] = 120
+    f.zones.sync(r, [], doc, f.C["zones"])
+    s = r["progression"][0]["s"]
+    assert s["status"] == "Review required" and s["regime"] == "UNRESOLVED"
