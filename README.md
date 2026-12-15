@@ -1,0 +1,45 @@
+# BTC Regime HUD v1.2
+
+A mobile BTC/USDT monitor for closed-candle structure, spot flow, leverage, volatility and macro observations. Python collects 13 public feeds. A static page evaluates the zones you confirm in your browser. There are no API keys, trade orders, position sizes or AI requests. Copying puts the prompt and observations on your clipboard.
+
+## Publish in three steps
+
+1. Create an **empty public repository** named `btc-regime-hud` on GitHub. Leave the README, license and .gitignore boxes unchecked. In PowerShell, open the project folder containing this README. Replace `YOUR_USERNAME` below with your GitHub username. For an extracted ZIP, first run `git init -b main`, `git add .` and `git commit -m "Build BTC Regime HUD v1.2"`. The supplied local Git checkout already has that commit.
+
+   ```powershell
+   git remote add origin https://github.com/YOUR_USERNAME/btc-regime-hud.git
+   git push -u origin main
+   ```
+
+2. Open **Settings → Pages → Build and deployment → Source → GitHub Actions**. Enable Actions under **Settings → Actions → General** if disabled. The workflow requests contents write access for its snapshot commit and Pages write and ID token access for deployment. Repository rules must permit the Actions bot to update the two JSON files on main.
+3. Open **Actions → Update BTC Regime → Run workflow → main → Run workflow**. Check both jobs, then follow the deployment URL or open `https://YOUR_USERNAME.github.io/btc-regime-hud/`. Expand the health badge to check the feeds. A successful deployment can contain partial data. The first snapshot starts the history.
+
+The UTC schedule is `5 */4 * * *`, targeting 00:05, 04:05, 08:05, 12:05, 16:05 and 20:05 MYT. Runs can start late. **Trigger Refresh** opens the workflow page for a signed-in manual run. After changing code or thresholds, run the workflow again to publish.
+
+## Run locally
+
+Python 3.11+ and Node.js 20+ on PATH are needed for the tests. The collector uses only the Python standard library. From the repository root, run the following commands.
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Open [the local dashboard](http://127.0.0.1:8000/). The starter contains no market values. To collect live readings, run `python scripts/fetch_regime_data.py` in a second terminal in this folder and reload. This updates both JSON files. Tests use mocked responses, block network access and exercise the actual JavaScript with Node.
+
+## Read the HUD
+
+- Choose **Review zones**. Suggestions come from nearby closed 4H pivot clusters, with single pivots marked tentative. Edit and confirm all four levels in order. Saved levels remain in this browser. The packet includes them when copied. Repository snapshots contain no personal zones.
+- The same confirmed zones apply to the current, 24H and 72H comparisons. Missing exact slots stay unavailable until history builds. The collector keeps one entry per 4H slot for 30 days, capped at 180. A repeated manual run cannot add an extra stabilization period. The chart uses 84 closed bars plus 18 earlier bars for historical comparisons.
+- A break needs two consecutive 4H closes or a daily close beyond the outer edge. Returning inside within two more bars records a failed break. A range needs 72 hours inside and two defenses per side. A touch must close back beyond the inner edge on a subsequent bar within eight hours. Another test requires 12 hours and a 0.75% reset. A 5% overshoot flags the zones for review and suppresses the verdict. A 30-day reminder leaves them editable.
+- Pressure precedence runs from unavailable through recovery, deleveraging, downside pressure, stabilization, potential absorption and balanced. Python records the zone-independent evidence. The browser promotes recovery only after a confirmed upside break. A flush on either horizon excludes recovery. Stabilization needs two consecutive qualifying slots.
+- **Copy Master Prompt + Data Packet** includes the integrity status, MYT timestamps, zone history comparisons and two external checks for ETF fund composition and event risk. Paste it into an AI with web access. Without web access those checks stay unavailable.
+
+## Data and maintenance
+
+Edit [docs/config.json](docs/config.json) for thresholds. Percent changes use percentage units. The values are monitoring heuristics with no proven predictive performance. The last closed daily close anchors all three SMA distances. Realized volatility uses 30 daily log returns, sample deviation and annualization by √365.
+
+[Binance spot](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints) supplies OHLCV and taker buys. [OKX](https://www.okx.com/docs-v5/en/) supplies native BTC OI and BTC taker volume for BTC-USDT-SWAP. Changes use matching completed hourly buckets at the same 4H boundary as price. Current OI and indicative funding are separately timestamped. Only settlements drive funding classification. The [OKX funding formula](https://www.okx.com/en-us/help/perps-funding-fee-mechanism) can produce +0.010% near spot. [Deribit](https://docs.deribit.com/api-reference/market-data/public-get_volatility_index_data) uses an eight-day buffer for the exact seven-day DVOL change.
+
+[FRED](https://fred.stlouisfed.org/) displays each observation date. The spread uses the latest fresh common date. US federal holidays and weekends are excluded from lag estimates. Stale macro data affects only macro. A blocked OKX feed leaves price and spot intact. Missing readings carry DATA UNAVAILABLE and a reason. A missed 4H update suppresses the current verdict after its grace period. The snapshot itself becomes stale after eight hours.

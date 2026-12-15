@@ -1,0 +1,27 @@
+{
+  "version": "1.2",
+  "_units": "Percent values are percentage points (0.01 means 0.010%). Horizons run to the same completed UTC four-hour boundary.",
+  "moves": {
+    "24": {"priceFlat": 0.5, "oiFlat": 1, "oiGentle": 3, "flush": 4},
+    "72": {"priceFlat": 1, "oiFlat": 1.5, "oiGentle": 4, "flush": 6}
+  },
+  "funding": {"negative": -0.0025, "neutralMax": 0.005, "elevated": 0.01, "hits": 2, "window": 3, "extreme": 0.03, "intervalHours": 8, "baselineDays": 7},
+  "stabilityCloses": 2,
+  "zones": {
+    "days": 14, "break4h": 2, "defenseBars": 2, "spacingHours": 12, "resetPct": 0.75,
+    "minRangeHours": 72, "minDefenses": 2, "reviewPct": 5, "reviewDays": 30,
+    "pivotWing": 2, "clusterPct": 1, "minWidthPct": 0.4, "minPivots": 2
+  },
+  "dvol": {"high": 80, "veryHigh": 100, "changePoints": 5, "days": 7},
+  "policySpreadPP": 0.25,
+  "freshness": {
+    "snapshotWarnMinutes": 270, "snapshotStaleMinutes": 480,
+    "graceMinutes": {"4h": 15, "1d": 30, "1w": 60, "funding": 30, "hourly": 30},
+    "currentMinutes": 15, "clockSkewSeconds": 60,
+    "fredBusinessDays": {"standard": [3, 5], "DTWEXBGS": [5, 10]}
+  },
+  "historySlots": 180,
+  "averages": {"200D": 200, "50W": 50, "200W": 200},
+  "landmarkDays": [7, 14, 30],
+  "realizedDays": 30
+}

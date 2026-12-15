@@ -1,0 +1,2 @@
+# Collector uses the Python 3.11+ standard library. Tests also use Node.js 20+.
+pytest>=8,<10

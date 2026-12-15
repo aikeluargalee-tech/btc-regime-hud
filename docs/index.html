@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1016" />
+    <title>BTC Regime HUD · v1.2</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0e13;
+        --card: #11171f;
+        --line: #26303c;
+        --ink: #eff4fa;
+        --muted: #9caabc;
+        --green: #5cdfba;
+        --red: #ff8089;
+        --gold: #ffb652;
+        --blue: #89baff;
+        --mono: ui-monospace, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      header,
+      footer {
+        width: min(1180px, 94%);
+        margin: auto;
+      }
+      button,
+      a,
+      input,
+      summary {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a,
+      summary {
+        cursor: pointer;
+      }
+      button,
+      a {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 10px 14px;
+        background: #19222c;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        min-height: 42px;
+      }
+      button:hover,
+      a:hover {
+        filter: brightness(1.18);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus,
+      summary:focus-visible {
+        outline: 2px solid var(--blue);
+      }
+      header,
+      .row,
+      .brand,
+      .tools,
+      .tabs {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      .row {
+        justify-content: space-between;
+      }
+      header {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .coin {
+        display: grid;
+        place-items: center;
+        width: 37px;
+        height: 37px;
+        background: #ffab36;
+        color: #171107;
+        border-radius: 50%;
+        font: bold 27px Arial;
+        transform: rotate(12deg);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 20px;
+        letter-spacing: -0.6px;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.25px;
+      }
+      h3 {
+        font-size: 13px;
+      }
+      small,
+      .minor,
+      .sub,
+      footer {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .sub {
+        font: 600 11px var(--mono);
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+      .version,
+      .badge,
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font: 600 11px/1.4 var(--mono);
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: #202a36;
+        color: var(--muted);
+      }
+      .badge:before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .gold,
+      .na {
+        color: var(--gold);
+      }
+      .mint,
+      .up {
+        color: var(--green);
+      }
+      .down {
+        color: var(--red);
+      }
+      .blue {
+        color: var(--blue);
+      }
+      .na {
+        background: #322819;
+        border-radius: 5px;
+        font: 11px var(--mono);
+        padding: 3px 6px;
+      }
+      .primary {
+        background: var(--gold);
+        color: #201405;
+        border-color: transparent;
+        font-weight: 700;
+      }
+      .primary svg {
+        width: 17px;
+        height: 17px;
+      }
+      .status {
+        margin: 18px 0;
+        flex-wrap: wrap;
+      }
+      .status summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .status summary:after {
+        content: "⌄";
+        color: var(--muted);
+      }
+      .status summary::-webkit-details-marker {
+        display: none;
+      }
+      .grid,
+      .tiers {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: minmax(0, 1.65fr) minmax(345px, 1fr);
+      }
+      .tiers {
+        grid-template-columns: 1fr 1fr;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        min-width: 0;
+        padding: 21px;
+      }
+      .price {
+        font-size: clamp(26px, 3.2vw, 38px);
+        font-weight: 650;
+        letter-spacing: -1.1px;
+        line-height: 1.35;
+      }
+      .chart {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .chart .row {
+        flex-wrap: wrap;
+      }
+      .tabs {
+        gap: 3px;
+        border: 1px solid var(--line);
+        background: #0c1117;
+        padding: 3px;
+        border-radius: 9px;
+      }
+      .tabs button {
+        border: 0;
+        min-height: 30px;
+        color: var(--muted);
+        background: none;
+        font: 600 12px var(--mono);
+        padding: 5px 10px;
+      }
+      .tabs button.on {
+        background: #2a3441;
+        color: white;
+        border-radius: 6px;
+      }
+      .plot {
+        min-height: 248px;
+        flex: 1;
+        position: relative;
+        margin: 18px 0 6px;
+        overflow: hidden;
+      }
+      .plot svg {
+        position: absolute;
+        inset: 0;
+      }
+      .empty {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        gap: 8px;
+        background:
+          repeating-linear-gradient(0deg, #1d2630 0px, #1d2630 1px, transparent 1px, transparent 20%),
+          repeating-linear-gradient(90deg, #1d2630 0px, #1d2630 1px, transparent 1px, transparent 16.66%);
+      }
+      .empty div {
+        background: var(--card);
+        padding: 18px;
+        border: 1px dashed #354050;
+        border-radius: 12px;
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+        padding-top: 13px;
+        font: 12px var(--mono);
+      }
+      .legend span:before {
+        content: "";
+        display: inline-block;
+        border-radius: 2px;
+        width: 9px;
+        height: 9px;
+        background: currentColor;
+        margin-right: 6px;
+      }
+      .side {
+        display: grid;
+        gap: 14px;
+      }
+      .verdict {
+        background: linear-gradient(120deg, #18222f, #11171f 75%);
+      }
+      .verdict h2 {
+        font-size: 23px;
+        margin: 10px 0 5px;
+        letter-spacing: -0.7px;
+      }
+      .verdict p,
+      .zone p {
+        margin-top: 7px;
+        font-size: 13px;
+        color: #bac6d4;
+      }
+      .tilt {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid #303a47;
+      }
+      .tilt strong {
+        font-size: 16px;
+      }
+      .zone .row {
+        margin-bottom: 8px;
+      }
+      .zone button {
+        min-height: 36px;
+        font-size: 13px;
+        padding: 6px 12px;
+      }
+      .item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid #212b36;
+        font-size: 13px;
+      }
+      .item:last-child {
+        border: 0;
+      }
+      .item > span:first-child {
+        color: var(--muted);
+      }
+      .item b {
+        text-align: right;
+        font-weight: 550;
+        overflow-wrap: anywhere;
+      }
+      .trail {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .trail div {
+        border-left: 2px solid #374353;
+        padding-left: 14px;
+      }
+      .trail div:last-child {
+        border-color: var(--gold);
+      }
+      .trail b {
+        display: block;
+        font-size: 14px;
+        margin: 5px 0;
+      }
+      .trail i {
+        font-size: 13px;
+        font-style: normal;
+      }
+      .history {
+        margin: 16px 0 26px;
+      }
+      .heading {
+        margin: 0 0 13px;
+      }
+      .tier {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .tier .tag {
+        color: var(--gold);
+        background: #332818;
+      }
+      .tier small {
+        margin-left: auto;
+      }
+      .inset {
+        padding: 12px;
+        background: #0c1118;
+        border-radius: 10px;
+        margin-top: 12px;
+      }
+      .inset .item {
+        padding: 6px 0;
+      }
+      .tier + div {
+        margin-top: 12px;
+      }
+      .minor {
+        line-height: 1.55;
+      }
+      .note {
+        margin-top: 12px;
+      }
+      footer {
+        padding: 20px 0 32px;
+      }
+      .mobile {
+        display: none;
+      }
+      dialog {
+        background: var(--card);
+        border: 1px solid #384553;
+        border-radius: 18px;
+        color: var(--ink);
+        width: min(450px, 94vw);
+        padding: 22px;
+      }
+      dialog::backdrop {
+        background: #020509ba;
+        backdrop-filter: blur(4px);
+      }
+      dialog p {
+        margin: 12px 0;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 18px 0;
+      }
+      input,
+      textarea {
+        width: 100%;
+        background: var(--bg);
+        border: 1px solid #344052;
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: 5px;
+        font-size: 16px;
+      }
+      label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #toast {
+        position: fixed;
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #e7eff7;
+        color: #0a0e13;
+        box-shadow: 0 4px 25px #0006;
+        border-radius: 10px;
+        padding: 10px 17px;
+        font-weight: 600;
+        width: max-content;
+        max-width: 94vw;
+        z-index: 5;
+      }
+      #toast:empty {
+        display: none;
+      }
+      @media (max-width: 930px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .tools .primary {
+          display: none;
+        }
+        .mobile {
+          display: flex;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          z-index: 4;
+          background: #0a0e13eb;
+          border-top: 1px solid var(--line);
+          padding: 10px 4% calc(10px + env(safe-area-inset-bottom));
+        }
+        .mobile button {
+          width: 100%;
+          min-height: 48px;
+        }
+        body {
+          padding-bottom: 80px;
+        }
+        .card {
+          padding: 16px;
+        }
+      }
+      @media (max-width: 760px) {
+        .grid,
+        .tiers {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .side {
+          display: contents;
+        }
+        .verdict {
+          grid-row: 1;
+        }
+        .plot {
+          min-height: 205px;
+          margin-top: 10px;
+        }
+        .trail {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .trail div {
+          display: grid;
+          grid-template-columns: 60px 1fr;
+          align-items: center;
+          gap: 2px;
+        }
+        .trail i {
+          grid-column: 2;
+        }
+        .trail b {
+          margin: 0;
+          font-size: 13px;
+        }
+        .history .row {
+          align-items: start;
+          flex-direction: column;
+          gap: 3px;
+        }
+        .trail .sub {
+          grid-row: span 2;
+        }
+        .card {
+          border-radius: 13px;
+        }
+        .status summary {
+          gap: 7px;
+          flex-wrap: wrap;
+        }
+        .status {
+          margin: 12px 0;
+        }
+        header {
+          padding: 14px 0;
+          flex-wrap: wrap;
+        }
+        .tools {
+          gap: 6px;
+        }
+        .tools button,
+        .tools a {
+          min-height: 34px;
+          padding: 7px 9px;
+          font-size: 12px;
+        }
+        h1 {
+          font-size: 18px;
+        }
+        .coin {
+          width: 31px;
+          height: 31px;
+          font-size: 23px;
+        }
+        .sub {
+          font-size: 10px;
+        }
+        .verdict h2 {
+          font-size: 21px;
+        }
+        .tilt {
+          margin-top: 10px;
+          padding-top: 10px;
+        }
+        .tier small {
+          font-size: 11px;
+        }
+        .tier {
+          gap: 6px;
+        }
+        .tabs button {
+          padding: 5px 8px;
+        }
+        .legend {
+          font-size: 11px;
+          gap: 10px;
+        }
+        .item {
+          font-size: 12px;
+        }
+        .price {
+          font-size: 26px;
+        }
+        .history {
+          margin: 12px 0 22px;
+        }
+        .heading small {
+          display: none;
+        }
+      }
+      @media (max-width: 490px) {
+        .tools {
+          width: 100%;
+        }
+        .tools > * {
+          flex: 1;
+        }
+        .status small {
+          font-size: 11px;
+        }
+        .status .badge {
+          font-size: 10px;
+        }
+        main,
+        header,
+        footer {
+          width: 92%;
+        }
+        .tier h2 {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="coin" aria-hidden="true">₿</span>
+        <h1>BTC Regime HUD</h1>
+        <span class="version">v1.2</span>
+      </div>
+      <div class="tools">
+        <button id="raw">Copy Raw JSON</button
+        ><a id="refresh" target="_blank" rel="noopener" href="https://github.com/">Trigger Refresh ↗</a
+        ><button class="primary copy"></button>
+      </div>
+    </header>
+    <main>
+      <details class="status">
+        <summary id="status">Checking data integrity…</summary>
+        <div id="issues" class="inset minor"></div>
+      </details>
+      <section class="grid">
+        <div class="card chart">
+          <div class="row">
+            <div>
+              <div class="sub">BTC / USDT · 4H close</div>
+              <div class="price" id="price"></div>
+            </div>
+            <div class="tabs"><button>24H</button><button>7D</button><button class="on">14D</button></div>
+          </div>
+          <div id="quote" class="minor"></div>
+          <div
+            class="plot"
+            id="plot"
+            role="img"
+            aria-label="Closed four-hour BTC candlesticks with confirmed zones"
+          ></div>
+          <div class="legend">
+            <span class="mint">Support</span><span class="down">Resistance</span
+            ><small id="cursor">Closed candles · MYT</small>
+          </div>
+        </div>
+        <div class="side">
+          <section class="card verdict" id="verdict"></section>
+          <section class="card zone">
+            <div class="row">
+              <h2>Structural zones</h2>
+              <button id="edit">Review zones</button>
+            </div>
+            <div id="zones"></div>
+          </section>
+        </div>
+      </section>
+      <section class="card history">
+        <div class="row">
+          <h2>Regime progression</h2>
+          <small>Recalculated with current zones · MYT</small>
+        </div>
+        <div id="trail" class="trail"></div>
+      </section>
+      <div class="row heading">
+        <h2>Market evidence</h2>
+        <small>Closed structure first · ETF and event checks pending AI review</small>
+      </div>
+      <section class="tiers" id="tiers"></section>
+    </main>
+    <footer>
+      BTC/USDT spot · Binance Vision &nbsp; / &nbsp; OKX &nbsp; / &nbsp; Deribit &nbsp; / &nbsp; FRED<br />Mechanical
+      pre-read only. Paste the packet into your AI auditor for independent review.
+    </footer>
+    <div class="mobile"><button class="primary copy"></button></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <dialog id="editor">
+      <form id="form">
+        <div class="row">
+          <h2>Review structural zones</h2>
+          <button type="button" id="cancel">Close</button>
+        </div>
+        <p id="recommend" class="minor"></p>
+        <button type="button" id="use">Use suggestions</button>
+        <div class="fields"></div>
+        <p class="minor">
+          Saved only in this browser. The dashboard recalculates prior readings against these levels.
+        </p>
+        <p id="validation" class="down" role="alert"></p>
+        <button class="primary" type="submit">Confirm &amp; save zones</button>
+      </form>
+    </dialog>
+    <dialog id="manual">
+      <h2>Copy manually</h2>
+      <p>Your browser blocked clipboard access. Select and copy the text below.</p>
+      <textarea rows="10" readonly></textarea><button id="finish">Close</button>
+    </dialog>
+    <script>
+      const NA = "DATA UNAVAILABLE",
+        H = 3600000,
+        D = 24 * H,
+        STEP = 4 * H;
+      const num = Number.isFinite;
+      const fmt = (n, d = 2, unit = "", sign = false) =>
+        num(n)
+          ? (sign && n > 0 ? "+" : "") +
+            n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) +
+            unit
+          : NA;
+      const pct = (n, d = 2) => fmt(n, d, "%", true);
+      const stamp = (t) => {
+        const ms = typeof t === "number" ? t : Date.parse(t);
+        return num(ms) ? new Date(ms + 8 * H).toISOString().slice(0, 16).replace("T", " ") + " MYT" : NA;
+      };
+      const span = (a) => (Array.isArray(a) ? a.map((x) => fmt(x)).join(" – ") : NA);
+      const valid = (z) =>
+        Array.isArray(z) && z.length === 4 && z.every((x, i) => num(x) && x > 0 && (!i || x > z[i - 1]));
+      const band = (z, i) => (valid(z) ? span(z.slice(i, i + 2)) : NA);
+      const fundingNote =
+        "OKX’s standard 8H interest-rate clamp can produce +0.010% near spot. Repeated baseline prints alone do not prove crowding.";
+      function suggest(bars, c) {
+        const a = bars.slice(-c.days * 6),
+          last = a.at(-1)?.[4],
+          w = c.pivotWing;
+        function level(j, side) {
+          const pivots = [];
+          for (let i = w; i < a.length - w; i++) {
+            const v = a[i][j],
+              others = a.slice(i - w, i + w + 1).map((x) => x[j]);
+            if (
+              side * (v - last) > 0 &&
+              others.every((x) => side * (v - x) >= 0) &&
+              others.some((x) => x !== v)
+            )
+              pivots.push([i, v]);
+          }
+          const clusters = pivots
+            .map(([, v]) => {
+              const points = [];
+              for (const [i, x] of pivots)
+                if (
+                  Math.abs(x / v - 1) * 100 <= c.clusterPct &&
+                  (!points.length || 4 * (i - points.at(-1)[0]) >= c.spacingHours)
+                )
+                  points.push([i, x]);
+              const values = points.map((x) => x[1]),
+                half = (v * c.minWidthPct) / 200;
+              return {
+                n: points.length,
+                pair: [Math.min(...values, v - half), Math.max(...values, v + half)].map(
+                  (x) => +x.toFixed(2),
+                ),
+                dist: Math.abs(last - v),
+              };
+            })
+            .filter((x) => side * (x.pair[side < 0 ? 1 : 0] - last) > 0);
+          return clusters.sort((x, y) => y.n - x.n || x.dist - y.dist)[0];
+        }
+        const s = level(3, -1),
+          r = level(2, 1);
+        return s && r
+          ? {
+              z: [...s.pair, ...r.pair],
+              note:
+                `Over ${c.days} days, support has ${s.n} swing low(s) and resistance has ${r.n} swing high(s).` +
+                (Math.min(s.n, r.n) < c.minPivots
+                  ? " A single pivot is tentative. Check it before saving."
+                  : ""),
+            }
+          : null;
+      }
+      function structure(bars, days, z, confirmed, c, at) {
+        const a = bars.filter((x) => x[0] <= at).slice(-c.days * 6),
+          last = a.at(-1),
+          day = days.filter((x) => x[0] <= at).at(-1);
+        const base = {
+          regime: "UNRESOLVED",
+          status: valid(z) ? "Confirmed" : "Zones required",
+          detail: "Waiting for the latest closed candles.",
+          valid: false,
+        };
+        if (!valid(z)) return { ...base, detail: "Confirm support and resistance on this device." };
+        if (!last || last[0] !== at || day?.[0] !== Math.floor(at / D) * D || a.length < c.break4h)
+          return base;
+        const [sl, sh, rl, rh] = z,
+          price = last[4];
+        const side = (x) => (x < sl ? -1 : x > rh ? 1 : 0);
+        let lastBreak = 0,
+          breakAt = 0,
+          failed = 0,
+          inside = 0,
+          from = 0,
+          count = 0,
+          source = "";
+        const daily = new Map(days.map((x) => [x[0], x[4]]));
+        for (let i = 0; i < a.length; i++) {
+          const [t, , , , v] = a[i],
+            dir = side(v);
+          count = dir && i && side(a[i - 1][4]) === dir ? count + 1 : dir ? 1 : 0;
+          if (dir) {
+            inside = 0;
+            from = i + 1;
+          } else inside++;
+          const dailyBreak = dir && daily.has(t) && side(daily.get(t)) === dir;
+          if (dir !== lastBreak && lastBreak) {
+            if (t - breakAt <= c.defenseBars * STEP && !dir) failed++;
+            lastBreak = 0;
+          }
+          if (dir && !lastBreak && (dailyBreak || count >= c.break4h)) {
+            lastBreak = dir;
+            breakAt = t;
+            source = dailyBreak ? "daily close" : c.break4h + " consecutive 4H closes";
+          }
+        }
+        function defenses(support) {
+          let hits = 0,
+            tests = 0,
+            prev = -Infinity,
+            reset = true;
+          const inner = support ? sh : rl;
+          for (let i = from; i < a.length; i++) {
+            const [t, , h, l, v] = a[i];
+            const touch = support ? l <= sh && h >= sl : h >= rl && l <= rh;
+            if (touch && reset && t - prev >= c.spacingHours * H) {
+              tests++;
+              reset = false;
+              prev = t;
+              const confirm = a
+                .slice(i + 1, i + 1 + c.defenseBars)
+                .find((x) => (support ? x[4] > inner : x[4] < inner));
+              if (confirm) hits++;
+            }
+            if (
+              !touch &&
+              (support ? v >= inner * (1 + c.resetPct / 100) : v <= inner * (1 - c.resetPct / 100))
+            )
+              reset = true;
+          }
+          return { hits, tests };
+        }
+        const s = defenses(true),
+          r = defenses(false);
+        const range = inside * 4 >= c.minRangeHours && s.hits >= c.minDefenses && r.hits >= c.minDefenses;
+        const far = price > rh * (1 + c.reviewPct / 100) || price < sl * (1 - c.reviewPct / 100);
+        const old = at - confirmed >= c.reviewDays * D;
+        const broken = lastBreak < 0 ? "Below support" : lastBreak > 0 ? "Above resistance" : "";
+        const detail = broken
+          ? broken + " · " + source
+          : side(price)
+            ? "One outside close · awaiting confirmation"
+            : range
+              ? "Both boundaries defended"
+              : "No confirmed break or range";
+        return {
+          status: far ? "Review required" : old ? "Review due" : "Confirmed",
+          valid: !far,
+          detail,
+          failed,
+          s,
+          r,
+          hours: inside * 4,
+          regime: far
+            ? "UNRESOLVED"
+            : lastBreak < 0
+              ? "DECLINE DEVELOPING"
+              : lastBreak > 0
+                ? "REBOUND DEVELOPING"
+                : range
+                  ? "CONFIRMED RANGE"
+                  : "UNRESOLVED",
+          ds: (sl / price - 1) * 100,
+          dr: (rh / price - 1) * 100,
+        };
+      }
+      function tilt(signals, structure) {
+        const p = signals?.pressure;
+        if (!p || p === NA)
+          return { name: NA, reason: "Missing aligned spot, OI or settled funding evidence." };
+        if (
+          signals.recovery &&
+          structure.valid &&
+          structure.regime === "REBOUND DEVELOPING" &&
+          !["Deleveraging Underway", "Downside Pressure"].includes(p)
+        )
+          return {
+            name: "Recovery Confirmation",
+            reason: "Confirmed break with rising price, positive spot flow and controlled leverage.",
+          };
+        return { name: p, reason: signals.reason };
+      }
+      function evaluate(r, h, c, z, confirmed, now) {
+        const t = Date.parse(r.asof),
+          age = (now - Date.parse(r.generated)) / 60000;
+        const f = c.freshness;
+        const stale = !num(age) || age > f.snapshotStaleMinutes || age < -f.clockSkewSeconds / 60;
+        const issues = { ...r.errors, ...r.warnings };
+        const missed = num(t) && now >= t + STEP + f.graceMinutes["4h"] * 60000;
+        if (missed) issues.close = "New 4H close overdue";
+        if (stale) issues.snapshot = num(age) ? "Stale or invalid timestamp" : "No snapshot yet";
+        else if (age > f.snapshotWarnMinutes) issues.snapshot = "Refresh delayed";
+        const gate = stale
+          ? num(age)
+            ? "STALE"
+            : "AWAITING DATA"
+          : Object.keys(issues).length
+            ? "DEGRADED"
+            : "HEALTHY";
+        function point(hours) {
+          const slot = t - hours * H,
+            record = hours ? h.find((x) => Date.parse(x.asof) === slot) : r;
+          let s = structure(r.bars, r.days, z, confirmed, c.zones, slot);
+          let p = tilt(record?.signals, s);
+          if (hours && record?.structure_ok === false) {
+            s = { ...s, regime: NA, valid: false, detail: "Missing structure in that snapshot" };
+            p = tilt(record.signals, s);
+          }
+          if (!record || (!hours && (stale || missed))) {
+            s = {
+              ...s,
+              valid: false,
+              regime: hours ? NA : "UNRESOLVED",
+              detail: hours ? "No exact historical snapshot" : issues.snapshot || issues.close,
+            };
+            p = {
+              name: NA,
+              reason: hours ? "No exact historical snapshot" : "Refresh required for a current reading.",
+            };
+          }
+          return { hours, s, p, slot };
+        }
+        const points = [72, 24, 0].map(point);
+        return { gate, issues, points, ...points[2], z, confirmed, stale, rules: c.zones };
+      }
+      function packet(r, v) {
+        const { s, p, z, issues } = v,
+          a = r.moves["24"],
+          b = r.moves["72"],
+          prev = r.bars.at(-2),
+          last = r.bars.at(-1);
+        const row = (x) => (x && Array.isArray(x) ? fmt(x[4]) + " (" + stamp(x[0]) + ")" : NA);
+        const progression = v.points
+          .map(
+            (x) => `${x.hours ? x.hours + "H ago" : "Now"} (${stamp(x.slot)}) — ${x.s.regime} | ${x.p.name}`,
+          )
+          .join("\n");
+        return `You are my objective, zero-hype BTC Regime Auditor. I trade unleveraged BTC/USDT spot swings over weeks to months. My default is no trade. Capital preservation comes first.
+Assess further decline, durable rebound, confirmed range or unresolved conditions. Audit contradictions independently. No trade signals, entries, sizing or automatic execution.
+
+RULES
+1. Treat measured values as supplied. Never invent, replace or fill DATA UNAVAILABLE. Respect the integrity gate. Stale or missing core evidence means unresolved. Distinguish historical observations from current conditions.
+2. Search the live web ONLY for the two flagged gaps below. Cite sources and dates. Without access mark them DATA UNAVAILABLE. Separate IBIT and FBTC activity from broad flows. Report possible rotation without inferring tax motives from totals alone.
+3. Closed price structure sets the regime. ${v.rules.break4h} consecutive 4H closes or a daily close outside the outer boundary confirm a break. Wicks do not count. Range requires at least ${v.rules.minRangeHours} hours and ${v.rules.minDefenses} separate defenses on each side. Mid-range drift is unresolved.
+4. Spot delta and ETF breadth test demand. Native BTC OI and settled funding assess fragility. A bounce on shrinking OI may be short covering. A falling-price flush cannot confirm stabilization. Volatility, macro and events modify risk only. Never use indicator voting.
+
+OUTPUT
+Give exactly six concise log lines
+Date (MYT)
+Regime & pressure tilt
+Key zones & cycle MAs
+Spot demand & five-session ETF breadth
+Leverage & macro risk
+No-trade posture & exact closed-candle and flow evidence that would change the read
+Then at most four short bullets on downside vs rebound, tier conflicts, dated live findings and what remains unresolved.
+
+=== VERIFIED TELEMETRY PACKET · BTC/USDT v1.2 ===
+Generated ${stamp(r.generated)} | Closed market slot ${stamp(r.asof)}
+Data Integrity Gate: ${v.gate}
+Issues: ${
+          Object.entries(issues)
+            .map(([k, x]) => k + " — " + x)
+            .join(" | ") || "None"
+        }
+Confirmed zones: Support ${band(z, 0)} | Resistance ${band(z, 2)} | Validity: ${s.status}
+Zone confirmation: ${stamp(v.confirmed)}
+Mechanical read: ${s.regime} | Pressure: ${p.name} — ${p.reason}
+24H/72H progression recalculated with current zones
+${progression}
+
+[TIER 1 · CLOSED STRUCTURE]
+Daily OHLCV: ${
+          Array.isArray(r.day)
+            ? r.day
+                .slice(1)
+                .map((x) => fmt(x))
+                .join(" / ")
+            : NA
+        } | ${stamp(r.day?.[0])}
+Weekly close: ${row(r.week)}
+Last two 4H closes: ${row(prev)} → ${row(last)}
+Break: ${s.detail} | Move to S_low ${pct(s.ds)} | Move to R_high ${pct(s.dr)}
+Support tests/defenses ${s.s ? s.s.tests + "/" + s.s.hits : NA} | Resistance tests/rejections ${s.r ? s.r.tests + "/" + s.r.hits : NA} | Inside ${fmt(s.hours, 0, "H")} | Failed breaks ${fmt(s.failed, 0)}
+${Object.entries(r.ranges)
+  .map(([k, x]) => k + "D range " + span(x))
+  .join(" | ")}
+${Object.entries(r.ma)
+  .map(([k, x]) => k + " SMA " + fmt(x.value) + " | daily close vs SMA " + pct(x.distance))
+  .join("\n")}
+Cycle context: ${r.context}
+
+[TIER 2 · BINANCE SPOT]
+${[a, b].map((x, i) => `${i ? "72H" : "24H"} price ${pct(x.price)} | Spot CVD ${fmt(x.cvd, 2, " BTC", true)} | ${x.flow}`).join("\n")}
+Effort vs result: ${r.effort}
+US spot BTC ETF composition: ${r.checks.etf} — verify five completed trading sessions via Farside or SoSoValue, separate IBIT vs. FBTC and other funds. Mark partial sessions incomplete.
+
+[TIER 3 · OKX BTC-USDT-SWAP]
+Current native OI ${fmt(r.oi, 2, " BTC")} at ${stamp(r.oi_time)} | Aligned close ${fmt(r.oi_close, 2, " BTC")} | ${r.oi_source}
+24H OI ${pct(a.oi)} — ${a.leverage} | 72H OI ${pct(b.oi)} — ${b.leverage}
+Settled 8H ${pct(r.settled, 5)} at ${stamp(r.settled_time)} | Indicative ${pct(r.indicative, 5)} at ${stamp(r.indicative_time)}
+Simple annualized ${pct(r.annual)} | 7D average 8H ${pct(r.baseline, 5)} | ${r.funding}
+${fundingNote}
+24H perp net taker ${fmt(r.taker, 2, " BTC", true)} | Leverage ${r.leverage}
+
+[TIER 4 · VOLATILITY & MACRO]
+Deribit 30D DVOL ${fmt(r.dvol)} at ${stamp(r.dvol_time)} | 7D ${fmt(r.dvol_change, 2, " pts", true)} | ${r.dvol_level} / ${r.dvol_trend}
+Realized volatility 30D annualized ${fmt(r.rv, 2, "%")}
+${Object.entries(r.macro)
+  .map(
+    ([k, x]) =>
+      k +
+      " " +
+      fmt(x.value, 4, k === "DTWEXBGS" ? "" : "%") +
+      " as of " +
+      x.date +
+      " (" +
+      x.status +
+      ") | 5-observation change " +
+      fmt(x.change, 4, k === "DTWEXBGS" ? " pts" : " pp", true),
+  )
+  .join("\n")}
+2Y minus Fed Funds ${fmt(r.spread, 2, " pp", true)} as of ${r.spread_date} | ${r.policy}
+Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange shocks and protocol or cryptography headlines.
+=== END PACKET ===`;
+      }
+    </script>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        all = (s) => [...document.querySelectorAll(s)];
+      const safe = (x) =>
+        String(x ?? NA)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+      const show = (x) => (x === NA || x == null ? '<span class="na">DATA UNAVAILABLE</span>' : safe(x));
+      const item = (k, x, cl = "") =>
+        `<div class="item"><span>${safe(k)}</span><b class="${cl}">${show(x)}</b></div>`;
+      const color = (x) =>
+        ({
+          "Downside Pressure": "down",
+          "Deleveraging Underway": "gold",
+          "Potential Absorption": "gold",
+          "Stabilization Developing": "blue",
+          "Recovery Confirmation": "mint",
+          "REBOUND DEVELOPING": "mint",
+          "DECLINE DEVELOPING": "down",
+          "CONFIRMED RANGE": "blue",
+        })[x] || "";
+      const sign = (x) => (x > 0 ? "up" : x < 0 ? "down" : "");
+      const icon =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>';
+      let r,
+        c,
+        h,
+        z,
+        confirmed,
+        v,
+        windowBars = 84,
+        rec,
+        timeout;
+      const key = "btc-hud-v1.2:" + location.pathname;
+      function toast(x) {
+        $("#toast").textContent = x;
+        clearTimeout(timeout);
+        timeout = setTimeout(() => ($("#toast").textContent = ""), 3500);
+      }
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          toast(`Copied to clipboard (${text.length} chars)`);
+        } catch {
+          $("textarea").value = text;
+          $("#manual").showModal();
+          $("textarea").select();
+        }
+      }
+      function chart() {
+        const el = $("#plot"),
+          a = r.bars.slice(-windowBars),
+          W = el.clientWidth,
+          Y = el.clientHeight - 25,
+          X = W - 58;
+        if (!a.length) {
+          el.innerHTML =
+            '<div class="empty"><div><b>Waiting for closed candles</b><br><small>Run Update BTC Regime to load the chart.</small></div></div>';
+          return;
+        }
+        let lo = Math.min(...a.map((x) => x[3])),
+          hi = Math.max(...a.map((x) => x[2]));
+        const pad = (hi - lo) * 0.09 || 1;
+        lo -= pad;
+        hi += pad;
+        const y = (x) => Y - ((x - lo) / (hi - lo)) * (Y - 10),
+          dx = X / a.length;
+        let svg = `<svg width="100%" height="100%" viewBox="0 0 ${W} ${Y + 25}" font-family="Consolas,monospace" font-size="10" fill="#92a1b4">`;
+        for (let i = 0; i <= 4; i++) {
+          const n = lo + ((hi - lo) * i) / 4;
+          svg += `<path d="M0 ${y(n)}H${X}" stroke="#25303b"/><text x="${X + 6}" y="${y(n) + 3}">${fmt(n, 0)}</text>`;
+        }
+        if (valid(z))
+          for (const j of [0, 2]) {
+            const top = Math.max(0, y(z[j + 1])),
+              bottom = Math.min(Y, y(z[j])),
+              ink = j ? "#ff8089" : "#5cdfba";
+            if (bottom >= top)
+              svg += `<rect width="${X}" y="${top}" height="${bottom - top}" fill="${ink}" opacity=".12"/><path d="M0 ${top}H${X}M0 ${bottom}H${X}" stroke="${ink}" stroke-dasharray="3 4" opacity=".65"/>`;
+          }
+        a.forEach(([t, o, high, low, close], i) => {
+          const x = (i + 0.5) * dx,
+            bw = Math.max(1.2, Math.min(18, dx * 0.68)),
+            ink = close >= o ? "#55dcb5" : "#fc7c87";
+          svg += `<path d="M${x} ${y(low)}V${y(high)}" stroke="${ink}"/><rect x="${x - bw / 2}" y="${y(Math.max(o, close))}" width="${bw}" height="${Math.max(1, Math.abs(y(close) - y(o)))}" rx=".6" fill="${ink}"/>`;
+          if (i % Math.ceil(a.length / (W < 425 ? 4 : 6)) === 0)
+            svg += `<text x="${x}" y="${Y + 18}">${stamp(t).slice(windowBars === 6 ? 11 : 5, windowBars === 6 ? 16 : 10)}</text>`;
+        });
+        el.innerHTML = svg + "</svg>";
+        el.onpointermove = (e) => {
+          const bar = a[Math.floor((e.clientX - el.getBoundingClientRect().left) / dx)];
+          if (bar) $("#cursor").textContent = stamp(bar[0]) + " · " + fmt(bar[4]);
+        };
+        el.onpointerleave = () => ($("#cursor").textContent = "Closed candles · MYT");
+      }
+      function render() {
+        v = evaluate(r, h, c, z, confirmed, Date.now());
+        const { s, p, gate, issues } = v,
+          a = r.moves["24"];
+        const clock = stamp(r.generated);
+        $("#status").innerHTML =
+          `<span class="badge ${gate === "HEALTHY" ? "mint" : gate === "STALE" ? "down" : "gold"}">${gate === "HEALTHY" ? "ALL FEEDS OK" : gate}${gate === "DEGRADED" ? " · " + Object.keys(issues).length + " issues" : ""}</span><small>${clock === NA ? "No snapshot yet" : "Updated " + clock}</small>`;
+        $("#issues").innerHTML =
+          Object.entries(issues)
+            .map(([k, x]) => item(k, x))
+            .join("") || "All 13 feed checks passed.";
+        $("#price").innerHTML = show(fmt(r.close));
+        $("#quote").innerHTML =
+          `<b class="${sign(a.price)}">${show(pct(a.price))}</b> &nbsp;24H &nbsp; · &nbsp; ${stamp(r.asof)}`;
+        $("#verdict").innerHTML =
+          `<div class="row"><div class="sub">Mechanical regime</div><span class="version">4H + 1D</span></div><h2 class="${color(s.regime)}">${s.regime}</h2><p>${safe(s.detail)}</p><div class="tilt"><div class="sub">Pressure tilt</div><strong class="${color(p.name)}">${show(p.name)}</strong><p>${safe(p.reason)}</p></div>`;
+        $("#zones").innerHTML =
+          item("Support", band(z, 0), "mint") +
+          item("Resistance", band(z, 2), "down") +
+          `<p><span class="badge ${s.status === "Confirmed" ? "mint" : "gold"}">${s.status}</span> ${!valid(z) && rec ? "Suggestions ready" : s.status.startsWith("Review") ? "Recheck saved levels" : valid(z) ? "Saved on this device" : "Set levels to evaluate structure"}</p>`;
+        $("#trail").innerHTML = v.points
+          .map(
+            (x) =>
+              `<div><span class="sub">${x.hours ? x.hours + "H ago" : "Now"}</span><b>${show(x.s.regime)}</b><i class="${color(x.p.name)}">${show(x.p.name)}</i></div>`,
+          )
+          .join("");
+        const tier = (i, title, source, html) =>
+          `<article class="card"><div class="tier"><span class="tag">0${i}</span><h2>${title}</h2><small>${source}</small></div>${html}</article>`;
+        const inset = (x) => '<div class="inset">' + x + "</div>",
+          note = (x) => '<p class="minor note">' + safe(x) + "</p>";
+        const candle = (x) => (Array.isArray(x) ? fmt(x[4]) + " · " + stamp(x[0]).slice(5, 16) : NA);
+        const pairs = (fn) =>
+          Object.entries(r.moves)
+            .map(([k, x]) => fn(k + "H", x))
+            .join("");
+        const macroNames = {
+          DGS2: "2Y yield",
+          DFF: "Fed funds",
+          DFII10: "10Y real yield",
+          DTWEXBGS: "Broad dollar",
+        };
+        $("#tiers").innerHTML =
+          tier(
+            1,
+            "Structure & cycle",
+            "Binance Vision",
+            item("Daily close", candle(r.day)) +
+              item("Weekly close", candle(r.week)) +
+              item("Prior 4H", candle(r.bars.at(-2))) +
+              item("Latest 4H", candle(r.bars.at(-1))) +
+              item("Move to S low / R high", num(s.ds) ? pct(s.ds) + " / " + pct(s.dr) : NA) +
+              item("S / R defenses", s.s ? s.s.hits + " / " + s.r.hits : NA) +
+              item("Time inside · failed breaks", num(s.hours) ? s.hours + "H · " + s.failed : NA) +
+              inset(
+                '<div class="sub">Daily close vs cycle averages</div>' +
+                  Object.entries(r.ma)
+                    .map(([k, x]) =>
+                      item(
+                        k + " SMA",
+                        num(x.value) ? fmt(x.value) + " · " + pct(x.distance) : NA,
+                        sign(x.distance),
+                      ),
+                    )
+                    .join(""),
+              ),
+          ) +
+          tier(
+            2,
+            "Spot demand",
+            "Binance Vision",
+            pairs(
+              (k, x) =>
+                item(k + " spot CVD", fmt(x.cvd, 2, " BTC", true), sign(x.cvd)) +
+                item(k + " price move", pct(x.price), sign(x.price)) +
+                item(k + " flow", x.flow),
+            ) +
+              inset(item("Effort vs result", r.effort) + item("5-session ETF flows", "AI check", "gold")) +
+              note(
+                "Spot delta measures aggressive buying minus selling on Binance. Verify ETF breadth separately.",
+              ),
+          ) +
+          tier(
+            3,
+            "Derivatives",
+            "OKX swap",
+            item("Native OI now", fmt(r.oi, 2, " BTC")) +
+              item("OI at 4H close", fmt(r.oi_close, 2, " BTC")) +
+              pairs((k, x) => item(k + " OI change", pct(x.oi)) + item(k + " leverage", x.leverage)) +
+              item("24H net taker", fmt(r.taker, 2, " BTC", true)) +
+              inset(
+                item("Last settled 8H", pct(r.settled, 5)) +
+                  item("Indicative", pct(r.indicative, 5)) +
+                  item("7D mean 8H", pct(r.baseline, 5)) +
+                  item("Funding", r.funding),
+              ) +
+              note(fundingNote),
+          ) +
+          tier(
+            4,
+            "Volatility & macro",
+            "Deribit · FRED",
+            item("30D DVOL", fmt(r.dvol)) +
+              item("7D change", fmt(r.dvol_change, 2, " pts", true)) +
+              item("Level / trend", num(r.dvol) ? r.dvol_level + " / " + r.dvol_trend : NA) +
+              item("30D realized, annualized", fmt(r.rv, 2, "%")) +
+              inset(
+                Object.entries(r.macro)
+                  .map(([k, x]) =>
+                    item(
+                      macroNames[k] + (x.date !== NA ? " · " + x.date : ""),
+                      num(x.value)
+                        ? fmt(x.value, k === "DTWEXBGS" ? 4 : 2, k === "DTWEXBGS" ? "" : "%") +
+                            (x.status === "ok" ? "" : " · " + x.status)
+                        : NA,
+                      x.status !== "ok" ? "gold" : "",
+                    ),
+                  )
+                  .join("") +
+                  item("2Y − Fed funds", fmt(r.spread, 2, " pp", true)) +
+                  item("Policy pricing", r.policy),
+              ) +
+              item("Binary events", "AI check", "gold") +
+              note("FRED dates are observation dates. The spread uses the latest common fresh date."),
+          );
+        chart();
+      }
+      function fill(levels) {
+        all("input").forEach((el, i) => (el.value = levels?.[i] ?? ""));
+      }
+      async function boot() {
+        for (const btn of all(".copy")) {
+          btn.innerHTML = icon + "Copy Master Prompt + Data Packet";
+          btn.disabled = true;
+        }
+        $("#edit").disabled = $("#raw").disabled = true;
+        const load = async (file) => {
+          const x = await fetch(file + ".json", { cache: "no-store" });
+          if (!x.ok) throw Error(file);
+          return x.json();
+        };
+        [r, c, h] = await Promise.all([
+          load("regime_data"),
+          load("config"),
+          load("history").catch(() => null),
+        ]);
+        if (!Array.isArray(h)) {
+          h = [];
+          r.errors.history = "History unavailable";
+        }
+        try {
+          const saved = JSON.parse(localStorage.getItem(key));
+          if (valid(saved?.z) && num(saved.confirmed)) ({ z, confirmed } = saved);
+        } catch {}
+        if (/^[\w.-]+\/[\w.-]+$/.test(r.repository))
+          $("#refresh").href = "https://github.com/" + r.repository + "/actions/workflows/update_regime.yml";
+        else
+          $("#refresh").onclick = (e) => {
+            e.preventDefault();
+            toast("Open your repository → Actions → Update BTC Regime.");
+          };
+        rec = suggest(r.bars, c.zones);
+        $(".fields").innerHTML = ["Support low", "Support high", "Resistance low", "Resistance high"]
+          .map(
+            (x) =>
+              `<label>${x}<input type="number" required min="0.01" step="any" inputmode="decimal"></label>`,
+          )
+          .join("");
+        $("#edit").onclick = () => {
+          $("#recommend").textContent = rec
+            ? rec.note + " Suggested support " + band(rec.z, 0) + " and resistance " + band(rec.z, 2) + "."
+            : "No eligible pair of swing zones found. Enter levels manually.";
+          $("#validation").textContent = "";
+          $("#use").disabled = !rec;
+          fill(z || rec?.z);
+          $("#editor").showModal();
+        };
+        $("#use").onclick = () => fill(rec.z);
+        $("#cancel").onclick = () => $("#editor").close();
+        $("#finish").onclick = () => $("#manual").close();
+        $("#form").onsubmit = (e) => {
+          e.preventDefault();
+          const levels = all("input").map((el) => el.valueAsNumber);
+          if (!valid(levels)) {
+            $("#validation").textContent = "Enter four positive, increasing prices with no overlap.";
+            return;
+          }
+          z = levels;
+          confirmed = Date.now();
+          try {
+            localStorage.setItem(key, JSON.stringify({ z, confirmed }));
+            toast("Zones saved on this device");
+          } catch {
+            toast("Storage blocked. Zones apply to this tab only.");
+          }
+          $("#editor").close();
+          render();
+        };
+        for (const [i, btn] of all(".tabs button").entries())
+          btn.onclick = () => {
+            windowBars = [6, 42, 84][i];
+            all(".tabs button").forEach((x) => x.classList.toggle("on", x === btn));
+            chart();
+          };
+        render();
+        $("#edit").disabled = $("#raw").disabled = false;
+        $("#raw").onclick = () => copy(JSON.stringify(r, null, 2));
+        for (const btn of all(".copy")) {
+          btn.disabled = false;
+          btn.onclick = () => copy(packet(r, evaluate(r, h, c, z, confirmed, Date.now())));
+        }
+        new ResizeObserver(chart).observe($("#plot"));
+        async function refreshIfDue() {
+          if (document.hidden || $("#editor").open || $("#manual").open) return;
+          render();
+          if (Date.now() < Date.parse(r.asof) + STEP) return;
+          try {
+            const next = await load("regime_data");
+            if (next.generated !== r.generated && !$("#editor").open && !$("#manual").open) location.reload();
+          } catch {
+            /* Retain the visible snapshot and its age warning while offline. */
+          }
+        }
+        setInterval(refreshIfDue, 60000);
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) refreshIfDue();
+        });
+      }
+      boot().catch(() => {
+        $("#status").textContent = "Data unavailable. Serve docs over HTTP and reload the page.";
+      });
+    </script>
+  </body>
+</html>

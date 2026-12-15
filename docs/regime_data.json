@@ -1,0 +1,110 @@
+{
+  "close": "DATA UNAVAILABLE",
+  "day": "DATA UNAVAILABLE",
+  "week": "DATA UNAVAILABLE",
+  "rv": "DATA UNAVAILABLE",
+  "context": "DATA UNAVAILABLE",
+  "effort": "DATA UNAVAILABLE",
+  "oi": "DATA UNAVAILABLE",
+  "oi_time": "DATA UNAVAILABLE",
+  "oi_close": "DATA UNAVAILABLE",
+  "oi_source": "DATA UNAVAILABLE",
+  "taker": "DATA UNAVAILABLE",
+  "indicative": "DATA UNAVAILABLE",
+  "indicative_time": "DATA UNAVAILABLE",
+  "settled": "DATA UNAVAILABLE",
+  "settled_time": "DATA UNAVAILABLE",
+  "annual": "DATA UNAVAILABLE",
+  "baseline": "DATA UNAVAILABLE",
+  "funding": "DATA UNAVAILABLE",
+  "leverage": "DATA UNAVAILABLE",
+  "dvol": "DATA UNAVAILABLE",
+  "dvol_time": "DATA UNAVAILABLE",
+  "dvol_change": "DATA UNAVAILABLE",
+  "dvol_level": "DATA UNAVAILABLE",
+  "dvol_trend": "DATA UNAVAILABLE",
+  "spread": "DATA UNAVAILABLE",
+  "spread_date": "DATA UNAVAILABLE",
+  "policy": "DATA UNAVAILABLE",
+  "pressure": "DATA UNAVAILABLE",
+  "generated": "DATA UNAVAILABLE",
+  "asof": "DATA UNAVAILABLE",
+  "bars": [],
+  "days": [],
+  "ma": {
+    "200D": {
+      "value": "DATA UNAVAILABLE",
+      "distance": "DATA UNAVAILABLE"
+    },
+    "50W": {
+      "value": "DATA UNAVAILABLE",
+      "distance": "DATA UNAVAILABLE"
+    },
+    "200W": {
+      "value": "DATA UNAVAILABLE",
+      "distance": "DATA UNAVAILABLE"
+    }
+  },
+  "ranges": {
+    "7": "DATA UNAVAILABLE",
+    "14": "DATA UNAVAILABLE",
+    "30": "DATA UNAVAILABLE"
+  },
+  "moves": {
+    "24": {
+      "price": "DATA UNAVAILABLE",
+      "cvd": "DATA UNAVAILABLE",
+      "oi": "DATA UNAVAILABLE",
+      "flow": "DATA UNAVAILABLE",
+      "leverage": "DATA UNAVAILABLE"
+    },
+    "72": {
+      "price": "DATA UNAVAILABLE",
+      "cvd": "DATA UNAVAILABLE",
+      "oi": "DATA UNAVAILABLE",
+      "flow": "DATA UNAVAILABLE",
+      "leverage": "DATA UNAVAILABLE"
+    }
+  },
+  "macro": {
+    "DGS2": {
+      "date": "DATA UNAVAILABLE",
+      "value": "DATA UNAVAILABLE",
+      "change": "DATA UNAVAILABLE",
+      "status": "DATA UNAVAILABLE"
+    },
+    "DFF": {
+      "date": "DATA UNAVAILABLE",
+      "value": "DATA UNAVAILABLE",
+      "change": "DATA UNAVAILABLE",
+      "status": "DATA UNAVAILABLE"
+    },
+    "DFII10": {
+      "date": "DATA UNAVAILABLE",
+      "value": "DATA UNAVAILABLE",
+      "change": "DATA UNAVAILABLE",
+      "status": "DATA UNAVAILABLE"
+    },
+    "DTWEXBGS": {
+      "date": "DATA UNAVAILABLE",
+      "value": "DATA UNAVAILABLE",
+      "change": "DATA UNAVAILABLE",
+      "status": "DATA UNAVAILABLE"
+    }
+  },
+  "errors": {
+    "startup": "Awaiting first collection"
+  },
+  "warnings": {},
+  "checks": {
+    "etf": "AI_LIVE_CHECK_REQUIRED",
+    "events": "AI_LIVE_CHECK_REQUIRED"
+  },
+  "signals": {
+    "pressure": "DATA UNAVAILABLE",
+    "reason": "Insufficient evidence",
+    "stable": false,
+    "recovery": false
+  },
+  "repository": ""
+}
