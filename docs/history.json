@@ -9,6 +9,43 @@
       "recovery": false
     },
     "leverage": "Mixed horizons",
-    "structure_ok": true
+    "structure_ok": true,
+    "zones": {
+      "support": {
+        "low": 40832.87,
+        "high": 42084.0
+      },
+      "resistance": {
+        "low": 48766.96,
+        "high": 51100.24
+      },
+      "confirmed_at_utc": "2026-12-15T12:30:00Z",
+      "status": "Confirmed"
+    },
+    "evaluation": {
+      "slot": 1797336000000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "Both boundaries defended",
+        "failed": 1,
+        "s": {
+          "hits": 2,
+          "tests": 2
+        },
+        "r": {
+          "hits": 3,
+          "tests": 4
+        },
+        "hours": 260,
+        "regime": "CONFIRMED RANGE",
+        "ds": -9.959562932143873,
+        "dr": 12.680983332113161
+      },
+      "p": {
+        "name": "Downside Pressure",
+        "reason": "Falling price with fragile leverage."
+      }
+    }
   }
 ]

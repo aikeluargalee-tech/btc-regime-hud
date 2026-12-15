@@ -19,13 +19,13 @@
   "rv": 84.41875287913733,
   "context": "200D below / 50W below / 200W below",
   "effort": "Mixed",
-  "oi": 31647.427300000127,
-  "oi_time": "2026-12-15T12:28:11Z",
+  "oi": 30885.4442000001,
+  "oi_time": "2026-12-15T12:38:27Z",
   "oi_close": 31638.341700000114,
   "oi_source": "OKX native BTC history",
   "taker": -2719.3812,
-  "indicative": -0.0027785557866299997,
-  "indicative_time": "2026-12-15T12:27:03Z",
+  "indicative": -0.0028816681053,
+  "indicative_time": "2026-12-15T12:38:05Z",
   "settled": 0.0063095226839099995,
   "settled_time": "2026-12-15T08:00:00Z",
   "annual": 6.908927338881449,
@@ -41,7 +41,7 @@
   "spread_date": "2026-12-11",
   "policy": "Pricing tightening",
   "pressure": "Downside Pressure",
-  "generated": "2026-12-15T12:28:11Z",
+  "generated": "2026-12-15T12:38:27Z",
   "asof": "2026-12-15T12:00:00Z",
   "bars": [
     [
@@ -976,5 +976,45 @@
     "stable": false,
     "recovery": false
   },
-  "repository": "aikeluargalee-tech/btc-regime-hud"
+  "repository": "aikeluargalee-tech/btc-regime-hud",
+  "zones": {
+    "support": {
+      "low": 40832.87,
+      "high": 42084.0
+    },
+    "resistance": {
+      "low": 48766.96,
+      "high": 51100.24
+    },
+    "confirmed_at_utc": "2026-12-15T12:30:00Z",
+    "status": "Confirmed"
+  },
+  "progression": [
+    {
+      "slot": 1797336000000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "Both boundaries defended",
+        "failed": 1,
+        "s": {
+          "hits": 2,
+          "tests": 2
+        },
+        "r": {
+          "hits": 3,
+          "tests": 4
+        },
+        "hours": 260,
+        "regime": "CONFIRMED RANGE",
+        "ds": -9.959562932143873,
+        "dr": 12.680983332113161
+      },
+      "p": {
+        "name": "Downside Pressure",
+        "reason": "Falling price with fragile leverage."
+      },
+      "hours": 0
+    }
+  ]
 }
