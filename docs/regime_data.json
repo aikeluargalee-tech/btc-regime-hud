@@ -1,5 +1,5 @@
 {
-  "close": 44830.4,
+  "close": 42846.71,
   "day": [
     1797379200000,
     45740.22,
@@ -19,53 +19,32 @@
   "rv": 84.00713175733424,
   "context": "200D below / 50W below / 200W below",
   "effort": "Possible sell absorption",
-  "oi": 31447.067000000112,
-  "oi_time": "2026-12-16T07:37:44Z",
-  "oi_close": 30755.994300000086,
+  "oi": 32809.89810000013,
+  "oi_time": "2026-12-16T18:51:14Z",
+  "oi_close": 32421.830500000113,
   "oi_source": "OKX native BTC history",
-  "taker": -1693.7733000000005,
-  "indicative": -0.0010806949289500001,
-  "indicative_time": "2026-12-16T07:37:30Z",
-  "settled": 0.00638069720098,
-  "settled_time": "2026-12-16T00:00:00Z",
-  "annual": 6.986863435073101,
-  "baseline": -0.00020540312785238097,
+  "taker": -2774.5828,
+  "indicative": 0.00943873940851,
+  "indicative_time": "2026-12-16T18:50:15Z",
+  "settled": 0.006317252993719999,
+  "settled_time": "2026-12-16T16:00:00Z",
+  "annual": 6.917392028123399,
+  "baseline": 0.000195742303017619,
   "funding": "Positive",
-  "leverage": "Mixed horizons",
-  "dvol": 72.57,
-  "dvol_time": "2026-12-16T07:00:00Z",
-  "dvol_change": -2.1400000000000006,
-  "dvol_level": "Normal",
-  "dvol_trend": "Stable",
+  "leverage": "Bearish fragility",
+  "dvol": 81.65,
+  "dvol_time": "2026-12-16T18:00:00Z",
+  "dvol_change": 11.440000000000012,
+  "dvol_level": "Elevated",
+  "dvol_trend": "Expanding",
   "spread": 0.58,
   "spread_date": "2026-12-14",
   "policy": "Pricing tightening",
-  "pressure": "Deleveraging Underway",
-  "pack_number": 3,
-  "generated": "2026-12-16T07:37:44Z",
-  "asof": "2026-12-16T04:00:00Z",
+  "pressure": "Downside Pressure",
+  "pack_number": 4,
+  "generated": "2026-12-16T18:51:14Z",
+  "asof": "2026-12-16T16:00:00Z",
   "bars": [
-    [
-      1795593600000,
-      59421.85,
-      59421.85,
-      58633.12,
-      58738.33
-    ],
-    [
-      1795608000000,
-      58738.33,
-      59489.63,
-      58456.25,
-      58640.34
-    ],
-    [
-      1795622400000,
-      58640.34,
-      58922.16,
-      57300.38,
-      58344.01
-    ],
     [
       1795636800000,
       58344.01,
@@ -926,6 +905,27 @@
       44962.41,
       44127.26,
       44830.4
+    ],
+    [
+      1797408000000,
+      44830.4,
+      45239.99,
+      43923.64,
+      44574.74
+    ],
+    [
+      1797422400000,
+      44574.74,
+      44600.0,
+      43411.0,
+      43969.5
+    ],
+    [
+      1797436800000,
+      43969.5,
+      44435.99,
+      42666.67,
+      42846.71
     ]
   ],
   "days": [
@@ -1114,18 +1114,18 @@
   },
   "moves": {
     "24": {
-      "price": -0.798297720173596,
-      "cvd": 584.0594099999994,
-      "oi": -2.8519953728784904,
+      "price": -4.91797130632323,
+      "cvd": 806.1910499999994,
+      "oi": 5.360344579978001,
       "flow": "Possible sell absorption",
-      "leverage": "Mixed or neutral"
+      "leverage": "Bearish fragility"
     },
     "72": {
-      "price": -6.534188104574856,
-      "cvd": 974.3795599999992,
-      "oi": -7.338655143252046,
+      "price": -10.477057070296059,
+      "cvd": 1880.18627,
+      "oi": -1.4044738815992561,
       "flow": "Possible sell absorption",
-      "leverage": "Deleveraging underway"
+      "leverage": "Bearish fragility"
     }
   },
   "macro": {
@@ -1161,8 +1161,8 @@
     "events": "AI_LIVE_CHECK_REQUIRED"
   },
   "signals": {
-    "pressure": "Deleveraging Underway",
-    "reason": "Price and native OI fell together beyond the flush threshold.",
+    "pressure": "Downside Pressure",
+    "reason": "Falling price with fragile leverage.",
     "stable": false,
     "recovery": false
   },
@@ -1190,7 +1190,7 @@
   },
   "progression": [
     {
-      "slot": 1797393600000,
+      "slot": 1797436800000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1204,14 +1204,14 @@
           "hits": 3,
           "tests": 4
         },
-        "hours": 276,
+        "hours": 288,
         "regime": "CONFIRMED RANGE",
-        "ds": -8.917007209393624,
-        "dr": 13.985688282950836
+        "ds": -4.700104162023166,
+        "dr": 19.26292590492946
       },
       "p": {
-        "name": "Deleveraging Underway",
-        "reason": "Price and native OI fell together beyond the flush threshold."
+        "name": "Downside Pressure",
+        "reason": "Falling price with fragile leverage."
       },
       "hours": 0
     }
