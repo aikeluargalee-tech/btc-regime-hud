@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1016" />
-    <title>BTC Regime HUD · v1.2.3</title>
+    <title>BTC Regime HUD · v1.2.4</title>
     <style>
       :root {
         color-scheme: dark;
@@ -633,7 +633,7 @@
       <div class="brand">
         <span class="coin" aria-hidden="true">₿</span>
         <h1>BTC Regime HUD</h1>
-        <span class="version">v1.2.3</span>
+        <span class="version">v1.2.4</span>
         <span class="version" id="pack" aria-live="polite">PACK #…</span>
       </div>
       <div class="tools">
@@ -1008,7 +1008,7 @@
         const progression = v.points
           .map((x) => `${periodLabel(x.hours)} (${stamp(x.slot)}) — ${x.s.regime} | ${x.p.name}`)
           .join("\n");
-        return `# PACK ${packNumber(r)} · built ${buildTime(r.generated)} · regime-hud v1.2.3
+        return `# PACK ${packNumber(r)} · built ${buildTime(r.generated)} · regime-hud v1.2.4
 You are my objective, zero-hype BTC Regime Auditor. I trade unleveraged BTC/USDT spot swings over weeks to months. My default is no trade. Capital preservation comes first.
 Assess further decline, durable rebound, confirmed range or unresolved conditions. Audit contradictions independently. No trade signals, entries, sizing or automatic execution.
 
@@ -1033,7 +1033,7 @@ After the bullets, check the dashboard zones. Treat HUD suggestions as candidate
 - If Validity is Confirmed and the evidence is current, output exactly one line: Zones check: Confirmed zones remain valid — no update needed
   If structural closes justify tightening or widening a zone, replace that line with one line naming the zone, adjustment and supporting closes.
 
-=== VERIFIED TELEMETRY PACKET · BTC/USDT v1.2.3 ===
+=== VERIFIED TELEMETRY PACKET · BTC/USDT v1.2.4 ===
 Generated ${buildTime(r.generated)} | Closed market slot ${stamp(r.asof)}
 Data Integrity Gate: ${v.gate}
 Issues: ${

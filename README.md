@@ -1,10 +1,10 @@
-# BTC Regime HUD v1.2.3
+# BTC Regime HUD v1.2.4
 
 A mobile BTC/USDT monitor for closed-candle structure, spot flow, leverage, volatility and macro observations. Python collects 13 public feeds. Python evaluates shared zones from docs/zones.json and publishes a static page for all devices. There are no API keys, trade orders, position sizes or AI requests. Copying puts the prompt and observations on your clipboard.
 
 ## Publish in three steps
 
-1. Create an **empty public repository** named `btc-regime-hud` on GitHub. Leave the README, license and .gitignore boxes unchecked. In PowerShell, open the project folder containing this README. Replace `YOUR_USERNAME` below with your GitHub username. For an extracted ZIP, first run `git init -b main`, `git add .` and `git commit -m "Build BTC Regime HUD v1.2.3"`. The supplied local Git checkout already has that commit.
+1. Create an **empty public repository** named `btc-regime-hud` on GitHub. Leave the README, license and .gitignore boxes unchecked. In PowerShell, open the project folder containing this README. Replace `YOUR_USERNAME` below with your GitHub username. For an extracted ZIP, first run `git init -b main`, `git add .` and `git commit -m "Build BTC Regime HUD v1.2.4"`. The supplied local Git checkout already has that commit.
 
    ```powershell
    git remote add origin https://github.com/YOUR_USERNAME/btc-regime-hud.git
@@ -51,3 +51,11 @@ Edit [docs/config.json](docs/config.json) for thresholds. Percent changes use pe
 [Binance spot](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints) supplies OHLCV and taker buys. [OKX](https://www.okx.com/docs-v5/en/) supplies native BTC OI and BTC taker volume for BTC-USDT-SWAP. Changes use matching completed hourly buckets at the same 4H boundary as price. Current OI and indicative funding are separately timestamped. Only settlements drive funding classification. The [OKX funding formula](https://www.okx.com/en-us/help/perps-funding-fee-mechanism) can produce +0.010% near spot. [Deribit](https://docs.deribit.com/api-reference/market-data/public-get_volatility_index_data) uses an eight-day buffer for the exact seven-day DVOL change.
 
 [FRED](https://fred.stlouisfed.org/) displays each observation date. The spread uses the latest fresh common date. US federal holidays and weekends are excluded from lag estimates. Stale macro data affects only macro. A blocked OKX feed leaves price and spot intact. Missing readings carry DATA UNAVAILABLE and a reason. A missed 4H update suppresses the current verdict after its grace period. The snapshot itself becomes stale after eight hours.
+
+## Private Telegram alerts
+
+Set repository Actions secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` for a bot you have started in Telegram. Keep credentials outside the checkout and backups. A restored repository needs new secret configuration. To verify delivery, open Actions → BTC Telegram Alerts → Run workflow on main and tick the test box. Leave it unchecked for a normal check.
+
+After Update BTC Regime or Set S/R Zones finishes on main, the alert workflow compares the current closed structural label with the last valid one. It sends one message for a new decline, rebound, range or unresolved state, a zone review warning or escalation, or the start of a critical outage. A failed collection or deployment, overdue close, unreadable snapshot, or missing required structure, cycle or pressure evidence counts as an outage. Secondary feed warnings remain on the HUD. A healthy run silently resets the outage flag. Pressure changes alone, unchanged labels and repeated failures stay quiet. After a zone edit the new boundaries can change the label.
+
+The separate watchdog targets 27 minutes past each four-hour UTC boundary. It checks the repository snapshot against the HUD freshness rules. It shares GitHub Actions infrastructure, so a scheduler-wide outage can also prevent notifications. Check the live timestamp and Actions history if uncertain. Telegram delivery is best effort. A failed send leaves the last public labels in `.github/telegram-state.json` unchanged for the next check. A crash after delivery but before saving state can repeat an alert. The test box bypasses state and sends once per requested run.

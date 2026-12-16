@@ -1,0 +1,57 @@
+name: BTC Telegram Alerts
+on:
+  workflow_run:
+    workflows: [Update BTC Regime, Set S/R Zones]
+    branches: [main]
+    types: [completed]
+  schedule:
+    - cron: '27 0,4,8,12,16,20 * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        type: boolean
+        description: Send one test message instead of checking for changes
+        default: false
+
+permissions:
+  contents: write
+concurrency:
+  group: btc-telegram
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.head_repository.full_name == github.repository &&
+        contains(fromJSON('["schedule","workflow_dispatch"]'), github.event.workflow_run.event)))
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Evaluate and send changes
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALERT_MODE: >-
+            ${{ inputs.test && 'test' ||
+                github.event_name == 'schedule' && 'watch' ||
+                github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' && 'failed' ||
+                'check' }}
+        run: python scripts/telegram_alerts.py
+      - name: Save public alert state
+        run: |
+          git add .github/telegram-state.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Record HUD notification state"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

@@ -495,12 +495,12 @@ def test_pack_header_day_rollover_and_starter():
     assert f.zones.confirmed([1, 2, 3, 4], when)["confirmed_at_sgt"] == "2027-01-01 01:05:09 SGT"
     js(r"""
     const copy=()=>packet(r,evaluate(r,[],c,undefined,undefined,now))
-    assert(copy().startsWith("# PACK 0 · built DATA UNAVAILABLE UTC / DATA UNAVAILABLE SGT · regime-hud v1.2.3\n"))
+    assert(copy().startsWith("# PACK 0 · built DATA UNAVAILABLE UTC / DATA UNAVAILABLE SGT · regime-hud v1.2.4\n"))
     r.pack_number=73
     r.generated="2026-12-31T17:05:09Z"
     r.asof="2026-12-31T16:00:00Z"
     const text=copy()
-    assert(text.startsWith("# PACK 73 · built 2026-12-31 17:05:09 UTC / 2027-01-01 01:05:09 SGT · regime-hud v1.2.3\nYou are my objective, zero-hype BTC Regime Auditor."))
+    assert(text.startsWith("# PACK 73 · built 2026-12-31 17:05:09 UTC / 2027-01-01 01:05:09 SGT · regime-hud v1.2.4\nYou are my objective, zero-hype BTC Regime Auditor."))
     assert(text.includes("Date (UTC / SGT)"))
     assert(text.includes("Closed market slot 2027-01-01 00:00 SGT"))
     assert(!/undefined|null|NaN/.test(text))
