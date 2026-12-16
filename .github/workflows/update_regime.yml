@@ -15,7 +15,7 @@ on:
         type: string
   workflow_dispatch:
   schedule:
-    - cron: '5 */4 * * *'
+    - cron: '5 0,4,8,12,16,20 * * *'
 
 permissions:
   contents: read

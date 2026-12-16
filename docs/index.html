@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1016" />
-    <title>BTC Regime HUD · v1.2.2</title>
+    <title>BTC Regime HUD · v1.2.3</title>
     <style>
       :root {
         color-scheme: dark;
@@ -145,8 +145,14 @@
         background: #202a36;
         color: var(--muted);
       }
-      .brand { flex-wrap: wrap; }
-      #pack { font-size: 13px; color: var(--gold); background: #332818; }
+      .brand {
+        flex-wrap: wrap;
+      }
+      #pack {
+        font-size: 13px;
+        color: var(--gold);
+        background: #332818;
+      }
       .badge:before {
         content: "";
         width: 6px;
@@ -351,7 +357,7 @@
       }
       .trail {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 14px;
         margin-top: 14px;
       }
@@ -627,7 +633,7 @@
       <div class="brand">
         <span class="coin" aria-hidden="true">₿</span>
         <h1>BTC Regime HUD</h1>
-        <span class="version">v1.2.2</span>
+        <span class="version">v1.2.3</span>
         <span class="version" id="pack" aria-live="polite">PACK #…</span>
       </div>
       <div class="tools">
@@ -679,7 +685,7 @@
       <section class="card history">
         <div class="row">
           <h2>Regime progression</h2>
-          <small>Recalculated with current zones · SGT</small>
+          <small>Current zones · SGT · Gaps reset the count</small>
         </div>
         <div id="trail" class="trail"></div>
       </section>
@@ -719,10 +725,12 @@
       };
       function buildTime(t) {
         const ms = Date.parse(t);
-        const format = (offset) => num(ms) ? new Date(ms + offset).toISOString().slice(0, 19).replace("T", " ") : NA;
+        const format = (offset) =>
+          num(ms) ? new Date(ms + offset).toISOString().slice(0, 19).replace("T", " ") : NA;
         return `${format(0)} UTC / ${format(8 * H)} SGT`;
       }
-      const packNumber = (r) => Number.isSafeInteger(r.pack_number) && r.pack_number >= 0 ? r.pack_number : 0;
+      const packNumber = (r) =>
+        Number.isSafeInteger(r.pack_number) && r.pack_number >= 0 ? r.pack_number : 0;
       const span = (a) => (Array.isArray(a) ? a.map((x) => fmt(x)).join(" – ") : NA);
       const valid = (z) =>
         Array.isArray(z) && z.length === 4 && z.every((x, i) => num(x) && x > 0 && (!i || x > z[i - 1]));
@@ -958,9 +966,38 @@
           }
           return { hours, s, p, slot };
         }
-        const points = [72, 24, 0].map(point);
-        return { gate, issues, points, ...points[2], z, confirmed, stale, preview, rules: c.zones };
+        const points = [168, 72, 24, 0].map(point);
+        const current = points.at(-1);
+        const usable = !stale && !missed;
+        const tide = usable ? r.cycle_tide : undefined;
+        const counts = usable && synced ? r.persistence : undefined;
+        return {
+          gate,
+          issues,
+          points,
+          ...current,
+          tide,
+          counts,
+          z,
+          confirmed,
+          stale,
+          preview,
+          rules: c.zones,
+        };
       }
+      function streak(n) {
+        if (!Number.isInteger(n) || n < 1) return NA;
+        if (n === 1) return "1 observed close";
+        const hours = (n - 1) * 4;
+        const duration = [
+          Math.floor(hours / 24) ? Math.floor(hours / 24) + "d" : "",
+          hours % 24 ? (hours % 24) + "h" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        return n + " consecutive closes · " + duration + " observed";
+      }
+      const periodLabel = (hours) => (hours === 168 ? "7D ago" : hours ? hours + "H ago" : "Now");
       function packet(r, v, candidates = suggest(r.bars, v.rules)) {
         const { s, p, z, issues } = v,
           a = r.moves["24"],
@@ -969,11 +1006,9 @@
           last = r.bars.at(-1);
         const row = (x) => (x && Array.isArray(x) ? fmt(x[4]) + " (" + stamp(x[0]) + ")" : NA);
         const progression = v.points
-          .map(
-            (x) => `${x.hours ? x.hours + "H ago" : "Now"} (${stamp(x.slot)}) — ${x.s.regime} | ${x.p.name}`,
-          )
+          .map((x) => `${periodLabel(x.hours)} (${stamp(x.slot)}) — ${x.s.regime} | ${x.p.name}`)
           .join("\n");
-        return `# PACK ${packNumber(r)} · built ${buildTime(r.generated)} · regime-hud v1.2.2
+        return `# PACK ${packNumber(r)} · built ${buildTime(r.generated)} · regime-hud v1.2.3
 You are my objective, zero-hype BTC Regime Auditor. I trade unleveraged BTC/USDT spot swings over weeks to months. My default is no trade. Capital preservation comes first.
 Assess further decline, durable rebound, confirmed range or unresolved conditions. Audit contradictions independently. No trade signals, entries, sizing or automatic execution.
 
@@ -981,12 +1016,12 @@ RULES
 1. Treat measured values as supplied. Never invent, replace or fill DATA UNAVAILABLE. Respect the integrity gate. Stale or missing core evidence means unresolved. Distinguish historical observations from current conditions.
 2. Search the live web ONLY for the two flagged gaps below. Cite sources and dates. Without access mark them DATA UNAVAILABLE. Separate IBIT and FBTC activity from broad flows. Report possible rotation without inferring tax motives from totals alone.
 3. Closed price structure sets the regime. ${v.rules.break4h} consecutive 4H closes or a daily close outside the outer boundary confirm a break. Wicks do not count. Range requires at least ${v.rules.minRangeHours} hours and ${v.rules.minDefenses} separate defenses on each side. Mid-range drift is unresolved.
-4. Spot delta and ETF breadth test demand. Native BTC OI and settled funding assess fragility. A bounce on shrinking OI may be short covering. A falling-price flush cannot confirm stabilization. Volatility, macro and events modify risk only. Never use indicator voting.
+4. Spot delta and ETF breadth test demand. Native BTC OI and settled funding assess fragility. A bounce on shrinking OI may be short covering. A falling-price flush cannot confirm stabilization. Volatility, macro and events modify risk only. Never use indicator voting. Cycle Tide is higher-timeframe context only. Count observed persistence separately from time inside the range.
 
 OUTPUT
 Give exactly six concise log lines
 Date (UTC / SGT)
-Regime & pressure tilt
+Cycle Tide, regime & pressure tilt with observed persistence
 Key zones & cycle MAs
 Spot demand & five-session ETF breadth
 Leverage & macro risk
@@ -998,7 +1033,7 @@ After the bullets, check the dashboard zones. Treat HUD suggestions as candidate
 - If Validity is Confirmed and the evidence is current, output exactly one line: Zones check: Confirmed zones remain valid — no update needed
   If structural closes justify tightening or widening a zone, replace that line with one line naming the zone, adjustment and supporting closes.
 
-=== VERIFIED TELEMETRY PACKET · BTC/USDT v1.2.2 ===
+=== VERIFIED TELEMETRY PACKET · BTC/USDT v1.2.3 ===
 Generated ${buildTime(r.generated)} | Closed market slot ${stamp(r.asof)}
 Data Integrity Gate: ${v.gate}
 Issues: ${
@@ -1009,7 +1044,9 @@ Issues: ${
 ${v.preview ? "WHAT-IF ONLY · temporary zones, unconfirmed" : "Confirmed zones"}: Support ${band(z, 0)} | Resistance ${band(z, 2)} | Validity: ${v.preview ? "Simulation only" : s.status}
 Zone confirmation: ${stamp(v.confirmed)}
 Mechanical read: ${s.regime} | Pressure: ${p.name} — ${p.reason}
-24H/72H progression recalculated with current zones
+Cycle Tide (1D / 1W): ${v.tide?.name ?? NA} — ${v.tide?.reason ?? NA}
+Persistence under current zones, consecutive 4H closes: Structure ${streak(v.counts?.structure)} | Pressure ${streak(v.counts?.pressure)}
+7D/72H/24H progression recalculated with current zones
 ${progression}
 
 [TIER 1 · CLOSED STRUCTURE]
@@ -1182,7 +1219,10 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
         $("#quote").innerHTML =
           `<b class="${sign(a.price)}">${show(pct(a.price))}</b> &nbsp;24H &nbsp; · &nbsp; ${stamp(r.asof)}`;
         $("#verdict").innerHTML =
-          `<div class="row"><div class="sub">Mechanical regime</div><span class="version">4H + 1D</span></div><h2 class="${color(s.regime)}">${s.regime}</h2><p>${safe(s.detail)}</p><div class="tilt"><div class="sub">Pressure tilt</div><strong class="${color(p.name)}">${show(p.name)}</strong><p>${safe(p.reason)}</p></div>`;
+          `<div class="row"><div class="sub">Cycle Tide</div><span class="version">1D + 1W</span></div>
+          <h2 class="${v.tide?.name === "Bullish Tide" ? "mint" : v.tide?.name === "Bearish Tide" ? "down" : "gold"}">${show(v.tide?.name ?? NA)}</h2>
+          <p>${safe(v.tide?.reason ?? "Fresh daily and weekly closes required.")}</p>
+          <div class="row tilt"><div class="sub">Mechanical regime</div><span class="version">4H + 1D</span></div><h2 class="${color(s.regime)}">${s.regime}</h2><small>${show(streak(v.counts?.structure))}</small><p>${safe(s.detail)}</p><div class="tilt"><div class="sub">Pressure tilt</div><strong class="${color(p.name)}">${show(p.name)}</strong><div><small>${show(streak(v.counts?.pressure))}</small></div><p>${safe(p.reason)}</p></div>`;
         $("#zones").innerHTML =
           item("Support", band(z, 0), "mint") +
           item("Resistance", band(z, 2), "down") +
@@ -1197,7 +1237,7 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
         $("#trail").innerHTML = v.points
           .map(
             (x) =>
-              `<div><span class="sub">${x.hours ? x.hours + "H ago" : "Now"}</span><b>${show(x.s.regime)}</b><i class="${color(x.p.name)}">${show(x.p.name)}</i></div>`,
+              `<div><span class="sub">${periodLabel(x.hours)}</span><b>${show(x.s.regime)}</b><i class="${color(x.p.name)}">${show(x.p.name)}</i></div>`,
           )
           .join("");
         const tier = (i, title, source, html) =>
@@ -1361,7 +1401,8 @@ Binary macro/event risk: ${r.checks.events} — check Fed, ECB, BoJ, exchange sh
 
           try {
             const next = await load("regime_data");
-            if ((next.generated !== r.generated || next.pack_number !== r.pack_number) && !$("#manual").open) location.reload();
+            if ((next.generated !== r.generated || next.pack_number !== r.pack_number) && !$("#manual").open)
+              location.reload();
           } catch {
             /* Retain the visible snapshot and its age warning while offline. */
           }

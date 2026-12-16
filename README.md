@@ -1,10 +1,10 @@
-# BTC Regime HUD v1.2.2
+# BTC Regime HUD v1.2.3
 
 A mobile BTC/USDT monitor for closed-candle structure, spot flow, leverage, volatility and macro observations. Python collects 13 public feeds. Python evaluates shared zones from docs/zones.json and publishes a static page for all devices. There are no API keys, trade orders, position sizes or AI requests. Copying puts the prompt and observations on your clipboard.
 
 ## Publish in three steps
 
-1. Create an **empty public repository** named `btc-regime-hud` on GitHub. Leave the README, license and .gitignore boxes unchecked. In PowerShell, open the project folder containing this README. Replace `YOUR_USERNAME` below with your GitHub username. For an extracted ZIP, first run `git init -b main`, `git add .` and `git commit -m "Build BTC Regime HUD v1.2.2"`. The supplied local Git checkout already has that commit.
+1. Create an **empty public repository** named `btc-regime-hud` on GitHub. Leave the README, license and .gitignore boxes unchecked. In PowerShell, open the project folder containing this README. Replace `YOUR_USERNAME` below with your GitHub username. For an extracted ZIP, first run `git init -b main`, `git add .` and `git commit -m "Build BTC Regime HUD v1.2.3"`. The supplied local Git checkout already has that commit.
 
    ```powershell
    git remote add origin https://github.com/YOUR_USERNAME/btc-regime-hud.git
@@ -14,7 +14,7 @@ A mobile BTC/USDT monitor for closed-candle structure, spot flow, leverage, vola
 2. Open **Settings → Pages → Build and deployment → Source → GitHub Actions**. Enable Actions under **Settings → Actions → General** if disabled. The workflow requests contents write access for its snapshot commit and Pages write and ID token access for deployment. Repository rules must permit the Actions bot to update the snapshot, history and shared zones on main.
 3. Open **Actions → Update BTC Regime → Run workflow → main → Run workflow**. Check both jobs, then follow the deployment URL or open `https://YOUR_USERNAME.github.io/btc-regime-hud/`. Expand the health badge to check the feeds. A successful deployment can contain partial data. The first snapshot starts the history.
 
-The UTC schedule is `5 */4 * * *`, targeting 00:05, 04:05, 08:05, 12:05, 16:05 and 20:05 SGT. Runs can start late. **Trigger Refresh** opens the workflow page for a signed-in manual run. After changing code or thresholds, run the workflow again to publish.
+The UTC schedule is `5 0,4,8,12,16,20 * * *`, targeting 00:05, 04:05, 08:05, 12:05, 16:05 and 20:05 SGT. Runs can start late. **Trigger Refresh** opens the workflow page for a signed-in manual run. After changing code or thresholds, run the workflow again to publish.
 
 ## Run locally
 
@@ -30,11 +30,16 @@ Open [the local dashboard](http://127.0.0.1:8000/). The starter contains no mark
 
 ## Read the HUD
 
+**Cycle Tide** compares the latest completed daily close with the 200-day SMA and the latest completed weekly close with both the 50-week and 200-week SMAs. All above gives Bullish Tide, all below gives Bearish Tide, mixed or equal gives Transitional. Missing inputs give DATA UNAVAILABLE. This descriptive convention has no effect on the structural regime or Pressure Tilt.
+
+**Persistence** counts matching consecutive 4H observations separately for each label. The elapsed span runs from the first observed close to the latest. Three closes span eight hours. Repeated runs in one slot count once. A gap, unavailable reading or changed label ends the streak. History is limited to 180 slots and recalculated using the current zones. Simulations omit persistence. Time inside the boundaries is a separate price measurement. The 7D comparison needs an observation exactly 168 hours earlier.
+
+
 The header badge and first line of the clipboard packet identify the same build. The starter is PACK #0. Every completed collection advances the counter once, including manual refreshes and zone changes within a single 4H slot. Copying, reloading and simulations never advance it. Build times use UTC / SGT with seconds. Candle closes use SGT (UTC+8).
 
 - Select **Update Zones on GitHub** and sign in to GitHub with repository write access. Open **Run workflow** on main. Enter four positive numbers in ascending order (support low, support high, resistance low, resistance high), using decimal points without commas. Submit once. The workflow validates, timestamps, refreshes the collector and deploys the result. Invalid values leave the previous publication unchanged.
 - Shared levels and their history are public. The page shows candidate levels separately. No browser token or local storage is needed. For a temporary simulation, append `?s=low-high&r=low-high` with numeric bounds. The packet labels a simulation and the shared file stays unchanged. Remove the query to restore the shared view.
-- The same confirmed zones apply to the current, 24H and 72H comparisons. Missing exact slots stay unavailable until history builds. The collector keeps one entry per 4H slot for 30 days, capped at 180. A repeated manual run cannot add an extra stabilization period. The chart uses 84 closed bars plus 18 earlier bars for historical comparisons.
+- The same confirmed zones apply to the current, 24H, 72H and 7D comparisons. Missing exact slots stay unavailable until history builds. The collector keeps one entry per 4H slot for 30 days, capped at 180. A repeated manual run cannot add an extra stabilization period. The chart uses 84 closed bars plus 42 earlier bars for historical comparisons.
 - A break needs two consecutive 4H closes or a daily close beyond the outer edge. Returning inside within two more bars records a failed break. A range needs 72 hours inside and two defenses per side. A touch must close back beyond the inner edge on a subsequent bar within eight hours. Another test requires 12 hours and a 0.75% reset. A 5% overshoot flags the zones for review and suppresses the verdict. A 30-day reminder prompts a review.
 - Pressure precedence runs from unavailable through recovery, deleveraging, downside pressure, stabilization, potential absorption and balanced. Python records the zone-independent evidence. Python promotes recovery only after a confirmed upside break. A flush on either horizon excludes recovery. Stabilization needs two consecutive qualifying slots.
 - **Copy Master Prompt + Data Packet** includes the integrity status, SGT timestamps, zone history comparisons and two external checks for ETF fund composition and event risk. Paste it into an AI with web access. Without web access those checks stay unavailable.

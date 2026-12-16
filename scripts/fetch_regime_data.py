@@ -286,6 +286,26 @@ def structure(r, books):
         r["context"] = " / ".join(states)
 
 
+def cycle_tide(r):
+    """Use the close from the same timeframe as each moving average."""
+    missing = {"name": NA, "reason": "Need closed daily and weekly candles and all three averages."}
+    if not isinstance(r["day"], list) or not isinstance(r["week"], list):
+        return missing
+    comparisons = []
+    for key, close in (("200D", r["day"][4]), ("50W", r["week"][4]), ("200W", r["week"][4])):
+        avg = r["ma"][key]["value"]
+        if avg == NA or close == NA:
+            return missing
+        comparisons.append("above" if close > avg else "below" if close < avg else "at")
+    name = (
+        {"above": "Bullish Tide", "below": "Bearish Tide"}.get(comparisons[0], "Transitional")
+        if len(set(comparisons)) == 1
+        else "Transitional"
+    )
+    a, b, d = comparisons
+    return {"name": name, "reason": f"Daily close {a} 200D. Weekly close {b} 50W and {d} 200W."}
+
+
 def funding_state(rates):
     latest = rates[0]
     if latest <= -FUND["extreme"]:
@@ -557,6 +577,7 @@ def collect(now, history=(), get=fetch):
             except Exception as exc:  # noqa: BLE001 - malformed vendor payloads are feed-specific
                 err[key] = f"{type(exc).__name__}: {str(exc)[:100]}"
     structure(r, books)
+    r["cycle_tide"] = cycle_tide(r)
     if "DGS2" in fred and "DFF" in fred:
         same = fred["DGS2"].keys() & fred["DFF"].keys()
         if same and all(fred[k][max(same)][1] != "stale" for k in ("DGS2", "DFF")):
@@ -622,8 +643,8 @@ def main():
     print("Closed UTC slot", r["asof"], "issues", len(r["errors"]))
     history = update_history(history, r)
     zones.sync(r, history, zones.read(DOCS / "zones.json"), C["zones"])
-    r["bars"] = r["bars"][-(BARS + 18) :]
-    r["days"] = r["days"][-(C["zones"]["days"] + 5) :]
+    r["bars"] = r["bars"][-(BARS + 42) :]
+    r["days"] = r["days"][-(C["zones"]["days"] + 8) :]
     write(DOCS / "history.json", history)
     r["pack_number"] = counter + 1
     write(snapshot, r)

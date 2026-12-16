@@ -157,6 +157,26 @@ def point(r, record, doc, c):
     return {"slot": t, "s": s, "p": {"name": name, "reason": reason}}
 
 
+def persistence(indexed, now):
+    """Never bridge a missing observation, even if both adjacent labels agree."""
+
+    def count(section, field):
+        n = 0
+        while now - n * STEP in indexed:
+            item = indexed[now - n * STEP][section]
+            label = item[field]
+            if (
+                label == NA
+                or (section == "s" and not item["valid"])
+                or label != indexed[now][section][field]
+            ):
+                break
+            n += 1
+        return n or NA
+
+    return {"structure": count("s", "regime"), "pressure": count("p", "name")}
+
+
 def sync(r, history, doc, c):
     """Recompute against one zone version. Never create missing historical observations."""
     r["zones"] = doc
@@ -168,9 +188,10 @@ def sync(r, history, doc, c):
         record["evaluation"] = value
         indexed[value["slot"]] = value
     indexed[now] = point(r, r, doc, c)
+    r["persistence"] = persistence(indexed, now)
     r["progression"] = [
         dict(indexed[now - hours * H], hours=hours)
-        for hours in (72, 24, 0)
+        for hours in (168, 72, 24, 0)
         if now - hours * H in indexed
     ]
 

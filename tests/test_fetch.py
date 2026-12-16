@@ -294,7 +294,7 @@ def test_packet_integrity(starter):
     for(const part of ["Data Integrity Gate","24H ago","72H ago","200D SMA","50W SMA","200W SMA","IBIT","FBTC","Binary macro","SGT","END PACKET","+0.010%"])assert(text.includes(part),part)
     if(live){
       assert(text.includes("90.00 – 92.00")&&text.includes("108.00 – 110.00"))
-      assert.equal(v.points[0].p.name,"Potential Absorption")
+      assert.equal(v.points[1].p.name,"Potential Absorption")
       assert.equal(v.gate,"HEALTHY")
       const old=evaluate(r,h,c,z,T,now+9*H)
       assert.equal(old.gate,"STALE");assert.equal(old.p.name,NA);assert.equal(old.s.regime,"UNRESOLVED")
@@ -420,14 +420,17 @@ def test_missing_zones_and_malformed(tmp_path):
 
 def test_server_progression_and_private_preview():
     r = f.collect(NOW, get=mock_get())
-    h = [{"asof": f.iso(T - k * H), "signals": r["signals"], "structure_ok": True} for k in (72, 24, 0)]
+    h = [
+        {"asof": f.iso(T - k * H), "signals": r["signals"], "structure_ok": True}
+        for k in (168, 72, 24, 0)
+    ]
     for i in (5, 9):
         r["bars"][-i][3] = 91
     for i in (14, 18):
         r["bars"][-i][2] = 109
     doc = f.zones.confirmed([90, 92, 108, 110], f.iso(T))
     f.zones.sync(r, h, doc, f.C["zones"])
-    assert [x["hours"] for x in r["progression"]] == [72, 24, 0]
+    assert [x["hours"] for x in r["progression"]] == [168, 72, 24, 0]
     assert h[-1]["evaluation"]["s"]["regime"] == "CONFIRMED RANGE"
     assert h[0]["evaluation"]["s"]["regime"] == "UNRESOLVED"
     js(
@@ -492,14 +495,77 @@ def test_pack_header_day_rollover_and_starter():
     assert f.zones.confirmed([1, 2, 3, 4], when)["confirmed_at_sgt"] == "2027-01-01 01:05:09 SGT"
     js(r"""
     const copy=()=>packet(r,evaluate(r,[],c,undefined,undefined,now))
-    assert(copy().startsWith("# PACK 0 · built DATA UNAVAILABLE UTC / DATA UNAVAILABLE SGT · regime-hud v1.2.2\n"))
+    assert(copy().startsWith("# PACK 0 · built DATA UNAVAILABLE UTC / DATA UNAVAILABLE SGT · regime-hud v1.2.3\n"))
     r.pack_number=73
     r.generated="2026-12-31T17:05:09Z"
     r.asof="2026-12-31T16:00:00Z"
     const text=copy()
-    assert(text.startsWith("# PACK 73 · built 2026-12-31 17:05:09 UTC / 2027-01-01 01:05:09 SGT · regime-hud v1.2.2\nYou are my objective, zero-hype BTC Regime Auditor."))
+    assert(text.startsWith("# PACK 73 · built 2026-12-31 17:05:09 UTC / 2027-01-01 01:05:09 SGT · regime-hud v1.2.3\nYou are my objective, zero-hype BTC Regime Auditor."))
     assert(text.includes("Date (UTC / SGT)"))
     assert(text.includes("Closed market slot 2027-01-01 00:00 SGT"))
     assert(!/undefined|null|NaN/.test(text))
     assert.equal(copy(),text)
     """)
+
+
+@pytest.mark.parametrize(
+    "averages,expected",
+    [
+        ((99, 199, 150), "Bullish Tide"),
+        ((101, 201, 220), "Bearish Tide"),
+        ((99, 201, 150), "Transitional"),
+        ((100, 199, 150), "Transitional"),
+        ((99, 199, NA), NA),
+    ],
+)
+def test_tide_uses_corresponding_closed_timeframes(averages, expected):
+    r = f.collect(NOW, get=mock_get())
+    r["day"][4], r["week"][4] = 100, 200
+    for key, value in zip(("200D", "50W", "200W"), averages):
+        r["ma"][key]["value"] = value
+    assert f.cycle_tide(r)["name"] == expected
+    r["week"] = NA
+    assert f.cycle_tide(r)["name"] == NA
+
+
+def test_independent_streaks_stop_at_gaps_and_invalid_readings():
+    z = f.zones
+    h = {
+        T - i * z.STEP: {
+            "s": {"valid": True, "regime": "CONFIRMED RANGE"},
+            "p": {"name": "Downside Pressure"},
+        }
+        for i in (0, 1, 2, 4)
+    }
+    assert z.persistence(h, T) == {"structure": 3, "pressure": 3}
+    h[T - z.STEP]["p"]["name"] = "Mixed"
+    h[T - 2 * z.STEP]["s"]["valid"] = False
+    assert z.persistence(h, T) == {"structure": 2, "pressure": 1}
+    h[T]["s"]["valid"] = False
+    h[T]["p"]["name"] = NA
+    assert z.persistence(h, T) == {"structure": NA, "pressure": NA}
+
+
+def test_tide_and_streak_packet():
+    r = f.collect(NOW, get=mock_get())
+    doc = f.zones.confirmed([90, 92, 108, 110], f.iso(T))
+    h = f.update_history(f.update_history([], r), r)
+    f.zones.sync(r, h, doc, f.C["zones"])
+    assert len(h) == 1
+    assert r["persistence"]["structure"] == 1
+    js(
+        """
+    const {z,confirmed}=shared(r.zones)
+    const v=evaluate(r,[],c,z,confirmed,now)
+    const txt=packet(r,v)
+    assert(txt.includes("Cycle Tide (1D / 1W): "+r.cycle_tide.name))
+    assert(txt.includes("Structure 1 observed close"))
+    assert(txt.includes("7D ago"))
+    assert.equal(v.points[0].s.regime,NA)
+    assert.equal(streak(8),"8 consecutive closes · 1d 4h observed")
+    assert(!/undefined|null|NaN/.test(txt))
+    const old=evaluate(r,[],c,z,confirmed,now+24*H)
+    assert(!old.tide && !old.counts)
+    """,
+        r,
+    )
