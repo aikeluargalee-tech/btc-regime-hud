@@ -148,5 +148,55 @@
         "reason": "Falling price with fragile leverage."
       }
     }
+  },
+  {
+    "asof": "2026-12-17T00:00:00Z",
+    "oi_close": 32013.511700000116,
+    "signals": {
+      "pressure": "Downside Pressure",
+      "reason": "Falling price with fragile leverage.",
+      "stable": false,
+      "recovery": false
+    },
+    "leverage": "Bearish fragility",
+    "structure_ok": true,
+    "zones": {
+      "support": {
+        "low": 40832.87,
+        "high": 42084.0
+      },
+      "resistance": {
+        "low": 48766.96,
+        "high": 51100.24
+      },
+      "confirmed_at_utc": "2026-12-15T12:39:00Z",
+      "confirmed_at_sgt": "2026-12-15 20:39:00 SGT",
+      "status": "Confirmed"
+    },
+    "evaluation": {
+      "slot": 1797465600000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "Both boundaries defended",
+        "failed": 1,
+        "s": {
+          "hits": 2,
+          "tests": 2
+        },
+        "r": {
+          "hits": 3,
+          "tests": 4
+        },
+        "hours": 296,
+        "regime": "CONFIRMED RANGE",
+        "ds": -7.278163896068913,
+        "dr": 16.03661653348254
+      },
+      "p": {
+        "name": "Downside Pressure",
+        "reason": "Falling price with fragile leverage."
+      }
+    }
   }
 ]
