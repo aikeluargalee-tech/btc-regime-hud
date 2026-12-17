@@ -1,5 +1,5 @@
 {
-  "close": 44038.03,
+  "close": 45222.96,
   "day": [
     1797465600000,
     44306.36,
@@ -18,47 +18,33 @@
   ],
   "rv": 84.01766639050477,
   "context": "200D below / 50W below / 200W below",
-  "effort": "Possible sell absorption",
-  "oi": 31701.880500000076,
-  "oi_time": "2026-12-17T01:23:23Z",
-  "oi_close": 32013.511700000116,
+  "effort": "Mixed",
+  "oi": 31773.25450000008,
+  "oi_time": "2026-12-17T10:53:40Z",
+  "oi_close": 31989.60900000009,
   "oi_source": "OKX native BTC history",
-  "taker": 753.9679999999989,
-  "indicative": 0.0041524276042799995,
-  "indicative_time": "2026-12-17T01:23:02Z",
-  "settled": 0.00730840192783,
-  "settled_time": "2026-12-17T00:00:00Z",
-  "annual": 8.00270011097385,
-  "baseline": 0.0007171929127747619,
+  "taker": 2484.847599999999,
+  "indicative": 0.01,
+  "indicative_time": "2026-12-17T10:53:09Z",
+  "settled": 0.0061152451155800005,
+  "settled_time": "2026-12-17T08:00:00Z",
+  "annual": 6.696193401560101,
+  "baseline": 0.0009785062613804762,
   "funding": "Positive",
-  "leverage": "Bearish fragility",
-  "dvol": 73.39,
-  "dvol_time": "2026-12-17T01:00:00Z",
-  "dvol_change": 2.6500000000000057,
+  "leverage": "Mixed horizons",
+  "dvol": 65.5,
+  "dvol_time": "2026-12-17T10:00:00Z",
+  "dvol_change": -5.359999999999999,
   "dvol_level": "Normal",
-  "dvol_trend": "Stable",
+  "dvol_trend": "Compressing",
   "spread": 0.53,
   "spread_date": "2026-12-15",
   "policy": "Pricing tightening",
   "pressure": "Downside Pressure",
-  "pack_number": 5,
-  "generated": "2026-12-17T01:23:23Z",
-  "asof": "2026-12-17T00:00:00Z",
+  "pack_number": 6,
+  "generated": "2026-12-17T10:53:40Z",
+  "asof": "2026-12-17T08:00:00Z",
   "bars": [
-    [
-      1795665600000,
-      60458.0,
-      61622.38,
-      60377.37,
-      60779.98
-    ],
-    [
-      1795680000000,
-      60779.98,
-      61126.33,
-      60380.01,
-      60521.78
-    ],
     [
       1795694400000,
       60521.78,
@@ -926,6 +912,20 @@
       44295.42,
       43713.48,
       44038.03
+    ],
+    [
+      1797480000000,
+      44038.32,
+      45363.0,
+      43869.14,
+      45107.17
+    ],
+    [
+      1797494400000,
+      45107.17,
+      45338.25,
+      44922.97,
+      45222.96
     ]
   ],
   "days": [
@@ -1114,16 +1114,16 @@
   },
   "moves": {
     "24": {
-      "price": -0.6056016801203432,
-      "cvd": 1440.8290599999996,
-      "oi": 5.982289272957272,
-      "flow": "Possible sell absorption",
-      "leverage": "Bearish fragility"
+      "price": 1.4542317016319135,
+      "cvd": 2834.994240000001,
+      "oi": 1.9484996158862207,
+      "flow": "Aligning bullish",
+      "leverage": "Mixed or neutral"
     },
     "72": {
-      "price": -7.4854819866973985,
-      "cvd": 3244.5477299999993,
-      "oi": -1.3855680718723304,
+      "price": -4.468135490891156,
+      "cvd": 5321.27231,
+      "oi": -1.1934323710321755,
       "flow": "Possible sell absorption",
       "leverage": "Bearish fragility"
     }
@@ -1190,7 +1190,7 @@
   },
   "progression": [
     {
-      "slot": 1797465600000,
+      "slot": 1797494400000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1204,10 +1204,10 @@
           "hits": 3,
           "tests": 4
         },
-        "hours": 296,
+        "hours": 304,
         "regime": "CONFIRMED RANGE",
-        "ds": -7.278163896068913,
-        "dr": 16.03661653348254
+        "ds": -9.707657349275667,
+        "dr": 12.996230233492012
       },
       "p": {
         "name": "Downside Pressure",
