@@ -248,5 +248,55 @@
         "reason": "Falling price with fragile leverage."
       }
     }
+  },
+  {
+    "asof": "2026-12-17T16:00:00Z",
+    "oi_close": 31292.872400000102,
+    "signals": {
+      "pressure": "Balanced",
+      "reason": "No persistent directional condition met.",
+      "stable": false,
+      "recovery": false
+    },
+    "leverage": "Mixed horizons",
+    "structure_ok": true,
+    "zones": {
+      "support": {
+        "low": 40832.87,
+        "high": 42084.0
+      },
+      "resistance": {
+        "low": 48766.96,
+        "high": 51100.24
+      },
+      "confirmed_at_utc": "2026-12-15T12:39:00Z",
+      "confirmed_at_sgt": "2026-12-15 20:39:00 SGT",
+      "status": "Confirmed"
+    },
+    "evaluation": {
+      "slot": 1797523200000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "Both boundaries defended",
+        "failed": 2,
+        "s": {
+          "hits": 2,
+          "tests": 2
+        },
+        "r": {
+          "hits": 3,
+          "tests": 4
+        },
+        "hours": 312,
+        "regime": "CONFIRMED RANGE",
+        "ds": -10.32916523923718,
+        "dr": 12.21844502420042
+      },
+      "p": {
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
+      }
+    }
   }
 ]

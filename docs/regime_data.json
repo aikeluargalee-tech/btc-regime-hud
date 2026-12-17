@@ -1,5 +1,5 @@
 {
-  "close": 45222.96,
+  "close": 45536.4,
   "day": [
     1797465600000,
     44306.36,
@@ -19,46 +19,32 @@
   "rv": 84.01766639050477,
   "context": "200D below / 50W below / 200W below",
   "effort": "Mixed",
-  "oi": 31773.25450000008,
-  "oi_time": "2026-12-17T10:53:40Z",
-  "oi_close": 31989.60900000009,
+  "oi": 31418.058000000103,
+  "oi_time": "2026-12-17T17:53:17Z",
+  "oi_close": 31292.872400000102,
   "oi_source": "OKX native BTC history",
-  "taker": 2484.847599999999,
-  "indicative": 0.01,
-  "indicative_time": "2026-12-17T10:53:09Z",
-  "settled": 0.0061152451155800005,
-  "settled_time": "2026-12-17T08:00:00Z",
-  "annual": 6.696193401560101,
-  "baseline": 0.0009785062613804762,
+  "taker": 4607.664099999999,
+  "indicative": 0.00540731143041,
+  "indicative_time": "2026-12-17T17:52:23Z",
+  "settled": 0.00590258748552,
+  "settled_time": "2026-12-17T16:00:00Z",
+  "annual": 6.4633332966444,
+  "baseline": 0.0012341458803280952,
   "funding": "Positive",
   "leverage": "Mixed horizons",
-  "dvol": 65.5,
-  "dvol_time": "2026-12-17T10:00:00Z",
-  "dvol_change": -5.359999999999999,
+  "dvol": 67.95,
+  "dvol_time": "2026-12-17T17:00:00Z",
+  "dvol_change": -2.4599999999999937,
   "dvol_level": "Normal",
-  "dvol_trend": "Compressing",
+  "dvol_trend": "Stable",
   "spread": 0.53,
   "spread_date": "2026-12-15",
   "policy": "Pricing tightening",
-  "pressure": "Downside Pressure",
-  "pack_number": 6,
-  "generated": "2026-12-17T10:53:40Z",
-  "asof": "2026-12-17T08:00:00Z",
+  "pressure": "Balanced",
+  "pack_number": 7,
+  "generated": "2026-12-17T17:53:17Z",
+  "asof": "2026-12-17T16:00:00Z",
   "bars": [
-    [
-      1795694400000,
-      60521.78,
-      61070.01,
-      60466.0,
-      60714.01
-    ],
-    [
-      1795708800000,
-      60714.0,
-      60989.07,
-      59915.0,
-      60618.79
-    ],
     [
       1795723200000,
       60618.8,
@@ -926,6 +912,20 @@
       45338.25,
       44922.97,
       45222.96
+    ],
+    [
+      1797508800000,
+      45222.96,
+      45864.09,
+      44795.89,
+      45763.13
+    ],
+    [
+      1797523200000,
+      45763.13,
+      46302.64,
+      45064.89,
+      45536.4
     ]
   ],
   "days": [
@@ -1114,18 +1114,18 @@
   },
   "moves": {
     "24": {
-      "price": 1.4542317016319135,
-      "cvd": 2834.994240000001,
-      "oi": 1.9484996158862207,
+      "price": 6.27747147914041,
+      "cvd": 4092.2525900000005,
+      "oi": -3.48209241301168,
       "flow": "Aligning bullish",
-      "leverage": "Mixed or neutral"
+      "leverage": "Possible short covering"
     },
     "72": {
-      "price": -4.468135490891156,
-      "cvd": 5321.27231,
-      "oi": -1.1934323710321755,
+      "price": -3.1170314958368217,
+      "cvd": 5109.65818,
+      "oi": -2.4092495488931953,
       "flow": "Possible sell absorption",
-      "leverage": "Bearish fragility"
+      "leverage": "Mixed or neutral"
     }
   },
   "macro": {
@@ -1161,8 +1161,8 @@
     "events": "AI_LIVE_CHECK_REQUIRED"
   },
   "signals": {
-    "pressure": "Downside Pressure",
-    "reason": "Falling price with fragile leverage.",
+    "pressure": "Balanced",
+    "reason": "No persistent directional condition met.",
     "stable": false,
     "recovery": false
   },
@@ -1190,7 +1190,7 @@
   },
   "progression": [
     {
-      "slot": 1797494400000,
+      "slot": 1797436800000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1204,14 +1204,40 @@
           "hits": 3,
           "tests": 4
         },
-        "hours": 304,
+        "hours": 288,
         "regime": "CONFIRMED RANGE",
-        "ds": -9.707657349275667,
-        "dr": 12.996230233492012
+        "ds": -4.700104162023166,
+        "dr": 19.26292590492946
       },
       "p": {
         "name": "Downside Pressure",
         "reason": "Falling price with fragile leverage."
+      },
+      "hours": 24
+    },
+    {
+      "slot": 1797523200000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "Both boundaries defended",
+        "failed": 2,
+        "s": {
+          "hits": 2,
+          "tests": 2
+        },
+        "r": {
+          "hits": 3,
+          "tests": 4
+        },
+        "hours": 312,
+        "regime": "CONFIRMED RANGE",
+        "ds": -10.32916523923718,
+        "dr": 12.21844502420042
+      },
+      "p": {
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
       },
       "hours": 0
     }
