@@ -1,12 +1,12 @@
 {
-  "close": 45782.28,
+  "close": 46934.93,
   "day": [
-    1797552000000,
-    44038.32,
-    46493.32,
-    43869.14,
-    44843.37,
-    28590.16579
+    1797638400000,
+    44843.36,
+    46222.0,
+    43817.8,
+    45741.63,
+    27390.28075
   ],
   "week": [
     1797206400000,
@@ -16,49 +16,35 @@
     47601.21,
     206410.13415
   ],
-  "rv": 84.58513873770221,
+  "rv": 85.07877049419038,
   "context": "200D below / 50W below / 200W below",
-  "effort": "Mixed",
-  "oi": 31086.662400000103,
-  "oi_time": "2026-12-18T20:27:51Z",
-  "oi_close": 30962.953400000104,
+  "effort": "Aligning bullish",
+  "oi": 31405.70750000012,
+  "oi_time": "2026-12-19T04:55:37Z",
+  "oi_close": 31435.769100000107,
   "oi_source": "OKX native BTC history",
-  "taker": 526.2228000000002,
-  "indicative": 0.00560566255147,
-  "indicative_time": "2026-12-18T20:27:18Z",
-  "settled": 0.0043362080802000005,
-  "settled_time": "2026-12-18T16:00:00Z",
-  "annual": 4.748147847819,
-  "baseline": 0.001587734831819524,
-  "funding": "Neutral",
-  "leverage": "Mixed or neutral",
-  "dvol": 64.71,
-  "dvol_time": "2026-12-18T20:00:00Z",
-  "dvol_change": -6.340000000000003,
+  "taker": 3704.2808000000005,
+  "indicative": 0.00521585046567,
+  "indicative_time": "2026-12-19T04:55:20Z",
+  "settled": 0.00562211578014,
+  "settled_time": "2026-12-19T00:00:00Z",
+  "annual": 6.1562167792533,
+  "baseline": 0.002143037519652381,
+  "funding": "Positive",
+  "leverage": "Mixed horizons",
+  "dvol": 66.72,
+  "dvol_time": "2026-12-19T04:00:00Z",
+  "dvol_change": -2.680000000000007,
   "dvol_level": "Normal",
-  "dvol_trend": "Compressing",
-  "spread": 0.57,
-  "spread_date": "2026-12-16",
-  "policy": "Pricing tightening",
+  "dvol_trend": "Stable",
+  "spread": "DATA UNAVAILABLE",
+  "spread_date": "DATA UNAVAILABLE",
+  "policy": "DATA UNAVAILABLE",
   "pressure": "Balanced",
-  "pack_number": 11,
-  "generated": "2026-12-18T20:27:51Z",
-  "asof": "2026-12-18T20:00:00Z",
+  "pack_number": 12,
+  "generated": "2026-12-19T04:55:37Z",
+  "asof": "2026-12-19T04:00:00Z",
   "bars": [
-    [
-      1795824000000,
-      59910.33,
-      59925.98,
-      59580.0,
-      59923.1
-    ],
-    [
-      1795838400000,
-      59923.1,
-      60266.01,
-      59834.38,
-      60029.2
-    ],
     [
       1795852800000,
       60029.2,
@@ -926,16 +912,23 @@
       45996.8,
       45050.23,
       45782.28
+    ],
+    [
+      1797638400000,
+      45782.28,
+      46222.0,
+      45469.83,
+      45741.63
+    ],
+    [
+      1797652800000,
+      45741.62,
+      47279.22,
+      45712.16,
+      46934.93
     ]
   ],
   "days": [
-    [
-      1795737600000,
-      60458.0,
-      61622.38,
-      59915.0,
-      60577.18
-    ],
     [
       1795824000000,
       60577.18,
@@ -1082,20 +1075,27 @@
       46493.32,
       43869.14,
       44843.37
+    ],
+    [
+      1797638400000,
+      44843.36,
+      46222.0,
+      43817.8,
+      45741.63
     ]
   ],
   "ma": {
     "200D": {
-      "value": 69182.95615,
-      "distance": -35.18147749747464
+      "value": 69054.6198,
+      "distance": -33.760217444568426
     },
     "50W": {
       "value": 72237.7924,
-      "distance": -37.92256309316562
+      "distance": -36.67908655525304
     },
     "200W": {
       "value": 68603.61605,
-      "distance": -34.634101550394874
+      "distance": -33.324753659249716
     }
   },
   "ranges": {
@@ -1105,56 +1105,61 @@
     ],
     "14": [
       40832.87,
-      53637.54
+      51100.24
     ],
     "30": [
       40832.87,
-      65002.0
+      64603.12
     ]
   },
   "moves": {
     "24": {
-      "price": -0.2349091568373882,
-      "cvd": -609.13256,
-      "oi": -1.5984796940642514,
-      "flow": "Possible buy absorption",
-      "leverage": "Mixed or neutral"
+      "price": 4.898465018148017,
+      "cvd": 1030.2432900000017,
+      "oi": -1.189491002100087,
+      "flow": "Aligning bullish",
+      "leverage": "Possible short covering"
     },
     "72": {
-      "price": 0.6771288260021653,
-      "cvd": 4296.291579999999,
-      "oi": 3.1693751036906264,
-      "flow": "Possible sell absorption",
+      "price": 4.694426103715333,
+      "cvd": 5576.888350000001,
+      "oi": 2.21021890357165,
+      "flow": "Aligning bullish",
       "leverage": "Mixed or neutral"
     }
   },
   "macro": {
     "DGS2": {
-      "date": "2026-12-16",
-      "value": 4.71,
-      "status": "ok",
-      "change": -0.07000000000000028
+      "date": "DATA UNAVAILABLE",
+      "value": "DATA UNAVAILABLE",
+      "change": "DATA UNAVAILABLE",
+      "status": "DATA UNAVAILABLE"
     },
     "DFF": {
-      "date": "2026-12-16",
-      "value": 4.14,
-      "status": "ok",
-      "change": 0.0
+      "date": "DATA UNAVAILABLE",
+      "value": "DATA UNAVAILABLE",
+      "change": "DATA UNAVAILABLE",
+      "status": "DATA UNAVAILABLE"
     },
     "DFII10": {
-      "date": "2026-12-16",
-      "value": 2.81,
-      "status": "ok",
-      "change": 0.0
+      "date": "DATA UNAVAILABLE",
+      "value": "DATA UNAVAILABLE",
+      "change": "DATA UNAVAILABLE",
+      "status": "DATA UNAVAILABLE"
     },
     "DTWEXBGS": {
-      "date": "2026-12-11",
-      "value": 125.1602,
-      "status": "ok",
-      "change": 0.570999999999998
+      "date": "DATA UNAVAILABLE",
+      "value": "DATA UNAVAILABLE",
+      "change": "DATA UNAVAILABLE",
+      "status": "DATA UNAVAILABLE"
     }
   },
-  "errors": {},
+  "errors": {
+    "DGS2": "TimeoutError: The read operation timed out",
+    "DFF": "TimeoutError: The read operation timed out",
+    "DFII10": "TimeoutError: The read operation timed out",
+    "DTWEXBGS": "TimeoutError: The read operation timed out"
+  },
   "warnings": {},
   "checks": {
     "etf": "AI_LIVE_CHECK_REQUIRED",
@@ -1190,12 +1195,12 @@
   },
   "progression": [
     {
-      "slot": 1797537600000,
+      "slot": 1797393600000,
       "s": {
         "status": "Confirmed",
         "valid": true,
         "detail": "Both boundaries defended",
-        "failed": 2,
+        "failed": 1,
         "s": {
           "hits": 2,
           "tests": 2
@@ -1204,10 +1209,36 @@
           "hits": 3,
           "tests": 4
         },
-        "hours": 316,
+        "hours": 276,
         "regime": "CONFIRMED RANGE",
-        "ds": -11.020268432741886,
-        "dr": 11.353564866306609
+        "ds": -8.917007209393624,
+        "dr": 13.985688282950836
+      },
+      "p": {
+        "name": "Deleveraging Underway",
+        "reason": "Price and native OI fell together beyond the flush threshold."
+      },
+      "hours": 72
+    },
+    {
+      "slot": 1797566400000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "Both boundaries defended",
+        "failed": 1,
+        "s": {
+          "hits": 2,
+          "tests": 2
+        },
+        "r": {
+          "hits": 3,
+          "tests": 4
+        },
+        "hours": 324,
+        "regime": "CONFIRMED RANGE",
+        "ds": -8.739495610506165,
+        "dr": 14.20783493357649
       },
       "p": {
         "name": "Downside Pressure",
@@ -1216,24 +1247,24 @@
       "hours": 24
     },
     {
-      "slot": 1797624000000,
+      "slot": 1797652800000,
       "s": {
         "status": "Confirmed",
         "valid": true,
-        "detail": "Both boundaries defended",
+        "detail": "No confirmed break or range",
         "failed": 0,
         "s": {
-          "hits": 2,
-          "tests": 2
+          "hits": 1,
+          "tests": 1
         },
         "r": {
-          "hits": 3,
-          "tests": 4
+          "hits": 2,
+          "tests": 3
         },
         "hours": 336,
-        "regime": "CONFIRMED RANGE",
-        "ds": -10.810754728685412,
-        "dr": 11.615760508214091
+        "regime": "UNRESOLVED",
+        "ds": -13.001105999305839,
+        "dr": 8.874648369561843
       },
       "p": {
         "name": "Balanced",
