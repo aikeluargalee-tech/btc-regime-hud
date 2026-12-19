@@ -1,5 +1,5 @@
 {
-  "close": 47248.03,
+  "close": 46925.65,
   "day": [
     1797638400000,
     44843.36,
@@ -19,39 +19,32 @@
   "rv": 85.07877049419038,
   "context": "200D below / 50W below / 200W below",
   "effort": "Aligning bullish",
-  "oi": 32287.427500000125,
-  "oi_time": "2026-12-19T19:44:18Z",
-  "oi_close": 32661.56630000012,
+  "oi": 31660.231800000103,
+  "oi_time": "2026-12-19T22:56:43Z",
+  "oi_close": 32332.33640000011,
   "oi_source": "OKX native BTC history",
-  "taker": 1373.925400000001,
-  "indicative": 0.00675395664427,
-  "indicative_time": "2026-12-19T19:44:04Z",
+  "taker": -193.5558999999987,
+  "indicative": 0.00471571860754,
+  "indicative_time": "2026-12-19T22:56:24Z",
   "settled": 0.00406048858184,
   "settled_time": "2026-12-19T16:00:00Z",
   "annual": 4.4462349971148,
   "baseline": 0.0026227704921204763,
   "funding": "Neutral",
-  "leverage": "Spot-led recovery candidate",
-  "dvol": 67.46,
-  "dvol_time": "2026-12-19T19:00:00Z",
-  "dvol_change": -1.0,
+  "leverage": "Mixed horizons",
+  "dvol": 67.15,
+  "dvol_time": "2026-12-19T22:00:00Z",
+  "dvol_change": -0.8799999999999955,
   "dvol_level": "Normal",
   "dvol_trend": "Stable",
   "spread": "DATA UNAVAILABLE",
   "spread_date": "DATA UNAVAILABLE",
   "policy": "DATA UNAVAILABLE",
   "pressure": "Balanced",
-  "pack_number": 14,
-  "generated": "2026-12-19T19:44:18Z",
-  "asof": "2026-12-19T16:00:00Z",
+  "pack_number": 15,
+  "generated": "2026-12-19T22:56:43Z",
+  "asof": "2026-12-19T20:00:00Z",
   "bars": [
-    [
-      1795896000000,
-      59496.71,
-      59711.08,
-      59230.94,
-      59342.67
-    ],
     [
       1795910400000,
       59342.66,
@@ -926,6 +919,13 @@
       47453.42,
       47036.4,
       47248.03
+    ],
+    [
+      1797710400000,
+      47248.02,
+      47268.85,
+      46579.72,
+      46925.65
     ]
   ],
   "days": [
@@ -1114,16 +1114,16 @@
   },
   "moves": {
     "24": {
-      "price": 4.137942130832676,
-      "cvd": 1854.3830400000006,
-      "oi": 1.8572237651981551,
+      "price": 2.4974072938263507,
+      "cvd": 1455.1908200000012,
+      "oi": 4.422649810918879,
       "flow": "Aligning bullish",
-      "leverage": "Spot-led recovery candidate"
+      "leverage": "Mixed or neutral"
     },
     "72": {
-      "price": 10.272247274061415,
-      "cvd": 6060.249280000001,
-      "oi": 0.7394270968136886,
+      "price": 7.163614249217666,
+      "cvd": 5244.9941100000015,
+      "oi": -0.9773915502014152,
       "flow": "Aligning bullish",
       "leverage": "Spot-led recovery candidate"
     }
@@ -1168,8 +1168,8 @@
   "signals": {
     "pressure": "Balanced",
     "reason": "No persistent directional condition met.",
-    "stable": true,
-    "recovery": true
+    "stable": false,
+    "recovery": false
   },
   "repository": "aikeluargalee-tech/btc-regime-hud",
   "cycle_tide": {
@@ -1190,17 +1190,17 @@
     "status": "Confirmed"
   },
   "persistence": {
-    "structure": 2,
-    "pressure": 2
+    "structure": 3,
+    "pressure": 3
   },
   "progression": [
     {
-      "slot": 1797436800000,
+      "slot": 1797624000000,
       "s": {
         "status": "Confirmed",
         "valid": true,
         "detail": "Both boundaries defended",
-        "failed": 1,
+        "failed": 0,
         "s": {
           "hits": 2,
           "tests": 2
@@ -1209,27 +1209,27 @@
           "hits": 3,
           "tests": 4
         },
-        "hours": 288,
+        "hours": 336,
         "regime": "CONFIRMED RANGE",
-        "ds": -4.700104162023166,
-        "dr": 19.26292590492946
+        "ds": -10.810754728685412,
+        "dr": 11.615760508214091
       },
       "p": {
-        "name": "Downside Pressure",
-        "reason": "Falling price with fragile leverage."
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
       },
-      "hours": 72
+      "hours": 24
     },
     {
-      "slot": 1797696000000,
+      "slot": 1797710400000,
       "s": {
         "status": "Confirmed",
         "valid": true,
         "detail": "No confirmed break or range",
         "failed": 0,
         "s": {
-          "hits": 1,
-          "tests": 1
+          "hits": 0,
+          "tests": 0
         },
         "r": {
           "hits": 2,
@@ -1237,8 +1237,8 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -13.57762429460021,
-        "dr": 8.153165327739597
+        "ds": -12.983901128700403,
+        "dr": 8.896179381638824
       },
       "p": {
         "name": "Balanced",
