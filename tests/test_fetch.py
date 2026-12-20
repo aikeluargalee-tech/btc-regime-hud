@@ -320,7 +320,7 @@ def test_blocked_okx_and_invalid_csv_do_not_stop_writes(tmp_path, monkeypatch):
     def blocked(url):
         if "okx.com" in url:
             return "<html>Access denied</html>"
-        if "DGS2" in url:
+        if "daily_treasury_yield_curve" in url:
             return "invalid headers\ninvalid value"
         return good(url)
 
@@ -341,6 +341,48 @@ def test_macro_holiday_skips_observed_days():
     text = "observation_date,DFF\n2026-12-22,1\n"
     info, _ = f.macro(text, "DFF", datetime.fromisoformat("2026-12-28").date())
     assert info["status"] == "ok"
+
+
+def test_official_macro_parsers():
+    today = datetime.fromisoformat("2026-12-20").date()
+    dgs2_csv = (
+        'Date,"1 Yr","2 Yr","10 Yr"\n'
+        + "".join(f"12/{i:02d}/2026,4.5,{4.0 + i * 0.05:.2f},4.9\n" for i in range(18, 10, -1))
+    )
+    info, _ = f.macro(dgs2_csv, "DGS2", today)
+    assert info["date"] == "2026-12-18" and info["value"] == pytest.approx(4.90)
+    assert info["change"] == pytest.approx(0.25)
+
+    dfii10_csv = (
+        'Date,"5 YR","10 YR"\n'
+        + "".join(f"12/{i:02d}/2026,2.5,{2.0 + i * 0.05:.2f}\n" for i in range(18, 10, -1))
+    )
+    info, _ = f.macro(dfii10_csv, "DFII10", today)
+    assert info["date"] == "2026-12-18" and info["value"] == pytest.approx(2.90)
+
+    effr_json = json.dumps(
+        {
+            "refRates": [
+                {"effectiveDate": f"2026-12-{i:02d}", "type": "EFFR", "percentRate": 4.14}
+                for i in range(17, 9, -1)
+            ]
+        }
+    )
+    info, _ = f.macro(effr_json, "DFF", today)
+    assert info["date"] == "2026-12-17" and info["value"] == pytest.approx(4.14)
+    assert info["change"] == pytest.approx(0.0)
+
+    h10_html = (
+        '<table><tr><th id="r1" headers="a1"> 4-DEC-26 </th><td headers="a2 a1 r1"> 124.5892 </td></tr>'
+        '<tr><th id="r1" headers="a1"> 7-DEC-26 </th><td headers="a2 a1 r1"> 124.5827 </td></tr>'
+        '<tr><th id="r1" headers="a1"> 8-DEC-26 </th><td headers="a2 a1 r1"> 124.7366 </td></tr>'
+        '<tr><th id="r1" headers="a1"> 9-DEC-26 </th><td headers="a2 a1 r1"> 124.5577 </td></tr>'
+        '<tr><th id="r1" headers="a1">10-DEC-26 </th><td headers="a2 a1 r1"> 125.2032 </td></tr>'
+        '<tr><th id="r1" headers="a1">11-DEC-26 </th><td headers="a2 a1 r1"> 125.1602 </td></tr></table>'
+    )
+    info, _ = f.macro(h10_html, "DTWEXBGS", today)
+    assert info["date"] == "2026-12-11" and info["value"] == pytest.approx(125.1602)
+    assert info["change"] == pytest.approx(0.5710)
 
 
 def test_suggestions_are_candidates_only():

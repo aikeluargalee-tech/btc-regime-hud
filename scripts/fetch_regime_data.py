@@ -5,9 +5,8 @@ import io
 import json
 import math
 import os
-import shutil
+import re
 import statistics
-import subprocess
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -65,9 +64,10 @@ def mean(last, n):
 
 
 def urls(now):
-    start = iso(now - 60 * D)[:10]
+    year = datetime.fromtimestamp(now / 1000, UTC).year
     bn = "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval="
     ok = "https://www.okx.com/api/v5/"
+    tr = f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all"
     inst = "instId=" + INSTRUMENT
     return {
         "4h": bn + f"4h&limit={BARS + C['historySlots'] + 1}",
@@ -83,40 +83,18 @@ def urls(now):
         "settlements": ok + "public/funding-rate-history?" + inst + f"&limit={BASE + 1}",
         "dvol": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC"
         f"&start_timestamp={now - (C['dvol']['days'] + 1) * D}&end_timestamp={now}&resolution=3600",
-        **{s: f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd={start}" for s in FRED},
+        "DGS2": f"{tr}?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv",
+        "DFF": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/15.json",
+        "DFII10": f"{tr}?type=daily_treasury_real_yield_curve&field_tdr_date_value={year}&page&_format=csv",
+        "DTWEXBGS": "https://www.federalreserve.gov/releases/h10/summary/jrxwtfb_nb.htm",
     }
 
 
 def fetch(url):
-    # A second transport for runner networks where HTTP/1.1 CSV reads time out.
-    fred = url.startswith("https://fred.stlouisfed.org/")
-    if fred and os.environ.get("GITHUB_ACTIONS") and shutil.which("curl"):
-        result = subprocess.run(
-            [
-                "curl",
-                "--fail",
-                "--silent",
-                "--show-error",
-                "--compressed",
-                "--http2",
-                "--max-time",
-                "15",
-                "--header",
-                "Accept: text/csv,*/*",
-                url,
-            ],
-            check=False,
-            capture_output=True,
-            timeout=20,
-        )
-        if result.returncode == 0 and result.stdout.startswith(b"observation_date,"):
-            return result.stdout.decode("utf-8-sig")
-        print("FRED CSV retry via urllib:", result.returncode)
     for attempt in range(2):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "BTC-Regime-HUD/1.2"})
-            timeout = 12
-            with urllib.request.urlopen(req, timeout=timeout) as response:
+            with urllib.request.urlopen(req, timeout=15) as response:
                 return response.read().decode("utf-8-sig")
         except OSError:
             if attempt:
@@ -424,7 +402,44 @@ def holidays(y):
     }
 
 
+def macro_csv(body, key):
+    """Normalize official Treasury, NY Fed and Fed Board H.10 feeds to FRED-style CSV."""
+    if body.lstrip().startswith("observation_date,"):
+        return body
+    rows = []
+    if key in ("DGS2", "DFII10"):
+        col = "2 Yr" if key == "DGS2" else "10 YR"
+        reader = csv.DictReader(io.StringIO(body))
+        if not reader.fieldnames or "Date" not in reader.fieldnames or col not in reader.fieldnames:
+            raise ValueError(f"unexpected Treasury CSV schema for {key}")
+        for row in reader:
+            raw_date = (row.get("Date") or "").strip()
+            raw_val = (row.get(col) or "").strip()
+            if not raw_date or raw_val in ("", "."):
+                continue
+            rows.append((datetime.strptime(raw_date, "%m/%d/%Y").date().isoformat(), raw_val))
+    elif key == "DFF":
+        payload = json.loads(body)
+        for item in payload.get("refRates", ()):
+            if item.get("type") == "EFFR" and item.get("effectiveDate") is not None:
+                rows.append((str(item["effectiveDate"]), str(item["percentRate"])))
+    elif key == "DTWEXBGS":
+        pattern = re.compile(
+            r"<th[^>]*>\s*(\d{1,2}-[A-Z]{3}-\d{2})\s*</th>\s*<td[^>]*>\s*([0-9]+(?:\.[0-9]+)?)\s*</td>",
+            re.IGNORECASE,
+        )
+        for raw_date, raw_val in pattern.findall(body):
+            iso_day = datetime.strptime(raw_date.title(), "%d-%b-%y").date().isoformat()
+            rows.append((iso_day, raw_val))
+    else:
+        raise ValueError(f"unknown macro series {key}")
+    if not rows:
+        raise ValueError(f"empty macro feed for {key}")
+    return f"observation_date,{key}\n" + "".join(f"{d},{v}\n" for d, v in rows)
+
+
 def macro(text, key, today):
+    text = macro_csv(text, key)
     values = {}
     for row in csv.DictReader(io.StringIO(text)):
         if row[key].strip() in ("", "."):
@@ -551,7 +566,22 @@ def collect(now, history=(), get=fetch):
                 if key in PERIOD:
                     books[key] = candles(obj, key, now)
                 elif key in FRED:
-                    info, fred[key] = macro(obj, key, datetime.fromtimestamp(now / 1000, UTC).date())
+                    today = datetime.fromtimestamp(now / 1000, UTC).date()
+                    if key in ("DGS2", "DFII10") and today.month == 1:
+                        norm = macro_csv(obj, key)
+                        if len(norm.splitlines()) < 7:
+                            prev_year = today.year - 1
+                            prev_url = urls(now)[key].replace(f"/{today.year}/", f"/{prev_year}/").replace(
+                                f"={today.year}&", f"={prev_year}&"
+                            )
+                            try:
+                                prev_norm = macro_csv(get(prev_url), key)
+                                obj = norm + "".join(
+                                    line + "\n" for line in prev_norm.splitlines()[1:]
+                                )
+                            except Exception:  # noqa: BLE001 - keep current-year rows if prior fails
+                                pass
+                    info, fred[key] = macro(obj, key, today)
                     r["macro"][key] = info
                     if info["status"] == "stale":
                         err[key] = "Macro modifier stale/unavailable"
