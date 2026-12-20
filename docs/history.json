@@ -798,5 +798,55 @@
         "reason": "No persistent directional condition met."
       }
     }
+  },
+  {
+    "asof": "2026-12-20T16:00:00Z",
+    "oi_close": 30961.445500000114,
+    "signals": {
+      "pressure": "Deleveraging Underway",
+      "reason": "Price and native OI fell together beyond the flush threshold.",
+      "stable": false,
+      "recovery": false
+    },
+    "leverage": "Mixed horizons",
+    "structure_ok": true,
+    "zones": {
+      "support": {
+        "low": 40832.87,
+        "high": 42084.0
+      },
+      "resistance": {
+        "low": 48766.96,
+        "high": 51100.24
+      },
+      "confirmed_at_utc": "2026-12-15T12:39:00Z",
+      "confirmed_at_sgt": "2026-12-15 20:39:00 SGT",
+      "status": "Confirmed"
+    },
+    "evaluation": {
+      "slot": 1797782400000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "No confirmed break or range",
+        "failed": 0,
+        "s": {
+          "hits": 0,
+          "tests": 0
+        },
+        "r": {
+          "hits": 2,
+          "tests": 3
+        },
+        "hours": 336,
+        "regime": "UNRESOLVED",
+        "ds": -11.965624378137873,
+        "dr": 10.17050044553085
+      },
+      "p": {
+        "name": "Deleveraging Underway",
+        "reason": "Price and native OI fell together beyond the flush threshold."
+      }
+    }
   }
 ]

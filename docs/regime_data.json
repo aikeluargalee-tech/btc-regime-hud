@@ -1,5 +1,5 @@
 {
-  "close": 46505.68,
+  "close": 46382.87,
   "day": [
     1797724800000,
     45741.62,
@@ -19,39 +19,32 @@
   "rv": 86.1403582783515,
   "context": "200D below / 50W below / 200W below",
   "effort": "Mixed",
-  "oi": 30577.605800000107,
-  "oi_time": "2026-12-20T14:22:12Z",
-  "oi_close": 31867.772500000112,
+  "oi": 30706.5897000001,
+  "oi_time": "2026-12-20T19:57:05Z",
+  "oi_close": 30961.445500000114,
   "oi_source": "OKX native BTC history",
-  "taker": -3156.5508999999993,
-  "indicative": 0.00348075516179,
-  "indicative_time": "2026-12-20T14:21:24Z",
-  "settled": 0.0022447910738299997,
-  "settled_time": "2026-12-20T08:00:00Z",
-  "annual": 2.45804622584385,
-  "baseline": 0.0031083228396514284,
+  "taker": -1204.110599999999,
+  "indicative": 0.00393080541804,
+  "indicative_time": "2026-12-20T19:56:30Z",
+  "settled": 0.00439148416772,
+  "settled_time": "2026-12-20T16:00:00Z",
+  "annual": 4.8086751636534,
+  "baseline": 0.003485827253941428,
   "funding": "Neutral",
   "leverage": "Mixed horizons",
-  "dvol": 69.39,
-  "dvol_time": "2026-12-20T14:00:00Z",
-  "dvol_change": 2.3599999999999994,
+  "dvol": 71.75,
+  "dvol_time": "2026-12-20T19:00:00Z",
+  "dvol_change": 5.269999999999996,
   "dvol_level": "Normal",
-  "dvol_trend": "Stable",
+  "dvol_trend": "Expanding",
   "spread": 0.67,
   "spread_date": "2026-12-17",
   "policy": "Pricing tightening",
-  "pressure": "Balanced",
-  "pack_number": 19,
-  "generated": "2026-12-20T14:22:12Z",
-  "asof": "2026-12-20T12:00:00Z",
+  "pressure": "Deleveraging Underway",
+  "pack_number": 20,
+  "generated": "2026-12-20T19:57:05Z",
+  "asof": "2026-12-20T16:00:00Z",
   "bars": [
-    [
-      1795968000000,
-      59092.23,
-      60189.81,
-      58700.02,
-      59984.3
-    ],
     [
       1795982400000,
       59984.3,
@@ -926,6 +919,13 @@
       46667.86,
       46262.51,
       46505.68
+    ],
+    [
+      1797782400000,
+      46505.68,
+      47442.16,
+      45900.0,
+      46382.87
     ]
   ],
   "days": [
@@ -1114,18 +1114,18 @@
   },
   "moves": {
     "24": {
-      "price": -1.5346647749516187,
-      "cvd": 192.94648000000007,
-      "oi": -2.1905873838762644,
+      "price": -1.8311027994182958,
+      "cvd": 114.25368000000071,
+      "oi": -5.205264145583851,
       "flow": "Possible sell absorption",
-      "leverage": "Mixed or neutral"
+      "leverage": "Deleveraging underway"
     },
     "72": {
-      "price": 1.62259443355383,
-      "cvd": 2638.7683200000006,
-      "oi": -2.827913598871925,
+      "price": 1.858886517159901,
+      "cvd": 2082.250370000001,
+      "oi": -1.0591130649929936,
       "flow": "Aligning bullish",
-      "leverage": "Possible short covering"
+      "leverage": "Spot-led recovery candidate"
     }
   },
   "macro": {
@@ -1161,8 +1161,8 @@
     "events": "AI_LIVE_CHECK_REQUIRED"
   },
   "signals": {
-    "pressure": "Balanced",
-    "reason": "No persistent directional condition met.",
+    "pressure": "Deleveraging Underway",
+    "reason": "Price and native OI fell together beyond the flush threshold.",
     "stable": false,
     "recovery": false
   },
@@ -1185,12 +1185,38 @@
     "status": "Confirmed"
   },
   "persistence": {
-    "structure": 1,
+    "structure": 2,
     "pressure": 1
   },
   "progression": [
     {
-      "slot": 1797681600000,
+      "slot": 1797523200000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "Both boundaries defended",
+        "failed": 2,
+        "s": {
+          "hits": 2,
+          "tests": 2
+        },
+        "r": {
+          "hits": 3,
+          "tests": 4
+        },
+        "hours": 312,
+        "regime": "CONFIRMED RANGE",
+        "ds": -10.32916523923718,
+        "dr": 12.21844502420042
+      },
+      "p": {
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
+      },
+      "hours": 72
+    },
+    {
+      "slot": 1797696000000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1206,8 +1232,8 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -13.545566202863357,
-        "dr": 8.193284383336108
+        "ds": -13.57762429460021,
+        "dr": 8.153165327739597
       },
       "p": {
         "name": "Balanced",
@@ -1216,7 +1242,7 @@
       "hours": 24
     },
     {
-      "slot": 1797768000000,
+      "slot": 1797782400000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1232,12 +1258,12 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -12.198101393206162,
-        "dr": 9.879567399078981
+        "ds": -11.965624378137873,
+        "dr": 10.17050044553085
       },
       "p": {
-        "name": "Balanced",
-        "reason": "No persistent directional condition met."
+        "name": "Deleveraging Underway",
+        "reason": "Price and native OI fell together beyond the flush threshold."
       },
       "hours": 0
     }
