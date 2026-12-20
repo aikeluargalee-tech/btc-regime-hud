@@ -19,13 +19,13 @@
   "rv": 86.1403582783515,
   "context": "200D below / 50W below / 200W below",
   "effort": "Mixed",
-  "oi": 31659.912400000114,
-  "oi_time": "2026-12-20T04:09:10Z",
+  "oi": 31662.886100000112,
+  "oi_time": "2026-12-20T04:18:13Z",
   "oi_close": 31629.63600000011,
   "oi_source": "OKX native BTC history",
   "taker": -3423.5004999999987,
-  "indicative": 0.00617198941894,
-  "indicative_time": "2026-12-20T04:09:04Z",
+  "indicative": 0.00600016417794,
+  "indicative_time": "2026-12-20T04:18:10Z",
   "settled": 0.00470118641265,
   "settled_time": "2026-12-20T00:00:00Z",
   "annual": 5.14779912185175,
@@ -37,12 +37,12 @@
   "dvol_change": 1.0900000000000034,
   "dvol_level": "Normal",
   "dvol_trend": "Stable",
-  "spread": "DATA UNAVAILABLE",
-  "spread_date": "DATA UNAVAILABLE",
-  "policy": "DATA UNAVAILABLE",
+  "spread": 0.67,
+  "spread_date": "2026-12-17",
+  "policy": "Pricing tightening",
   "pressure": "Balanced",
-  "pack_number": 16,
-  "generated": "2026-12-20T04:09:10Z",
+  "pack_number": 17,
+  "generated": "2026-12-20T04:18:13Z",
   "asof": "2026-12-20T04:00:00Z",
   "bars": [
     [
@@ -1130,36 +1130,31 @@
   },
   "macro": {
     "DGS2": {
-      "date": "DATA UNAVAILABLE",
-      "value": "DATA UNAVAILABLE",
-      "change": "DATA UNAVAILABLE",
-      "status": "DATA UNAVAILABLE"
+      "date": "2026-12-18",
+      "value": 4.81,
+      "status": "ok",
+      "change": 0.0699999999999994
     },
     "DFF": {
-      "date": "DATA UNAVAILABLE",
-      "value": "DATA UNAVAILABLE",
-      "change": "DATA UNAVAILABLE",
-      "status": "DATA UNAVAILABLE"
+      "date": "2026-12-17",
+      "value": 4.14,
+      "status": "ok",
+      "change": 0.0
     },
     "DFII10": {
-      "date": "DATA UNAVAILABLE",
-      "value": "DATA UNAVAILABLE",
-      "change": "DATA UNAVAILABLE",
-      "status": "DATA UNAVAILABLE"
+      "date": "2026-12-18",
+      "value": 2.84,
+      "status": "ok",
+      "change": 0.04999999999999982
     },
     "DTWEXBGS": {
-      "date": "DATA UNAVAILABLE",
-      "value": "DATA UNAVAILABLE",
-      "change": "DATA UNAVAILABLE",
-      "status": "DATA UNAVAILABLE"
+      "date": "2026-12-11",
+      "value": 125.1602,
+      "status": "ok",
+      "change": 0.570999999999998
     }
   },
-  "errors": {
-    "DGS2": "TimeoutError: The read operation timed out",
-    "DFF": "TimeoutError: The read operation timed out",
-    "DFII10": "TimeoutError: The read operation timed out",
-    "DTWEXBGS": "TimeoutError: The read operation timed out"
-  },
+  "errors": {},
   "warnings": {},
   "checks": {
     "etf": "AI_LIVE_CHECK_REQUIRED",
