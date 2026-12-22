@@ -1,12 +1,12 @@
 {
-  "close": 45185.4,
+  "close": 45047.52,
   "day": [
-    1797811200000,
-    47076.65,
-    47442.16,
-    45738.0,
-    46442.97,
-    15087.4818
+    1797897600000,
+    46442.96,
+    46472.66,
+    44468.0,
+    45047.52,
+    20757.33871
   ],
   "week": [
     1797811200000,
@@ -16,49 +16,35 @@
     46442.97,
     190441.16505
   ],
-  "rv": 84.88238289620229,
+  "rv": 84.56212117548432,
   "context": "200D below / 50W below / 200W below",
-  "effort": "Mixed",
-  "oi": 31988.158600000166,
-  "oi_time": "2026-12-21T17:50:45Z",
-  "oi_close": 31953.480400000146,
+  "effort": "Aligning bearish",
+  "oi": 31503.686900000135,
+  "oi_time": "2026-12-22T02:03:29Z",
+  "oi_close": 31274.298000000148,
   "oi_source": "OKX native BTC history",
-  "taker": -4896.1366,
-  "indicative": 0.00237631527879,
-  "indicative_time": "2026-12-21T17:50:19Z",
-  "settled": -0.00012811971293,
-  "settled_time": "2026-12-21T16:00:00Z",
-  "annual": -0.14029108565835,
-  "baseline": 0.004082742156445238,
+  "taker": -5023.412,
+  "indicative": 0.00191343191046,
+  "indicative_time": "2026-12-22T02:03:18Z",
+  "settled": -0.00170216747695,
+  "settled_time": "2026-12-22T00:00:00Z",
+  "annual": -1.86387338726025,
+  "baseline": 0.003950046510020952,
   "funding": "Neutral",
   "leverage": "Mixed or neutral",
-  "dvol": 66.26,
-  "dvol_time": "2026-12-21T17:00:00Z",
-  "dvol_change": -0.5499999999999972,
+  "dvol": 65.86,
+  "dvol_time": "2026-12-22T02:00:00Z",
+  "dvol_change": -3.219999999999999,
   "dvol_level": "Normal",
   "dvol_trend": "Stable",
   "spread": 0.67,
   "spread_date": "2026-12-18",
   "policy": "Pricing tightening",
-  "pressure": "Balanced",
-  "pack_number": 23,
-  "generated": "2026-12-21T17:50:45Z",
-  "asof": "2026-12-21T16:00:00Z",
+  "pressure": "Downside Pressure",
+  "pack_number": 24,
+  "generated": "2026-12-22T02:03:29Z",
+  "asof": "2026-12-22T00:00:00Z",
   "bars": [
-    [
-      1796068800000,
-      58894.66,
-      59459.21,
-      58050.0,
-      58104.01
-    ],
-    [
-      1796083200000,
-      58104.0,
-      59807.99,
-      57873.0,
-      59612.76
-    ],
     [
       1796097600000,
       59612.77,
@@ -926,16 +912,23 @@
       45367.35,
       44673.05,
       45185.4
+    ],
+    [
+      1797883200000,
+      45185.41,
+      45480.0,
+      44712.33,
+      44814.72
+    ],
+    [
+      1797897600000,
+      44814.72,
+      45244.76,
+      44468.0,
+      45047.52
     ]
   ],
   "days": [
-    [
-      1795996800000,
-      59373.34,
-      61000.0,
-      58237.0,
-      60013.02
-    ],
     [
       1796083200000,
       60013.02,
@@ -1082,26 +1075,33 @@
       47442.16,
       45738.0,
       46442.97
+    ],
+    [
+      1797897600000,
+      46442.96,
+      46472.66,
+      44468.0,
+      45047.52
     ]
   ],
   "ma": {
     "200D": {
-      "value": 68867.70005,
-      "distance": -32.562042922471605
+      "value": 68773.5077,
+      "distance": -34.498731406134176
     },
     "50W": {
       "value": 71336.0572,
-      "distance": -34.89551872794001
+      "distance": -36.85168234949772
     },
     "200W": {
       "value": 68714.4721,
-      "distance": -32.41166150208989
+      "distance": -34.4424564094119
     }
   },
   "ranges": {
     "7": [
       42507.0,
-      48031.87
+      47478.0
     ],
     "14": [
       42507.0,
@@ -1114,26 +1114,26 @@
   },
   "moves": {
     "24": {
-      "price": -2.5817074277637437,
-      "cvd": -1675.20626,
-      "oi": 3.2040974960294664,
+      "price": -3.0046528032122066,
+      "cvd": -1385.9168300000001,
+      "oi": 3.3540710372194082,
       "flow": "Aligning bearish",
       "leverage": "Mixed or neutral"
     },
     "72": {
-      "price": -0.408237753859218,
-      "cvd": 293.4304600000014,
-      "oi": -0.3509882751802847,
-      "flow": "Possible sell absorption",
+      "price": -1.5174579480442665,
+      "cvd": -288.2908499999985,
+      "oi": 1.4091394263580694,
+      "flow": "Aligning bearish",
       "leverage": "Mixed or neutral"
     }
   },
   "macro": {
     "DGS2": {
-      "date": "2026-12-18",
-      "value": 4.81,
+      "date": "2026-12-21",
+      "value": 4.86,
       "status": "ok",
-      "change": 0.0699999999999994
+      "change": 0.14000000000000057
     },
     "DFF": {
       "date": "2026-12-18",
@@ -1142,29 +1142,27 @@
       "change": 0.0
     },
     "DFII10": {
-      "date": "2026-12-18",
-      "value": 2.84,
+      "date": "2026-12-21",
+      "value": 2.87,
       "status": "ok",
-      "change": 0.04999999999999982
+      "change": 0.0900000000000003
     },
     "DTWEXBGS": {
-      "date": "2026-12-11",
-      "value": 125.1602,
-      "status": "lagging",
-      "change": 0.570999999999998
+      "date": "2026-12-18",
+      "value": 125.8799,
+      "status": "ok",
+      "change": 0.7197000000000031
     }
   },
   "errors": {},
-  "warnings": {
-    "DTWEXBGS": "Observation lag"
-  },
+  "warnings": {},
   "checks": {
     "etf": "AI_LIVE_CHECK_REQUIRED",
     "events": "AI_LIVE_CHECK_REQUIRED"
   },
   "signals": {
-    "pressure": "Balanced",
-    "reason": "No persistent directional condition met.",
+    "pressure": "Downside Pressure",
+    "reason": "Falling price with negative spot delta on both horizons.",
     "stable": false,
     "recovery": false
   },
@@ -1192,33 +1190,7 @@
   },
   "progression": [
     {
-      "slot": 1797782400000,
-      "s": {
-        "status": "Confirmed",
-        "valid": true,
-        "detail": "No confirmed break or range",
-        "failed": 0,
-        "s": {
-          "hits": 0,
-          "tests": 0
-        },
-        "r": {
-          "hits": 2,
-          "tests": 3
-        },
-        "hours": 336,
-        "regime": "UNRESOLVED",
-        "ds": -11.965624378137873,
-        "dr": 10.17050044553085
-      },
-      "p": {
-        "name": "Deleveraging Underway",
-        "reason": "Price and native OI fell together beyond the flush threshold."
-      },
-      "hours": 24
-    },
-    {
-      "slot": 1797868800000,
+      "slot": 1797897600000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1234,12 +1206,12 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -9.632602566315661,
-        "dr": 13.090157440235117
+        "ds": -9.356008943444593,
+        "dr": 13.43630015592423
       },
       "p": {
-        "name": "Balanced",
-        "reason": "No persistent directional condition met."
+        "name": "Downside Pressure",
+        "reason": "Falling price with negative spot delta on both horizons."
       },
       "hours": 0
     }
