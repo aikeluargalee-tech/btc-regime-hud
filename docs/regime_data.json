@@ -1,5 +1,5 @@
 {
-  "close": 47067.71,
+  "close": 47820.59,
   "day": [
     1798070400000,
     48033.77,
@@ -18,47 +18,33 @@
   ],
   "rv": 88.00474021990475,
   "context": "200D below / 50W below / 200W below",
-  "effort": "Mixed",
-  "oi": 32677.064000000177,
-  "oi_time": "2026-12-24T00:10:47Z",
-  "oi_close": 32677.754900000175,
+  "effort": "Possible buy absorption",
+  "oi": 33237.6068000002,
+  "oi_time": "2026-12-24T11:23:09Z",
+  "oi_close": 32567.812700000173,
   "oi_source": "OKX native BTC history",
-  "taker": 2361.4388000000004,
-  "indicative": 0.00643457828106,
-  "indicative_time": "2026-12-24T00:10:23Z",
-  "settled": 0.00648137298068,
-  "settled_time": "2026-12-24T00:00:00Z",
-  "annual": 7.0971034138446,
-  "baseline": 0.004601625470655714,
-  "funding": "Positive",
-  "leverage": "Mixed horizons",
-  "dvol": 63.93,
-  "dvol_time": "2026-12-24T00:00:00Z",
-  "dvol_change": -10.050000000000004,
-  "dvol_level": "Normal",
-  "dvol_trend": "Compressing",
+  "taker": 1599.3571000000004,
+  "indicative": 0.0035187102480799997,
+  "indicative_time": "2026-12-24T11:22:30Z",
+  "settled": 0.00307730378773,
+  "settled_time": "2026-12-24T08:00:00Z",
+  "annual": 3.36964764756435,
+  "baseline": 0.0044569615979009524,
+  "funding": "Neutral",
+  "leverage": "Mixed or neutral",
+  "dvol": "DATA UNAVAILABLE",
+  "dvol_time": "DATA UNAVAILABLE",
+  "dvol_change": "DATA UNAVAILABLE",
+  "dvol_level": "DATA UNAVAILABLE",
+  "dvol_trend": "DATA UNAVAILABLE",
   "spread": 0.71,
   "spread_date": "2026-12-22",
   "policy": "Pricing tightening",
-  "pressure": "Downside Pressure",
-  "pack_number": 30,
-  "generated": "2026-12-24T00:10:47Z",
-  "asof": "2026-12-24T00:00:00Z",
+  "pressure": "Potential Absorption",
+  "pack_number": 31,
+  "generated": "2026-12-24T11:23:09Z",
+  "asof": "2026-12-24T08:00:00Z",
   "bars": [
-    [
-      1796270400000,
-      58934.83,
-      59639.82,
-      58934.83,
-      59379.71
-    ],
-    [
-      1796284800000,
-      59379.72,
-      59457.15,
-      55866.0,
-      56173.55
-    ],
     [
       1796299200000,
       56173.55,
@@ -926,6 +912,20 @@
       47368.0,
       46833.9,
       47067.71
+    ],
+    [
+      1798084800000,
+      47067.7,
+      47282.48,
+      46889.68,
+      47168.4
+    ],
+    [
+      1798099200000,
+      47168.43,
+      47987.9,
+      47132.78,
+      47820.59
     ]
   ],
   "days": [
@@ -1114,16 +1114,16 @@
   },
   "moves": {
     "24": {
-      "price": -2.011210029943512,
-      "cvd": -1748.484689999998,
-      "oi": 5.139374598909574,
-      "flow": "Aligning bearish",
-      "leverage": "Bearish fragility"
+      "price": 0.8067178353173202,
+      "cvd": -1138.6001799999985,
+      "oi": 1.421082336153033,
+      "flow": "Possible buy absorption",
+      "leverage": "Mixed or neutral"
     },
     "72": {
-      "price": 1.34517667582413,
-      "cvd": -2366.4902699999993,
-      "oi": 7.992160248375411,
+      "price": 4.008089998294816,
+      "cvd": -2095.013259999999,
+      "oi": 3.0635004213531127,
       "flow": "Possible buy absorption",
       "leverage": "Mixed or neutral"
     }
@@ -1154,15 +1154,17 @@
       "change": 0.7197000000000031
     }
   },
-  "errors": {},
+  "errors": {
+    "dvol": "HTTPError: HTTP Error 400: Bad Request"
+  },
   "warnings": {},
   "checks": {
     "etf": "AI_LIVE_CHECK_REQUIRED",
     "events": "AI_LIVE_CHECK_REQUIRED"
   },
   "signals": {
-    "pressure": "Downside Pressure",
-    "reason": "Falling price with fragile leverage.",
+    "pressure": "Potential Absorption",
+    "reason": "Price held despite negative spot delta on both horizons.",
     "stable": false,
     "recovery": false
   },
@@ -1190,7 +1192,7 @@
   },
   "progression": [
     {
-      "slot": 1797465600000,
+      "slot": 1797494400000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1204,10 +1206,10 @@
           "hits": 3,
           "tests": 4
         },
-        "hours": 296,
+        "hours": 304,
         "regime": "CONFIRMED RANGE",
-        "ds": -7.278163896068913,
-        "dr": 16.03661653348254
+        "ds": -9.707657349275667,
+        "dr": 12.996230233492012
       },
       "p": {
         "name": "Downside Pressure",
@@ -1216,7 +1218,7 @@
       "hours": 168
     },
     {
-      "slot": 1797984000000,
+      "slot": 1798012800000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1227,13 +1229,13 @@
           "tests": 0
         },
         "r": {
-          "hits": 1,
+          "hits": 2,
           "tests": 3
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -14.991327976130119,
-        "dr": 6.383987765274313
+        "ds": -13.92352949856549,
+        "dr": 7.720282727523764
       },
       "p": {
         "name": "Balanced",
@@ -1242,7 +1244,7 @@
       "hours": 24
     },
     {
-      "slot": 1798070400000,
+      "slot": 1798099200000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1253,17 +1255,17 @@
           "tests": 0
         },
         "r": {
-          "hits": 3,
-          "tests": 3
+          "hits": 2,
+          "tests": 2
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -13.246533557719287,
-        "dr": 8.567508383135692
+        "ds": -14.612366765027351,
+        "dr": 6.858238260966676
       },
       "p": {
-        "name": "Downside Pressure",
-        "reason": "Falling price with fragile leverage."
+        "name": "Potential Absorption",
+        "reason": "Price held despite negative spot delta on both horizons."
       },
       "hours": 0
     }

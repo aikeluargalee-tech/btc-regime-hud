@@ -1348,5 +1348,55 @@
         "reason": "Falling price with fragile leverage."
       }
     }
+  },
+  {
+    "asof": "2026-12-24T08:00:00Z",
+    "oi_close": 32567.812700000173,
+    "signals": {
+      "pressure": "Potential Absorption",
+      "reason": "Price held despite negative spot delta on both horizons.",
+      "stable": false,
+      "recovery": false
+    },
+    "leverage": "Mixed or neutral",
+    "structure_ok": true,
+    "zones": {
+      "support": {
+        "low": 40832.87,
+        "high": 42084.0
+      },
+      "resistance": {
+        "low": 48766.96,
+        "high": 51100.24
+      },
+      "confirmed_at_utc": "2026-12-15T12:39:00Z",
+      "confirmed_at_sgt": "2026-12-15 20:39:00 SGT",
+      "status": "Confirmed"
+    },
+    "evaluation": {
+      "slot": 1798099200000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "No confirmed break or range",
+        "failed": 0,
+        "s": {
+          "hits": 0,
+          "tests": 0
+        },
+        "r": {
+          "hits": 2,
+          "tests": 2
+        },
+        "hours": 336,
+        "regime": "UNRESOLVED",
+        "ds": -14.612366765027351,
+        "dr": 6.858238260966676
+      },
+      "p": {
+        "name": "Potential Absorption",
+        "reason": "Price held despite negative spot delta on both horizons."
+      }
+    }
   }
 ]
