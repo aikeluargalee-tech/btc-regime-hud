@@ -1,5 +1,5 @@
 {
-  "close": 47820.59,
+  "close": 49370.35,
   "day": [
     1798070400000,
     48033.77,
@@ -18,47 +18,33 @@
   ],
   "rv": 88.00474021990475,
   "context": "200D below / 50W below / 200W below",
-  "effort": "Possible buy absorption",
-  "oi": 33237.6068000002,
-  "oi_time": "2026-12-24T11:23:09Z",
-  "oi_close": 32567.812700000173,
+  "effort": "Mixed",
+  "oi": 34049.14510000018,
+  "oi_time": "2026-12-24T18:39:01Z",
+  "oi_close": 34227.57770000017,
   "oi_source": "OKX native BTC history",
-  "taker": 1599.3571000000004,
-  "indicative": 0.0035187102480799997,
-  "indicative_time": "2026-12-24T11:22:30Z",
-  "settled": 0.00307730378773,
-  "settled_time": "2026-12-24T08:00:00Z",
-  "annual": 3.36964764756435,
-  "baseline": 0.0044569615979009524,
-  "funding": "Neutral",
+  "taker": 4028.099100000001,
+  "indicative": 0.00510313234908,
+  "indicative_time": "2026-12-24T18:38:18Z",
+  "settled": 0.01,
+  "settled_time": "2026-12-24T16:00:00Z",
+  "annual": 10.950000000000001,
+  "baseline": 0.004652076479542857,
+  "funding": "Positive",
   "leverage": "Mixed or neutral",
-  "dvol": "DATA UNAVAILABLE",
-  "dvol_time": "DATA UNAVAILABLE",
-  "dvol_change": "DATA UNAVAILABLE",
-  "dvol_level": "DATA UNAVAILABLE",
-  "dvol_trend": "DATA UNAVAILABLE",
-  "spread": 0.71,
-  "spread_date": "2026-12-22",
+  "dvol": 64.21,
+  "dvol_time": "2026-12-24T18:00:00Z",
+  "dvol_change": -3.8300000000000125,
+  "dvol_level": "Normal",
+  "dvol_trend": "Stable",
+  "spread": 0.72,
+  "spread_date": "2026-12-23",
   "policy": "Pricing tightening",
-  "pressure": "Potential Absorption",
-  "pack_number": 31,
-  "generated": "2026-12-24T11:23:09Z",
-  "asof": "2026-12-24T08:00:00Z",
+  "pressure": "Balanced",
+  "pack_number": 32,
+  "generated": "2026-12-24T18:39:01Z",
+  "asof": "2026-12-24T16:00:00Z",
   "bars": [
-    [
-      1796299200000,
-      56173.55,
-      56476.92,
-      52200.0,
-      52510.76
-    ],
-    [
-      1796313600000,
-      52511.68,
-      54790.65,
-      50855.0,
-      54682.14
-    ],
     [
       1796328000000,
       54682.13,
@@ -926,6 +912,20 @@
       47987.9,
       47132.78,
       47820.59
+    ],
+    [
+      1798113600000,
+      47820.6,
+      48486.66,
+      47802.3,
+      48318.37
+    ],
+    [
+      1798128000000,
+      48318.37,
+      49907.81,
+      48155.23,
+      49370.35
     ]
   ],
   "days": [
@@ -1114,16 +1114,16 @@
   },
   "moves": {
     "24": {
-      "price": 0.8067178353173202,
-      "cvd": -1138.6001799999985,
-      "oi": 1.421082336153033,
-      "flow": "Possible buy absorption",
+      "price": 5.768872336569284,
+      "cvd": 740.4157700000005,
+      "oi": 4.373253006042659,
+      "flow": "Aligning bullish",
       "leverage": "Mixed or neutral"
     },
     "72": {
-      "price": 4.008089998294816,
-      "cvd": -2095.013259999999,
-      "oi": 3.0635004213531127,
+      "price": 9.26173055898586,
+      "cvd": -187.0664899999988,
+      "oi": 7.116900167156793,
       "flow": "Possible buy absorption",
       "leverage": "Mixed or neutral"
     }
@@ -1136,7 +1136,7 @@
       "change": 0.15000000000000036
     },
     "DFF": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "value": 4.14,
       "status": "ok",
       "change": 0.0
@@ -1154,17 +1154,15 @@
       "change": 0.7197000000000031
     }
   },
-  "errors": {
-    "dvol": "HTTPError: HTTP Error 400: Bad Request"
-  },
+  "errors": {},
   "warnings": {},
   "checks": {
     "etf": "AI_LIVE_CHECK_REQUIRED",
     "events": "AI_LIVE_CHECK_REQUIRED"
   },
   "signals": {
-    "pressure": "Potential Absorption",
-    "reason": "Price held despite negative spot delta on both horizons.",
+    "pressure": "Balanced",
+    "reason": "No persistent directional condition met.",
     "stable": false,
     "recovery": false
   },
@@ -1192,12 +1190,12 @@
   },
   "progression": [
     {
-      "slot": 1797494400000,
+      "slot": 1797523200000,
       "s": {
         "status": "Confirmed",
         "valid": true,
         "detail": "Both boundaries defended",
-        "failed": 1,
+        "failed": 2,
         "s": {
           "hits": 2,
           "tests": 2
@@ -1206,19 +1204,45 @@
           "hits": 3,
           "tests": 4
         },
-        "hours": 304,
+        "hours": 312,
         "regime": "CONFIRMED RANGE",
-        "ds": -9.707657349275667,
-        "dr": 12.996230233492012
+        "ds": -10.32916523923718,
+        "dr": 12.21844502420042
       },
       "p": {
-        "name": "Downside Pressure",
-        "reason": "Falling price with fragile leverage."
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
       },
       "hours": 168
     },
     {
-      "slot": 1798012800000,
+      "slot": 1797868800000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "No confirmed break or range",
+        "failed": 0,
+        "s": {
+          "hits": 0,
+          "tests": 0
+        },
+        "r": {
+          "hits": 1,
+          "tests": 2
+        },
+        "hours": 336,
+        "regime": "UNRESOLVED",
+        "ds": -9.632602566315661,
+        "dr": 13.090157440235117
+      },
+      "p": {
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
+      },
+      "hours": 72
+    },
+    {
+      "slot": 1798041600000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1234,8 +1258,8 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -13.92352949856549,
-        "dr": 7.720282727523764
+        "ds": -12.521450340827434,
+        "dr": 9.474912795393408
       },
       "p": {
         "name": "Balanced",
@@ -1244,7 +1268,7 @@
       "hours": 24
     },
     {
-      "slot": 1798099200000,
+      "slot": 1798128000000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1255,17 +1279,17 @@
           "tests": 0
         },
         "r": {
-          "hits": 2,
+          "hits": 1,
           "tests": 2
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -14.612366765027351,
-        "dr": 6.858238260966676
+        "ds": -17.292727315078782,
+        "dr": 3.503904671528568
       },
       "p": {
-        "name": "Potential Absorption",
-        "reason": "Price held despite negative spot delta on both horizons."
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
       },
       "hours": 0
     }

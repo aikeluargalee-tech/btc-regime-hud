@@ -1398,5 +1398,55 @@
         "reason": "Price held despite negative spot delta on both horizons."
       }
     }
+  },
+  {
+    "asof": "2026-12-24T16:00:00Z",
+    "oi_close": 34227.57770000017,
+    "signals": {
+      "pressure": "Balanced",
+      "reason": "No persistent directional condition met.",
+      "stable": false,
+      "recovery": false
+    },
+    "leverage": "Mixed or neutral",
+    "structure_ok": true,
+    "zones": {
+      "support": {
+        "low": 40832.87,
+        "high": 42084.0
+      },
+      "resistance": {
+        "low": 48766.96,
+        "high": 51100.24
+      },
+      "confirmed_at_utc": "2026-12-15T12:39:00Z",
+      "confirmed_at_sgt": "2026-12-15 20:39:00 SGT",
+      "status": "Confirmed"
+    },
+    "evaluation": {
+      "slot": 1798128000000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "No confirmed break or range",
+        "failed": 0,
+        "s": {
+          "hits": 0,
+          "tests": 0
+        },
+        "r": {
+          "hits": 1,
+          "tests": 2
+        },
+        "hours": 336,
+        "regime": "UNRESOLVED",
+        "ds": -17.292727315078782,
+        "dr": 3.503904671528568
+      },
+      "p": {
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
+      }
+    }
   }
 ]
