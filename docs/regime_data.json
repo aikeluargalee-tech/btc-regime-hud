@@ -1,5 +1,5 @@
 {
-  "close": 49212.94,
+  "close": 49372.75,
   "day": [
     1798156800000,
     47067.7,
@@ -19,39 +19,32 @@
   "rv": 89.75181068529827,
   "context": "200D below / 50W below / 200W below",
   "effort": "Aligning bullish",
-  "oi": 33410.79500000018,
-  "oi_time": "2026-12-25T00:03:40Z",
-  "oi_close": 33376.561200000186,
+  "oi": 34033.57760000016,
+  "oi_time": "2026-12-25T05:49:31Z",
+  "oi_close": 33665.30010000016,
   "oi_source": "OKX native BTC history",
-  "taker": 1521.2308000000005,
-  "indicative": 0.00218481365094,
-  "indicative_time": "2026-12-25T00:03:26Z",
+  "taker": 1055.199800000001,
+  "indicative": 0.00034010825107,
+  "indicative_time": "2026-12-25T05:49:08Z",
   "settled": 0.00210254008487,
   "settled_time": "2026-12-25T00:00:00Z",
   "annual": 2.3022813929326498,
   "baseline": 0.004504581040989523,
   "funding": "Neutral",
   "leverage": "Mixed horizons",
-  "dvol": 63.02,
-  "dvol_time": "2026-12-25T00:00:00Z",
-  "dvol_change": -5.100000000000001,
+  "dvol": 63.42,
+  "dvol_time": "2026-12-25T05:00:00Z",
+  "dvol_change": -3.1499999999999915,
   "dvol_level": "Normal",
-  "dvol_trend": "Compressing",
+  "dvol_trend": "Stable",
   "spread": 0.72,
   "spread_date": "2026-12-23",
   "policy": "Pricing tightening",
   "pressure": "Balanced",
-  "pack_number": 33,
-  "generated": "2026-12-25T00:03:40Z",
-  "asof": "2026-12-25T00:00:00Z",
+  "pack_number": 34,
+  "generated": "2026-12-25T05:49:30Z",
+  "asof": "2026-12-25T04:00:00Z",
   "bars": [
-    [
-      1796356800000,
-      52853.16,
-      53637.54,
-      51763.0,
-      52050.0
-    ],
     [
       1796371200000,
       52050.0,
@@ -926,6 +919,13 @@
       49499.08,
       48201.01,
       49212.94
+    ],
+    [
+      1798171200000,
+      49212.94,
+      49649.99,
+      49100.0,
+      49372.75
     ]
   ],
   "days": [
@@ -1114,16 +1114,16 @@
   },
   "moves": {
     "24": {
-      "price": 4.5577530753036495,
-      "cvd": 1431.1551000000004,
-      "oi": 2.138477083687311,
+      "price": 4.67336182698586,
+      "cvd": 1878.5518900000002,
+      "oi": 2.816339364083132,
       "flow": "Aligning bullish",
       "leverage": "Spot-led recovery candidate"
     },
     "72": {
-      "price": 9.246724347977437,
-      "cvd": 450.5816600000012,
-      "oi": 6.722015630854536,
+      "price": 7.672004461040811,
+      "cvd": 1152.8255800000015,
+      "oi": 7.938597108989389,
       "flow": "Aligning bullish",
       "leverage": "Mixed or neutral"
     }
@@ -1185,64 +1185,38 @@
     "status": "Confirmed"
   },
   "persistence": {
-    "structure": 1,
-    "pressure": 1
+    "structure": 2,
+    "pressure": 2
   },
   "progression": [
     {
-      "slot": 1797897600000,
+      "slot": 1797566400000,
       "s": {
         "status": "Confirmed",
         "valid": true,
-        "detail": "No confirmed break or range",
-        "failed": 0,
+        "detail": "Both boundaries defended",
+        "failed": 1,
         "s": {
-          "hits": 0,
-          "tests": 0
-        },
-        "r": {
-          "hits": 1,
+          "hits": 2,
           "tests": 2
-        },
-        "hours": 336,
-        "regime": "UNRESOLVED",
-        "ds": -9.356008943444593,
-        "dr": 13.43630015592423
-      },
-      "p": {
-        "name": "Downside Pressure",
-        "reason": "Falling price with negative spot delta on both horizons."
-      },
-      "hours": 72
-    },
-    {
-      "slot": 1798070400000,
-      "s": {
-        "status": "Confirmed",
-        "valid": true,
-        "detail": "No confirmed break or range",
-        "failed": 0,
-        "s": {
-          "hits": 0,
-          "tests": 0
         },
         "r": {
           "hits": 3,
-          "tests": 3
+          "tests": 4
         },
-        "hours": 336,
-        "regime": "UNRESOLVED",
-        "ds": -13.246533557719287,
-        "dr": 8.567508383135692
+        "hours": 324,
+        "regime": "CONFIRMED RANGE",
+        "ds": -8.739495610506165,
+        "dr": 14.20783493357649
       },
       "p": {
         "name": "Downside Pressure",
         "reason": "Falling price with fragile leverage."
       },
-      "hours": 24
+      "hours": 168
     },
     {
-      "slot": 1798156800000,
+      "slot": 1798171200000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1258,8 +1232,8 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -17.028184050780137,
-        "dr": 3.8349669822611565
+        "ds": -17.296747699895178,
+        "dr": 3.498873366381239
       },
       "p": {
         "name": "Balanced",
