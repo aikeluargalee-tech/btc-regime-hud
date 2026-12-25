@@ -1,5 +1,5 @@
 {
-  "close": 49372.75,
+  "close": 50343.18,
   "day": [
     1798156800000,
     47067.7,
@@ -19,46 +19,32 @@
   "rv": 89.75181068529827,
   "context": "200D below / 50W below / 200W below",
   "effort": "Aligning bullish",
-  "oi": 34033.57760000016,
-  "oi_time": "2026-12-25T05:49:31Z",
-  "oi_close": 33665.30010000016,
+  "oi": 35284.346500000174,
+  "oi_time": "2026-12-25T14:20:49Z",
+  "oi_close": 35145.7521000002,
   "oi_source": "OKX native BTC history",
-  "taker": 1055.199800000001,
-  "indicative": 0.00034010825107,
-  "indicative_time": "2026-12-25T05:49:08Z",
-  "settled": 0.00210254008487,
-  "settled_time": "2026-12-25T00:00:00Z",
-  "annual": 2.3022813929326498,
-  "baseline": 0.004504581040989523,
+  "taker": 4060.445200000001,
+  "indicative": 0.00256435557441,
+  "indicative_time": "2026-12-25T14:20:03Z",
+  "settled": -0.00221069988272,
+  "settled_time": "2026-12-25T08:00:00Z",
+  "annual": -2.4207163715784,
+  "baseline": 0.0044617480975200005,
   "funding": "Neutral",
-  "leverage": "Mixed horizons",
-  "dvol": 63.42,
-  "dvol_time": "2026-12-25T05:00:00Z",
-  "dvol_change": -3.1499999999999915,
+  "leverage": "Mixed or neutral",
+  "dvol": 60.05,
+  "dvol_time": "2026-12-25T14:00:00Z",
+  "dvol_change": -7.63000000000001,
   "dvol_level": "Normal",
-  "dvol_trend": "Stable",
+  "dvol_trend": "Compressing",
   "spread": 0.72,
   "spread_date": "2026-12-23",
   "policy": "Pricing tightening",
   "pressure": "Balanced",
-  "pack_number": 34,
-  "generated": "2026-12-25T05:49:30Z",
-  "asof": "2026-12-25T04:00:00Z",
+  "pack_number": 35,
+  "generated": "2026-12-25T14:20:49Z",
+  "asof": "2026-12-25T12:00:00Z",
   "bars": [
-    [
-      1796371200000,
-      52050.0,
-      52680.8,
-      50192.0,
-      50624.86
-    ],
-    [
-      1796385600000,
-      50624.85,
-      51897.55,
-      50100.0,
-      51118.59
-    ],
     [
       1796400000000,
       51118.58,
@@ -926,6 +912,20 @@
       49649.99,
       49100.0,
       49372.75
+    ],
+    [
+      1798185600000,
+      49372.76,
+      50261.71,
+      49210.56,
+      49836.98
+    ],
+    [
+      1798200000000,
+      49836.98,
+      50704.68,
+      49590.73,
+      50343.18
     ]
   ],
   "days": [
@@ -1114,16 +1114,16 @@
   },
   "moves": {
     "24": {
-      "price": 4.67336182698586,
-      "cvd": 1878.5518900000002,
-      "oi": 2.816339364083132,
+      "price": 4.19055940835752,
+      "cvd": 2357.03538,
+      "oi": 5.541018530203869,
       "flow": "Aligning bullish",
-      "leverage": "Spot-led recovery candidate"
+      "leverage": "Mixed or neutral"
     },
     "72": {
-      "price": 7.672004461040811,
-      "cvd": 1152.8255800000015,
-      "oi": 7.938597108989389,
+      "price": 11.187999875434905,
+      "cvd": 2838.189560000001,
+      "oi": 11.032692898123821,
       "flow": "Aligning bullish",
       "leverage": "Mixed or neutral"
     }
@@ -1185,17 +1185,17 @@
     "status": "Confirmed"
   },
   "persistence": {
-    "structure": 2,
-    "pressure": 2
+    "structure": 1,
+    "pressure": 1
   },
   "progression": [
     {
-      "slot": 1797566400000,
+      "slot": 1797595200000,
       "s": {
         "status": "Confirmed",
         "valid": true,
         "detail": "Both boundaries defended",
-        "failed": 1,
+        "failed": 0,
         "s": {
           "hits": 2,
           "tests": 2
@@ -1204,19 +1204,19 @@
           "hits": 3,
           "tests": 4
         },
-        "hours": 324,
+        "hours": 332,
         "regime": "CONFIRMED RANGE",
-        "ds": -8.739495610506165,
-        "dr": 14.20783493357649
+        "ds": -8.312278599708268,
+        "dr": 14.742475084608131
       },
       "p": {
-        "name": "Downside Pressure",
-        "reason": "Falling price with fragile leverage."
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
       },
       "hours": 168
     },
     {
-      "slot": 1798171200000,
+      "slot": 1798200000000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1232,8 +1232,8 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -17.296747699895178,
-        "dr": 3.498873366381239
+        "ds": -18.890960006896663,
+        "dr": 1.5037985284203303
       },
       "p": {
         "name": "Balanced",
