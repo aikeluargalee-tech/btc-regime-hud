@@ -1898,5 +1898,55 @@
         "reason": "No persistent directional condition met."
       }
     }
+  },
+  {
+    "asof": "2026-12-27T20:00:00Z",
+    "oi_close": 35299.199800000126,
+    "signals": {
+      "pressure": "Balanced",
+      "reason": "No persistent directional condition met.",
+      "stable": true,
+      "recovery": true
+    },
+    "leverage": "Spot-led recovery candidate",
+    "structure_ok": true,
+    "zones": {
+      "support": {
+        "low": 40832.87,
+        "high": 42084.0
+      },
+      "resistance": {
+        "low": 48766.96,
+        "high": 51100.24
+      },
+      "confirmed_at_utc": "2026-12-15T12:39:00Z",
+      "confirmed_at_sgt": "2026-12-15 20:39:00 SGT",
+      "status": "Confirmed"
+    },
+    "evaluation": {
+      "slot": 1798401600000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "No confirmed break or range",
+        "failed": 0,
+        "s": {
+          "hits": 0,
+          "tests": 0
+        },
+        "r": {
+          "hits": 2,
+          "tests": 2
+        },
+        "hours": 336,
+        "regime": "UNRESOLVED",
+        "ds": -18.657515035249904,
+        "dr": 1.7959429228247004
+      },
+      "p": {
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
+      }
+    }
   }
 ]

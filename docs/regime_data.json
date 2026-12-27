@@ -1,5 +1,5 @@
 {
-  "close": 50017.82,
+  "close": 50198.7,
   "day": [
     1798329600000,
     49907.11,
@@ -19,46 +19,32 @@
   "rv": 89.80977901843251,
   "context": "200D below / 50W below / 200W below",
   "effort": "Aligning bullish",
-  "oi": 35143.518100000154,
-  "oi_time": "2026-12-27T15:15:40Z",
-  "oi_close": 35259.88480000013,
+  "oi": 35256.413400000114,
+  "oi_time": "2026-12-27T20:33:17Z",
+  "oi_close": 35299.199800000126,
   "oi_source": "OKX native BTC history",
-  "taker": 1691.3687999999993,
-  "indicative": -0.00276159346596,
-  "indicative_time": "2026-12-27T15:15:19Z",
-  "settled": 0.00348757672382,
-  "settled_time": "2026-12-27T08:00:00Z",
-  "annual": 3.8188965125829,
-  "baseline": 0.003804162626704762,
-  "funding": "Neutral",
-  "leverage": "Mixed horizons",
-  "dvol": 62.68,
-  "dvol_time": "2026-12-27T15:00:00Z",
-  "dvol_change": -8.080000000000005,
+  "taker": 2805.707899999999,
+  "indicative": 0.0047644664909,
+  "indicative_time": "2026-12-27T20:32:08Z",
+  "settled": -0.00298809496217,
+  "settled_time": "2026-12-27T16:00:00Z",
+  "annual": -3.2719639835761503,
+  "baseline": 0.00345275409671,
+  "funding": "Negative",
+  "leverage": "Spot-led recovery candidate",
+  "dvol": 62.11,
+  "dvol_time": "2026-12-27T20:00:00Z",
+  "dvol_change": -9.620000000000005,
   "dvol_level": "Normal",
   "dvol_trend": "Compressing",
   "spread": 0.72,
   "spread_date": "2026-12-23",
   "policy": "Pricing tightening",
   "pressure": "Balanced",
-  "pack_number": 43,
-  "generated": "2026-12-27T15:15:40Z",
-  "asof": "2026-12-27T12:00:00Z",
+  "pack_number": 44,
+  "generated": "2026-12-27T20:33:17Z",
+  "asof": "2026-12-27T20:00:00Z",
   "bars": [
-    [
-      1796572800000,
-      44983.77,
-      47314.31,
-      44849.57,
-      46416.87
-    ],
-    [
-      1796587200000,
-      46416.88,
-      47014.53,
-      45938.53,
-      46689.63
-    ],
     [
       1796601600000,
       46689.64,
@@ -926,6 +912,20 @@
       50228.04,
       49537.8,
       50017.82
+    ],
+    [
+      1798387200000,
+      50017.82,
+      50145.0,
+      49258.09,
+      49939.69
+    ],
+    [
+      1798401600000,
+      49939.68,
+      50419.29,
+      49836.16,
+      50198.7
     ]
   ],
   "days": [
@@ -1114,18 +1114,18 @@
   },
   "moves": {
     "24": {
-      "price": 1.4913507419621175,
-      "cvd": 364.1838800000003,
-      "oi": 1.095540629881287,
+      "price": 1.402583530016339,
+      "cvd": 264.4815299999998,
+      "oi": 1.2353342452673357,
       "flow": "Aligning bullish",
       "leverage": "Spot-led recovery candidate"
     },
     "72": {
-      "price": 3.517192322505906,
-      "cvd": 1453.6693799999996,
-      "oi": 5.883753588805578,
+      "price": 3.795348317882511,
+      "cvd": 1124.8118599999987,
+      "oi": 3.9335212937611037,
       "flow": "Aligning bullish",
-      "leverage": "Mixed or neutral"
+      "leverage": "Spot-led recovery candidate"
     }
   },
   "macro": {
@@ -1163,8 +1163,8 @@
   "signals": {
     "pressure": "Balanced",
     "reason": "No persistent directional condition met.",
-    "stable": false,
-    "recovery": false
+    "stable": true,
+    "recovery": true
   },
   "repository": "aikeluargalee-tech/btc-regime-hud",
   "cycle_tide": {
@@ -1190,7 +1190,7 @@
   },
   "progression": [
     {
-      "slot": 1797768000000,
+      "slot": 1797796800000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1206,8 +1206,8 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -12.198101393206162,
-        "dr": 9.879567399078981
+        "ds": -12.886271986509934,
+        "dr": 9.018357239744956
       },
       "p": {
         "name": "Balanced",
@@ -1216,7 +1216,7 @@
       "hours": 168
     },
     {
-      "slot": 1798286400000,
+      "slot": 1798315200000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1232,8 +1232,8 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -17.14586659372713,
-        "dr": 3.6876933228685793
+        "ds": -17.516618738228306,
+        "dr": 3.2237160524850594
       },
       "p": {
         "name": "Balanced",
@@ -1242,7 +1242,7 @@
       "hours": 24
     },
     {
-      "slot": 1798372800000,
+      "slot": 1798401600000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1258,8 +1258,8 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -18.363355300171015,
-        "dr": 2.1640687259060876
+        "ds": -18.657515035249904,
+        "dr": 1.7959429228247004
       },
       "p": {
         "name": "Balanced",
