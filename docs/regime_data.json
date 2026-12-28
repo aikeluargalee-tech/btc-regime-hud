@@ -1,5 +1,5 @@
 {
-  "close": 48596.84,
+  "close": 48553.92,
   "day": [
     1798416000000,
     49346.4,
@@ -19,53 +19,32 @@
   "rv": 89.8178726885686,
   "context": "200D below / 50W below / 200W below",
   "effort": "Aligning bearish",
-  "oi": 34761.53700000015,
-  "oi_time": "2026-12-28T05:59:16Z",
-  "oi_close": 34546.74230000014,
+  "oi": 34269.25880000014,
+  "oi_time": "2026-12-28T18:54:01Z",
+  "oi_close": 34564.106200000126,
   "oi_source": "OKX native BTC history",
-  "taker": 633.7492999999997,
-  "indicative": 0.00835269299253,
-  "indicative_time": "2026-12-28T05:59:12Z",
-  "settled": 0.00234180066285,
-  "settled_time": "2026-12-28T00:00:00Z",
-  "annual": 2.56427172582075,
-  "baseline": 0.003429409105203333,
+  "taker": -805.2838000000016,
+  "indicative": 0.00645887827337,
+  "indicative_time": "2026-12-28T18:53:22Z",
+  "settled": 0.00290646381817,
+  "settled_time": "2026-12-28T16:00:00Z",
+  "annual": 3.18257788089615,
+  "baseline": 0.0034456101610085715,
   "funding": "Neutral",
   "leverage": "Mixed or neutral",
-  "dvol": 64.08,
-  "dvol_time": "2026-12-28T05:00:00Z",
-  "dvol_change": -5.510000000000005,
+  "dvol": 62.15,
+  "dvol_time": "2026-12-28T18:00:00Z",
+  "dvol_change": -4.470000000000006,
   "dvol_level": "Normal",
-  "dvol_trend": "Compressing",
-  "spread": 0.72,
-  "spread_date": "2026-12-23",
+  "dvol_trend": "Stable",
+  "spread": 0.71,
+  "spread_date": "2026-12-24",
   "policy": "Pricing tightening",
   "pressure": "Downside Pressure",
-  "pack_number": 45,
-  "generated": "2026-12-28T05:59:16Z",
-  "asof": "2026-12-28T04:00:00Z",
+  "pack_number": 46,
+  "generated": "2026-12-28T18:54:01Z",
+  "asof": "2026-12-28T16:00:00Z",
   "bars": [
-    [
-      1796630400000,
-      47201.6,
-      48468.28,
-      47129.18,
-      47879.16
-    ],
-    [
-      1796644800000,
-      47879.16,
-      48766.96,
-      47260.65,
-      47599.32
-    ],
-    [
-      1796659200000,
-      47599.32,
-      48088.88,
-      46066.66,
-      47614.25
-    ],
     [
       1796673600000,
       47613.51,
@@ -926,6 +905,27 @@
       49442.39,
       48433.73,
       48596.84
+    ],
+    [
+      1798444800000,
+      48596.83,
+      48604.3,
+      47676.34,
+      48008.42
+    ],
+    [
+      1798459200000,
+      48008.23,
+      48454.92,
+      47919.3,
+      48152.4
+    ],
+    [
+      1798473600000,
+      48152.41,
+      48957.08,
+      48109.1,
+      48553.92
     ]
   ],
   "days": [
@@ -1114,16 +1114,16 @@
   },
   "moves": {
     "24": {
-      "price": -1.421948998566479,
-      "cvd": -1088.2858899999997,
-      "oi": -0.21656808467398594,
+      "price": -2.7748870687823732,
+      "cvd": -1380.4956199999997,
+      "oi": -1.9795623704916432,
       "flow": "Aligning bearish",
       "leverage": "Mixed or neutral"
     },
     "72": {
-      "price": -1.5715349053881007,
-      "cvd": -1260.0136400000008,
-      "oi": 2.618251426191739,
+      "price": -1.8379188812003227,
+      "cvd": -1936.95924,
+      "oi": -1.4430164827296073,
       "flow": "Aligning bearish",
       "leverage": "Mixed or neutral"
     }
@@ -1136,7 +1136,7 @@
       "change": 0.040000000000000036
     },
     "DFF": {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "value": 4.14,
       "status": "ok",
       "change": 0.0
@@ -1190,7 +1190,33 @@
   },
   "progression": [
     {
-      "slot": 1797825600000,
+      "slot": 1797868800000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "No confirmed break or range",
+        "failed": 0,
+        "s": {
+          "hits": 0,
+          "tests": 0
+        },
+        "r": {
+          "hits": 1,
+          "tests": 2
+        },
+        "hours": 336,
+        "regime": "UNRESOLVED",
+        "ds": -9.632602566315661,
+        "dr": 13.090157440235117
+      },
+      "p": {
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
+      },
+      "hours": 168
+    },
+    {
+      "slot": 1798473600000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1206,86 +1232,8 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -10.416178977780676,
-        "dr": 12.10955179864781
-      },
-      "p": {
-        "name": "Balanced",
-        "reason": "No persistent directional condition met."
-      },
-      "hours": 168
-    },
-    {
-      "slot": 1798171200000,
-      "s": {
-        "status": "Confirmed",
-        "valid": true,
-        "detail": "No confirmed break or range",
-        "failed": 0,
-        "s": {
-          "hits": 0,
-          "tests": 0
-        },
-        "r": {
-          "hits": 2,
-          "tests": 2
-        },
-        "hours": 336,
-        "regime": "UNRESOLVED",
-        "ds": -17.296747699895178,
-        "dr": 3.498873366381239
-      },
-      "p": {
-        "name": "Balanced",
-        "reason": "No persistent directional condition met."
-      },
-      "hours": 72
-    },
-    {
-      "slot": 1798344000000,
-      "s": {
-        "status": "Confirmed",
-        "valid": true,
-        "detail": "No confirmed break or range",
-        "failed": 0,
-        "s": {
-          "hits": 0,
-          "tests": 0
-        },
-        "r": {
-          "hits": 2,
-          "tests": 2
-        },
-        "hours": 336,
-        "regime": "UNRESOLVED",
-        "ds": -17.171060064915633,
-        "dr": 3.6561649873838142
-      },
-      "p": {
-        "name": "Balanced",
-        "reason": "No persistent directional condition met."
-      },
-      "hours": 24
-    },
-    {
-      "slot": 1798430400000,
-      "s": {
-        "status": "Confirmed",
-        "valid": true,
-        "detail": "No confirmed break or range",
-        "failed": 0,
-        "s": {
-          "hits": 0,
-          "tests": 0
-        },
-        "r": {
-          "hits": 2,
-          "tests": 2
-        },
-        "hours": 336,
-        "regime": "UNRESOLVED",
-        "ds": -15.976285700880954,
-        "dr": 5.151363751223337
+        "ds": -15.902011619247213,
+        "dr": 5.2443139503463465
       },
       "p": {
         "name": "Downside Pressure",
