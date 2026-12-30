@@ -2298,5 +2298,55 @@
         "reason": "Falling price with negative spot delta on both horizons."
       }
     }
+  },
+  {
+    "asof": "2026-12-30T20:00:00Z",
+    "oi_close": 32916.21690000012,
+    "signals": {
+      "pressure": "Deleveraging Underway",
+      "reason": "Price and native OI fell together beyond the flush threshold.",
+      "stable": false,
+      "recovery": false
+    },
+    "leverage": "Mixed horizons",
+    "structure_ok": true,
+    "zones": {
+      "support": {
+        "low": 40832.87,
+        "high": 42084.0
+      },
+      "resistance": {
+        "low": 48766.96,
+        "high": 51100.24
+      },
+      "confirmed_at_utc": "2026-12-15T12:39:00Z",
+      "confirmed_at_sgt": "2026-12-15 20:39:00 SGT",
+      "status": "Confirmed"
+    },
+    "evaluation": {
+      "slot": 1798660800000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "No confirmed break or range",
+        "failed": 0,
+        "s": {
+          "hits": 0,
+          "tests": 0
+        },
+        "r": {
+          "hits": 4,
+          "tests": 4
+        },
+        "hours": 336,
+        "regime": "UNRESOLVED",
+        "ds": -15.66446689562131,
+        "dr": 5.541588973826617
+      },
+      "p": {
+        "name": "Deleveraging Underway",
+        "reason": "Price and native OI fell together beyond the flush threshold."
+      }
+    }
   }
 ]
