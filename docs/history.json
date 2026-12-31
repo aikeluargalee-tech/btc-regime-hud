@@ -2348,5 +2348,55 @@
         "reason": "Price and native OI fell together beyond the flush threshold."
       }
     }
+  },
+  {
+    "asof": "2026-12-31T04:00:00Z",
+    "oi_close": 34155.54200000011,
+    "signals": {
+      "pressure": "Balanced",
+      "reason": "No persistent directional condition met.",
+      "stable": true,
+      "recovery": true
+    },
+    "leverage": "Spot-led recovery candidate",
+    "structure_ok": true,
+    "zones": {
+      "support": {
+        "low": 40832.87,
+        "high": 42084.0
+      },
+      "resistance": {
+        "low": 48766.96,
+        "high": 51100.24
+      },
+      "confirmed_at_utc": "2026-12-15T12:39:00Z",
+      "confirmed_at_sgt": "2026-12-15 20:39:00 SGT",
+      "status": "Confirmed"
+    },
+    "evaluation": {
+      "slot": 1798689600000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "One outside close · awaiting confirmation",
+        "failed": 0,
+        "s": {
+          "hits": 0,
+          "tests": 0
+        },
+        "r": {
+          "hits": 0,
+          "tests": 0
+        },
+        "hours": 0,
+        "regime": "UNRESOLVED",
+        "ds": -20.136148223775173,
+        "dr": -0.054490583456068276
+      },
+      "p": {
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
+      }
+    }
   }
 ]
