@@ -1,5 +1,5 @@
 {
-  "close": 51128.1,
+  "close": 49647.44,
   "day": [
     1798675200000,
     48074.97,
@@ -19,53 +19,32 @@
   "rv": 91.17392105486421,
   "context": "200D below / 50W below / 200W below",
   "effort": "Aligning bullish",
-  "oi": 35082.070300000116,
-  "oi_time": "2026-12-31T06:00:31Z",
-  "oi_close": 34155.54200000011,
+  "oi": 34625.66290000013,
+  "oi_time": "2026-12-31T16:17:29Z",
+  "oi_close": 34845.240700000126,
   "oi_source": "OKX native BTC history",
-  "taker": 3777.3652999999977,
-  "indicative": 0.00402901773401,
-  "indicative_time": "2026-12-31T06:00:29Z",
-  "settled": 0.004336584506,
-  "settled_time": "2026-12-31T00:00:00Z",
-  "annual": 4.74856003407,
-  "baseline": 0.0028661197137095236,
-  "funding": "Neutral",
-  "leverage": "Spot-led recovery candidate",
-  "dvol": 58.64,
-  "dvol_time": "2026-12-31T06:00:00Z",
-  "dvol_change": -4.530000000000001,
+  "taker": 3594.1661999999997,
+  "indicative": 0.01,
+  "indicative_time": "2026-12-31T16:17:23Z",
+  "settled": 0.01,
+  "settled_time": "2026-12-31T16:00:00Z",
+  "annual": 10.950000000000001,
+  "baseline": 0.0028014603673409523,
+  "funding": "Positive",
+  "leverage": "Mixed or neutral",
+  "dvol": 60.71,
+  "dvol_time": "2026-12-31T16:00:00Z",
+  "dvol_change": -1.8800000000000026,
   "dvol_level": "Normal",
   "dvol_trend": "Stable",
-  "spread": 0.71,
-  "spread_date": "2026-12-29",
+  "spread": 0.69,
+  "spread_date": "2026-12-30",
   "policy": "Pricing tightening",
   "pressure": "Balanced",
-  "pack_number": 53,
-  "generated": "2026-12-31T06:00:31Z",
-  "asof": "2026-12-31T04:00:00Z",
+  "pack_number": 54,
+  "generated": "2026-12-31T16:17:29Z",
+  "asof": "2026-12-31T16:00:00Z",
   "bars": [
-    [
-      1796889600000,
-      48896.06,
-      49045.98,
-      48392.09,
-      48477.46
-    ],
-    [
-      1796904000000,
-      48477.45,
-      48520.64,
-      47505.4,
-      48240.18
-    ],
-    [
-      1796918400000,
-      48240.18,
-      48823.55,
-      47210.73,
-      47240.03
-    ],
     [
       1796932800000,
       47240.03,
@@ -926,6 +905,27 @@
       51691.63,
       49952.13,
       51128.1
+    ],
+    [
+      1798704000000,
+      51128.11,
+      51475.19,
+      50862.22,
+      51264.68
+    ],
+    [
+      1798718400000,
+      51264.68,
+      51305.24,
+      50680.44,
+      51068.96
+    ],
+    [
+      1798732800000,
+      51068.97,
+      51234.56,
+      49645.02,
+      49647.44
     ]
   ],
   "days": [
@@ -1114,18 +1114,18 @@
   },
   "moves": {
     "24": {
-      "price": 6.747159758186674,
-      "cvd": 1624.9637899999998,
-      "oi": 1.7869875660799128,
+      "price": 1.5456598599272686,
+      "cvd": 1392.53813,
+      "oi": 4.939649713176246,
       "flow": "Aligning bullish",
-      "leverage": "Spot-led recovery candidate"
+      "leverage": "Mixed or neutral"
     },
     "72": {
-      "price": 5.208692581657577,
-      "cvd": 1479.286859999999,
-      "oi": -1.1323797092151044,
+      "price": 2.252176549287893,
+      "cvd": 1797.0002699999989,
+      "oi": 0.8133712423323104,
       "flow": "Aligning bullish",
-      "leverage": "Spot-led recovery candidate"
+      "leverage": "Mixed or neutral"
     }
   },
   "macro": {
@@ -1136,7 +1136,7 @@
       "change": -0.019999999999999574
     },
     "DFF": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "value": 4.14,
       "status": "ok",
       "change": 0.0
@@ -1163,8 +1163,8 @@
   "signals": {
     "pressure": "Balanced",
     "reason": "No persistent directional condition met.",
-    "stable": true,
-    "recovery": true
+    "stable": false,
+    "recovery": false
   },
   "repository": "aikeluargalee-tech/btc-regime-hud",
   "cycle_tide": {
@@ -1190,7 +1190,33 @@
   },
   "progression": [
     {
-      "slot": 1798430400000,
+      "slot": 1798128000000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "No confirmed break or range",
+        "failed": 0,
+        "s": {
+          "hits": 0,
+          "tests": 0
+        },
+        "r": {
+          "hits": 1,
+          "tests": 2
+        },
+        "hours": 336,
+        "regime": "UNRESOLVED",
+        "ds": -17.292727315078782,
+        "dr": 3.503904671528568
+      },
+      "p": {
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
+      },
+      "hours": 168
+    },
+    {
+      "slot": 1798473600000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1202,12 +1228,12 @@
         },
         "r": {
           "hits": 2,
-          "tests": 2
+          "tests": 3
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -15.976285700880954,
-        "dr": 5.151363751223337
+        "ds": -15.902011619247213,
+        "dr": 5.2443139503463465
       },
       "p": {
         "name": "Downside Pressure",
@@ -1216,50 +1242,24 @@
       "hours": 72
     },
     {
-      "slot": 1798603200000,
+      "slot": 1798732800000,
       "s": {
         "status": "Confirmed",
         "valid": true,
         "detail": "No confirmed break or range",
-        "failed": 0,
-        "s": {
-          "hits": 0,
-          "tests": 0
-        },
-        "r": {
-          "hits": 3,
-          "tests": 3
-        },
-        "hours": 336,
-        "regime": "UNRESOLVED",
-        "ds": -14.74760655539188,
-        "dr": 6.688992608011657
-      },
-      "p": {
-        "name": "Downside Pressure",
-        "reason": "Falling price with fragile leverage."
-      },
-      "hours": 24
-    },
-    {
-      "slot": 1798689600000,
-      "s": {
-        "status": "Confirmed",
-        "valid": true,
-        "detail": "One outside close · awaiting confirmation",
-        "failed": 0,
+        "failed": 1,
         "s": {
           "hits": 0,
           "tests": 0
         },
         "r": {
           "hits": 0,
-          "tests": 0
+          "tests": 1
         },
-        "hours": 0,
+        "hours": 8,
         "regime": "UNRESOLVED",
-        "ds": -20.136148223775173,
-        "dr": -0.054490583456068276
+        "ds": -17.75432932695019,
+        "dr": 2.926233457354499
       },
       "p": {
         "name": "Balanced",
