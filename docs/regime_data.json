@@ -1,5 +1,5 @@
 {
-  "close": 49382.95,
+  "close": 49468.14,
   "day": [
     1798761600000,
     49999.99,
@@ -18,54 +18,33 @@
   ],
   "rv": 91.16278904568553,
   "context": "200D below / 50W below / 200W below",
-  "effort": "Possible sell absorption",
-  "oi": 33773.097000000125,
-  "oi_time": "2027-01-01T01:20:36Z",
-  "oi_close": 33908.92770000013,
+  "effort": "Mixed",
+  "oi": 35195.15590000017,
+  "oi_time": "2027-01-01T12:35:50Z",
+  "oi_close": 35253.19850000017,
   "oi_source": "OKX native BTC history",
-  "taker": 875.6584999999995,
-  "indicative": 0.0016170023684499999,
-  "indicative_time": "2027-01-01T01:20:16Z",
-  "settled": 0.00417983970998,
-  "settled_time": "2027-01-01T00:00:00Z",
-  "annual": 4.576924482428099,
-  "baseline": 0.0029003793971080953,
+  "taker": -2353.1288999999983,
+  "indicative": 0.00138439168211,
+  "indicative_time": "2027-01-01T12:35:29Z",
+  "settled": 0.00344860279982,
+  "settled_time": "2027-01-01T08:00:00Z",
+  "annual": 3.7762200658029,
+  "baseline": 0.003169870001038571,
   "funding": "Neutral",
-  "leverage": "Mixed or neutral",
-  "dvol": 60.49,
-  "dvol_time": "2027-01-01T01:00:00Z",
-  "dvol_change": -2.3999999999999986,
+  "leverage": "Mixed horizons",
+  "dvol": 57.78,
+  "dvol_time": "2027-01-01T12:00:00Z",
+  "dvol_change": -3.1499999999999986,
   "dvol_level": "Normal",
   "dvol_trend": "Stable",
   "spread": "DATA UNAVAILABLE",
   "spread_date": "DATA UNAVAILABLE",
   "policy": "DATA UNAVAILABLE",
   "pressure": "Balanced",
-  "pack_number": 55,
-  "generated": "2027-01-01T01:20:36Z",
-  "asof": "2027-01-01T00:00:00Z",
+  "pack_number": 56,
+  "generated": "2027-01-01T12:35:49Z",
+  "asof": "2027-01-01T12:00:00Z",
   "bars": [
-    [
-      1796961600000,
-      46921.02,
-      47441.16,
-      46397.13,
-      46646.38
-    ],
-    [
-      1796976000000,
-      46646.38,
-      47022.33,
-      46211.53,
-      46304.68
-    ],
-    [
-      1796990400000,
-      46304.67,
-      47141.31,
-      46266.47,
-      46946.51
-    ],
     [
       1797004800000,
       46946.51,
@@ -926,6 +905,27 @@
       49728.99,
       49165.0,
       49382.95
+    ],
+    [
+      1798776000000,
+      49382.95,
+      49489.39,
+      49080.65,
+      49224.57
+    ],
+    [
+      1798790400000,
+      49224.58,
+      49466.44,
+      49100.01,
+      49422.96
+    ],
+    [
+      1798804800000,
+      49422.95,
+      49657.06,
+      49374.21,
+      49468.14
     ]
   ],
   "days": [
@@ -1114,18 +1114,18 @@
   },
   "moves": {
     "24": {
-      "price": -1.2340604936242097,
-      "cvd": 1525.52473,
-      "oi": 5.566315174928416,
+      "price": -3.1346242414178787,
+      "cvd": 264.2667299999996,
+      "oi": -0.9556955965836899,
       "flow": "Possible sell absorption",
       "leverage": "Mixed or neutral"
     },
     "72": {
-      "price": 0.7314732372790227,
-      "cvd": 1751.503149999999,
-      "oi": 1.251728619634754,
-      "flow": "Possible sell absorption",
-      "leverage": "Mixed or neutral"
+      "price": 2.445955500293457,
+      "cvd": 2247.073979999999,
+      "oi": 3.281712299369819,
+      "flow": "Aligning bullish",
+      "leverage": "Spot-led recovery candidate"
     }
   },
   "macro": {
@@ -1193,7 +1193,7 @@
   },
   "progression": [
     {
-      "slot": 1798156800000,
+      "slot": 1798200000000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1209,8 +1209,8 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -17.028184050780137,
-        "dr": 3.8349669822611565
+        "ds": -18.890960006896663,
+        "dr": 1.5037985284203303
       },
       "p": {
         "name": "Balanced",
@@ -1219,7 +1219,7 @@
       "hours": 168
     },
     {
-      "slot": 1798502400000,
+      "slot": 1798545600000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1235,17 +1235,17 @@
         },
         "hours": 336,
         "regime": "UNRESOLVED",
-        "ds": -16.709002771071923,
-        "dr": 4.234405963567078
+        "ds": -15.437241364456632,
+        "dr": 5.825950057841589
       },
       "p": {
-        "name": "Downside Pressure",
-        "reason": "Falling price with negative spot delta on both horizons."
+        "name": "Balanced",
+        "reason": "No persistent directional condition met."
       },
       "hours": 72
     },
     {
-      "slot": 1798761600000,
+      "slot": 1798804800000,
       "s": {
         "status": "Confirmed",
         "valid": true,
@@ -1259,10 +1259,10 @@
           "hits": 0,
           "tests": 1
         },
-        "hours": 16,
+        "hours": 28,
         "regime": "UNRESOLVED",
-        "ds": -17.313829975730478,
-        "dr": 3.477495775363759
+        "ds": -17.45622536040368,
+        "dr": 3.2992952635777284
       },
       "p": {
         "name": "Balanced",
