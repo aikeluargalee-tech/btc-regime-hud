@@ -2648,5 +2648,55 @@
         "reason": "No persistent directional condition met."
       }
     }
+  },
+  {
+    "asof": "2027-01-02T12:00:00Z",
+    "oi_close": 34625.12200000016,
+    "signals": {
+      "pressure": "Downside Pressure",
+      "reason": "Falling price with fragile leverage.",
+      "stable": false,
+      "recovery": false
+    },
+    "leverage": "Mixed horizons",
+    "structure_ok": true,
+    "zones": {
+      "support": {
+        "low": 40832.87,
+        "high": 42084.0
+      },
+      "resistance": {
+        "low": 48766.96,
+        "high": 51100.24
+      },
+      "confirmed_at_utc": "2026-12-15T12:39:00Z",
+      "confirmed_at_sgt": "2026-12-15 20:39:00 SGT",
+      "status": "Confirmed"
+    },
+    "evaluation": {
+      "slot": 1798891200000,
+      "s": {
+        "status": "Confirmed",
+        "valid": true,
+        "detail": "No confirmed break or range",
+        "failed": 1,
+        "s": {
+          "hits": 0,
+          "tests": 0
+        },
+        "r": {
+          "hits": 0,
+          "tests": 1
+        },
+        "hours": 52,
+        "regime": "UNRESOLVED",
+        "ds": -13.44101111090854,
+        "dr": 8.324129711918516
+      },
+      "p": {
+        "name": "Downside Pressure",
+        "reason": "Falling price with fragile leverage."
+      }
+    }
   }
 ]
